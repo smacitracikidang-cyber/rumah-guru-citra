@@ -1074,38 +1074,42 @@ function normalizeHeading(value){
     .replace(/\s+/g," ");
 }
 
+
 function extractAnalysisSection(text,label,allLabels){
   const lines = String(text || "").split(/\r?\n/);
-  const normalizedTarget = normalizeHeading(label);
 
+  function cleanHeading(value){
+    return normalizeHeading(
+      String(value || "")
+        .replace(/\*\*/g,"")
+        .replace(/__/g,"")
+        .replace(/^#+\s*/,"")
+        .replace(/^[0-9]+[\.\)]\s*/,"")
+        .replace(/^[-*]\s*/,"")
+        .replace(/:.*$/,"")
+        .replace(/：.*$/,"")
+        .trim()
+    );
+  }
+
+  const target = cleanHeading(label);
   let start = -1;
   let content = [];
 
   for(let i=0;i<lines.length;i++){
     const raw = lines[i].trim();
-    const heading = normalizeHeading(raw);
+    const heading = cleanHeading(raw);
 
-    if(heading === normalizedTarget){
+    if(heading === target){
       start = i + 1;
       break;
     }
 
-    const cleaned = raw
-      .replace(/\*\*/g,"")
-      .replace(/^#+\s*/,"")
-      .replace(/^[0-9]+\s*[\.\)]\s*/,"")
-      .trim();
-
-    if(
-      cleaned.toUpperCase().startsWith(normalizedTarget + ":") ||
-      cleaned.toUpperCase().startsWith(normalizedTarget + "：")
-    ){
+    if(heading.startsWith(target) &&
+       (raw.includes(":") || raw.includes("："))){
       start = i;
-      const colonPosition = Math.max(
-        cleaned.indexOf(":"),
-        cleaned.indexOf("：")
-      );
-      const remainder = cleaned.slice(colonPosition + 1).trim();
+      const pos = Math.max(raw.indexOf(":"),raw.indexOf("："));
+      const remainder = raw.slice(pos + 1).trim();
       if(remainder) content.push(remainder);
       break;
     }
@@ -1115,27 +1119,16 @@ function extractAnalysisSection(text,label,allLabels){
 
   for(let i=start;i<lines.length;i++){
     const raw = lines[i].trim();
-    const heading = normalizeHeading(raw);
+    const heading = cleanHeading(raw);
 
-    if(allLabels.some(item=>heading===normalizeHeading(item))){
-      break;
-    }
-
-    const possibleHeading = raw
-      .replace(/\*\*/g,"")
-      .replace(/^#+\s*/,"")
-      .replace(/^[0-9]+\s*[\.\)]\s*/,"")
-      .trim();
-
-    const isNextHeading = allLabels.some(item=>{
-      const target = normalizeHeading(item);
-      return (
-        possibleHeading.toUpperCase().startsWith(target + ":") ||
-        possibleHeading.toUpperCase().startsWith(target + "：")
-      );
+    const nextHeading = allLabels.some(item=>{
+      const next = cleanHeading(item);
+      return heading === next ||
+        (heading.startsWith(next) &&
+         (raw.includes(":") || raw.includes("：")));
     });
 
-    if(isNextHeading) break;
+    if(nextHeading) break;
 
     content.push(lines[i]);
   }
