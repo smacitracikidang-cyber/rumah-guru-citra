@@ -501,39 +501,61 @@ function escapeHTML(value){
 }
 
 // ==========================================
-// FUNGSI SALIN TEKS
+// FUNGSI SALIN TEKS - PERBAIKAN
 // ==========================================
 async function copyTextareaValue(textareaId, messageId){
   const field = el(textareaId);
-  const value = field?.value?.trim();
+
+  if(!field){
+    if(messageId) showMessage(messageId,"Kolom teks tidak ditemukan.");
+    return false;
+  }
+
+  const value = field.value.trim();
 
   if(!value){
     if(messageId) showMessage(messageId,"Belum ada teks yang dapat disalin.");
     return false;
   }
 
+  // Cara pertama: Clipboard API
   try{
     if(navigator.clipboard && window.isSecureContext){
       await navigator.clipboard.writeText(value);
-    }else{
-      field.focus();
-      field.select();
-      const berhasil = document.execCommand("copy");
-      if(!berhasil) throw new Error("Penyalinan tidak berhasil.");
-    }
 
-    if(messageId) showMessage(messageId,"Teks berhasil disalin. Silakan tempelkan ke ChatGPT.");
-    return true;
+      if(messageId){
+        showMessage(messageId,"Prompt Analisis CP berhasil disalin. Silakan tempelkan ke ChatGPT.");
+      }
+      return true;
+    }
   }catch(error){
+    console.warn("Clipboard API gagal:", error);
+  }
+
+  // Cara kedua: metode salin alternatif
+  try{
     field.focus();
     field.select();
-    if(messageId){
-      showMessage(messageId,"Penyalinan otomatis gagal. Teks sudah dipilih; silakan tekan Ctrl+C.");
-    }
-    return false;
-  }
-}
+    field.setSelectionRange(0, field.value.length);
 
+    const berhasil = document.execCommand("copy");
+
+    if(berhasil){
+      if(messageId){
+        showMessage(messageId,"Prompt Analisis CP berhasil disalin. Silakan tempelkan ke ChatGPT.");
+      }
+      return true;
+    }
+  }catch(error){
+    console.warn("Metode salin alternatif gagal:", error);
+  }
+
+  if(messageId){
+    showMessage(messageId,"Penyalinan otomatis gagal. Teks sudah dipilih, silakan tekan Ctrl+C.");
+  }
+
+  return false;
+}
 // ==========================================
 // LOGIN
 // ==========================================
