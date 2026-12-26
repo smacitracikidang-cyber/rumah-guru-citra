@@ -1072,7 +1072,15 @@ document.getElementById("mapAIResultButton").addEventListener("click", function(
 // ANALISIS CAPAIAN PEMBELAJARAN (CP)
 // ==========================================
 
-document.getElementById("analyzeCPButton").addEventListener("click", function() {
+window.addEventListener("load", function() {
+  const tombolAnalisisCP = document.getElementById("analyzeCPButton");
+
+  if (!tombolAnalisisCP) {
+    console.error("Tombol Analisis CP tidak ditemukan.");
+    return;
+  }
+
+  tombolAnalisisCP.addEventListener("click", function() {
   if (!selectedCP) {
     showMessage("cpAnalysisMessage", "Silakan pilih CP dari Bank CP terlebih dahulu.", "error");
     return;
