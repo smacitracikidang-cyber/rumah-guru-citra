@@ -943,13 +943,20 @@ el("generateCPAnalysisButton").addEventListener("click",function(){
     return;
   }
 
-  if(selectedCP.is_verified !== true){
-    showMessage(
-      "tpMessage",
-      "CP ini belum berstatus terverifikasi. Analisis otomatis hanya dapat dibuat dari CP yang sumbernya telah diverifikasi."
-    );
-    return;
-  }
+  if(!selectedCP.cp_text || !selectedCP.cp_text.trim()){
+  showMessage(
+    "tpMessage",
+    "Teks Capaian Pembelajaran tidak ditemukan. Silakan pilih CP kembali."
+  );
+  return;
+}
+
+if(selectedCP.is_verified !== true){
+  showMessage(
+    "tpMessage",
+    "Perhatian: Sumber CP belum terverifikasi. Prompt tetap dibuat berdasarkan teks CP di Bank CP. Guru wajib memeriksa keabsahan sumber dan hasil analisis."
+  );
+}
 
   const kelas = el("curriculumClass").value;
 
