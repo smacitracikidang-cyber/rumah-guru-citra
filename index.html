@@ -1220,6 +1220,7 @@ el("mapCPAnalysisButton").addEventListener("click",function(){
 
 // ==========================================
 // TAHAP 2: PROMPT PENYUSUNAN TP
+// TERINTEGRASI DENGAN ANALISIS CP
 // ==========================================
 el("generatePromptButton").addEventListener("click",function(){
   hideMessage("tpMessage");
@@ -1233,16 +1234,29 @@ el("generatePromptButton").addEventListener("click",function(){
   const material = el("tpMaterial").value.trim();
   const context = el("tpContext").value.trim();
 
+  const analysisResult = el("cpAnalysisResult").value.trim();
+
+  if(!analysisResult){
+    showMessage(
+      "tpMessage",
+      "Hasil Analisis CP Tahap 1B belum diisi. Selesaikan analisis CP terlebih dahulu."
+    );
+    return;
+  }
+
   if(!competency || !material){
     showMessage(
       "tpMessage",
-      "Lengkapi terlebih dahulu kompetensi dan materi berdasarkan hasil analisis CP."
+      "Kompetensi dan materi belum terisi. Petakan hasil analisis CP terlebih dahulu."
     );
     return;
   }
 
   const prompt = `
-Saya adalah guru SMA yang sedang menyusun Tujuan Pembelajaran (TP) berdasarkan CP Kurikulum Merdeka.
+Saya adalah guru SMA yang sedang menyusun Tujuan Pembelajaran (TP) berdasarkan Kurikulum Merdeka.
+
+TUGAS:
+Lakukan analisis terhadap CP dan hasil analisis CP yang saya berikan, kemudian susun alternatif rumusan TP secara sistematis dan pedagogis.
 
 IDENTITAS PEMBELAJARAN
 Mata Pelajaran: ${selectedCP.subject}
@@ -1254,7 +1268,10 @@ Elemen: ${selectedCP.element}
 CAPAIAN PEMBELAJARAN RESMI:
 ${selectedCP.cp_text}
 
-HASIL IDENTIFIKASI DAN ANALISIS GURU
+HASIL ANALISIS CP TAHAP 1B:
+${analysisResult}
+
+HASIL IDENTIFIKASI AWAL DAN PEMETAAN GURU:
 
 Kompetensi:
 ${competency}
@@ -1265,31 +1282,33 @@ ${material}
 Konteks dan Arah Pembelajaran:
 ${context || "-"}
 
-TUGAS:
-Bantu saya menyusun 3 alternatif Tujuan Pembelajaran (TP) yang benar-benar diturunkan dari CP di atas.
+TUGAS PENYUSUNAN TP:
 
-Untuk setiap alternatif, berikan:
-1. Judul TP yang jelas dan mudah dipahami guru.
-2. Rumusan TP dengan format peserta didik mampu melakukan kemampuan tertentu melalui atau terhadap materi tertentu.
+Susun 3 alternatif Tujuan Pembelajaran yang diturunkan dari CP dan mempertimbangkan hasil analisis CP di atas.
+
+Untuk setiap alternatif berikan:
+1. Judul TP.
+2. Rumusan TP.
 3. Kata Kerja Operasional (KKO).
-4. Tingkat kognitif berdasarkan Taksonomi Bloom Revisi C1-C6.
-5. Alasan pemilihan KKO dan tingkat kognitif.
+4. Tingkat kognitif C1-C6.
+5. Alasan pedagogis pemilihan KKO dan tingkat kognitif.
 6. Materi atau konsep terkait.
-7. Indikator ketercapaian TP yang dapat diamati dan diukur.
-8. Bukti asesmen yang dapat digunakan guru untuk mengetahui ketercapaian TP.
+7. Indikator ketercapaian TP.
+8. Bukti asesmen.
 
 KETENTUAN:
-- Jangan membuat TP di luar ruang lingkup CP.
-- TP harus lebih spesifik daripada CP.
-- Gunakan satu kemampuan utama yang jelas dalam setiap rumusan TP.
-- Hindari kata kerja yang tidak dapat diukur seperti memahami, mengetahui, dan mengerti jika tidak dijabarkan menjadi perilaku teramati.
-- Susun alternatif dari tingkat kemampuan yang lebih sederhana menuju yang lebih kompleks apabila sesuai.
-- Jangan menganggap semua TP harus mencapai C6.
-- Berikan rekomendasi satu TP terbaik beserta alasannya.
+- Jangan mengubah atau mengarang isi CP resmi.
+- TP harus benar-benar diturunkan dari CP.
+- Gunakan kemampuan yang dapat diamati dan diukur.
+- Perhatikan ruang lingkup materi dan kompetensi dalam hasil analisis.
+- Jangan memaksakan seluruh TP pada tingkat C6.
+- Susun alternatif dari sederhana menuju kompleks jika sesuai.
 - Jangan menyatakan hasil AI sebagai rumusan resmi pemerintah.
+- Berikan rekomendasi TP terbaik dengan alasan pedagogis.
 - Guru tetap menjadi pihak yang memeriksa dan menetapkan TP.
 
 FORMAT JAWABAN:
+
 ALTERNATIF TP 1
 Judul TP:
 Rumusan TP:
@@ -1321,14 +1340,17 @@ Indikator:
 Bukti Asesmen:
 
 REKOMENDASI TP TERBAIK:
-Berikan satu pilihan dan alasan pedagogisnya.
+Pilihan:
+Alasan pedagogis:
+
+Pastikan seluruh rumusan konsisten dengan CP dan hasil analisis CP.
 `;
 
   el("aiPromptText").value = prompt;
 
   showMessage(
     "tpMessage",
-    "Prompt penyusunan TP berhasil dibuat. Salin prompt dan gunakan di ChatGPT."
+    "Prompt Tahap 2 berhasil dibuat berdasarkan CP, hasil Analisis CP Tahap 1B, dan identifikasi awal guru."
   );
 });
 
