@@ -242,15 +242,40 @@ footer{text-align:center;padding:25px;color:#718096;font-size:13px}
       6. Setujui dan simpan setelah semua komponen diperiksa.
     </div>
 
-    <div class="tp-step">
-      <h4>Tahap 1. Analisis Capaian Pembelajaran</h4>
-      <label>Kompetensi yang ingin dikembangkan</label>
-      <textarea id="tpCompetency" placeholder="Kemampuan yang ingin dikembangkan berdasarkan CP."></textarea>
-      <label>Materi atau konsep yang akan dipelajari</label>
-      <textarea id="tpMaterial" placeholder="Materi atau konsep pembelajaran."></textarea>
-      <label>Konteks pembelajaran</label>
-      <textarea id="tpContext" placeholder="Konteks atau contoh nyata di lingkungan peserta didik."></textarea>
-    </div>
+    
+<div class="tp-step">
+  <h4>Tahap 1. Analisis Capaian Pembelajaran</h4>
+
+  <label>Kompetensi yang ingin dikembangkan</label>
+  <textarea id="tpCompetency" placeholder="Hasil analisis kompetensi berdasarkan CP resmi."></textarea>
+
+  <label>Materi atau konsep yang akan dipelajari</label>
+  <textarea id="tpMaterial" placeholder="Ruang lingkup materi atau konsep pembelajaran."></textarea>
+
+  <label>Konteks pembelajaran</label>
+  <textarea id="tpContext" placeholder="Konteks atau contoh nyata di lingkungan peserta didik."></textarea>
+
+  <button type="button" id="analyzeCPButton">
+    Buat Prompt Analisis CP
+  </button>
+
+  <label>Prompt Analisis CP</label>
+  <textarea id="cpPromptText" rows="10" placeholder="Prompt analisis CP akan muncul di sini." readonly></textarea>
+
+  <button type="button" id="copyCPPromptButton">
+    Salin Prompt Analisis CP
+  </button>
+
+  <label>Tempelkan hasil analisis dari ChatGPT</label>
+  <textarea id="cpAnalysisResult" rows="12" placeholder="Tempelkan seluruh hasil analisis CP dari ChatGPT di sini."></textarea>
+
+  <button type="button" id="mapCPAnalysisButton">
+    Petakan Hasil Analisis ke Kolom
+  </button>
+
+  <p id="cpAnalysisMessage" class="small-note"></p>
+</div>
+
 
     <div class="tp-step">
       <h4>Tahap 2. Bantuan AI Menyusun Alternatif TP</h4>
