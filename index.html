@@ -852,63 +852,32 @@ Hasil Anda adalah usulan profesional yang harus ditinjau dan disetujui guru. Jan
 // ==========================================
 // SALIN PROMPT
 // ==========================================
-document.getElementById("copyPromptButton").addEventListener("click", async function(event) {
-  event.preventDefault();
-  const area = document.getElementById("aiPromptText");
-  const prompt = area.value;
+document.getElementById("copyPromptButton").addEventListener("click", async function() {
+  const prompt = document.getElementById("aiPromptText").value;
 
   if (!prompt.trim()) {
-    showMessage("tpMessage", "Buat Prompt AI terlebih dahulu, lalu klik Salin Prompt AI.", "error");
+    showMessage("tpMessage", "Buat prompt AI terlebih dahulu.", "error");
     return;
   }
 
-  // Cara pertama: salin secara langsung agar tetap bekerja pada browser
-  // yang tidak mengizinkan Clipboard API.
-  area.focus();
-  area.removeAttribute("readonly");
-  area.select();
-  area.setSelectionRange(0, area.value.length);
-
-  let copied = false;
   try {
-    copied = document.execCommand("copy");
-  } catch (error) {
-    copied = false;
-  }
-  area.setAttribute("readonly", "readonly");
-
-  if (copied) {
+    await navigator.clipboard.writeText(prompt);
     showMessage(
       "tpMessage",
-      "Prompt berhasil disalin. Buka tab ChatGPT, lalu tekan Ctrl+V untuk menempelkan.",
+      "Prompt berhasil disalin. Sekarang buka ChatGPT, tempelkan prompt, lalu kirim.",
       "success"
     );
-    return;
-  }
-
-  // Cara kedua: Clipboard API pada browser yang mendukung dan memberi izin.
-  try {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(prompt);
-      showMessage(
-        "tpMessage",
-        "Prompt berhasil disalin. Buka tab ChatGPT, lalu tekan Ctrl+V untuk menempelkan.",
-        "success"
-      );
-      return;
-    }
   } catch (error) {
-    // Lanjutkan ke petunjuk salin manual di bawah.
-  }
+    const area = document.getElementById("aiPromptText");
+    area.focus();
+    area.select();
 
-  area.focus();
-  area.select();
-  area.setSelectionRange(0, area.value.length);
-  showMessage(
-    "tpMessage",
-    "Browser belum mengizinkan penyalinan otomatis. Teks prompt sudah dipilih; tekan Ctrl+C untuk menyalin, lalu Ctrl+V di ChatGPT.",
-    "info"
-  );
+    showMessage(
+      "tpMessage",
+      "Penyalinan otomatis tidak tersedia. Teks prompt sudah dipilih. Tekan Ctrl+C untuk menyalin.",
+      "info"
+    );
+  }
 });
 
 // ==========================================
