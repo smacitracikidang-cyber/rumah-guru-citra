@@ -937,7 +937,117 @@ document.getElementById("useAIResultButton").addEventListener("click", function(
     "info");
   document.getElementById("tpContent").scrollIntoView({behavior:"smooth",block:"center"});
 });
+// ==========================================
+// ANALISIS DAN PETAKAN HASIL AI KE KOLOM TP
+// ==========================================
+document.getElementById("mapAIResultButton").addEventListener("click", function() {
+  const result = document.getElementById("aiResultText").value.trim();
 
+  if (!result) {
+    showMessage("tpMessage", "Tempelkan hasil ChatGPT terlebih dahulu.", "error");
+    return;
+  }
+
+  // Mengambil isi berdasarkan label bagian.
+  function ambilBagian(teks, label, labelBerikutnya) {
+    const awal = teks.search(new RegExp("^\\s*" + label + "\\s*:?\\s*$", "im"));
+    if (awal === -1) return "";
+
+    const sesudahLabel = teks.slice(awal).replace(
+      new RegExp("^\\s*" + label + "\\s*:?\\s*", "i"), ""
+    );
+
+    if (!labelBerikutnya) return sesudahLabel.trim();
+
+    const akhir = sesudahLabel.search(
+      new RegExp("^\\s*" + labelBerikutnya + "\\s*:?\\s*$", "im")
+    );
+
+    return (akhir === -1 ? sesudahLabel : sesudahLabel.slice(0, akhir)).trim();
+  }
+
+  const bagian = {
+    title: ambilBagian(result, "JUDUL TP", "RUMUSAN TP"),
+    objective: ambilBagian(result, "RUMUSAN TP", "KKO UTAMA"),
+    kko: ambilBagian(result, "KKO UTAMA", "TINGKAT KOGNITIF"),
+    cognitive: ambilBagian(result, "TINGKAT KOGNITIF", "ALASAN PEMILIHAN KKO"),
+    reason: ambilBagian(result, "ALASAN PEMILIHAN KKO", "MATERI / KONSEP"),
+    material: ambilBagian(result, "MATERI / KONSEP", "INDIKATOR KETERCAPAIAN TP"),
+    indicators: ambilBagian(result, "INDIKATOR KETERCAPAIAN TP", "BUKTI ASESMEN"),
+    evidence: ambilBagian(result, "BUKTI ASESMEN", null)
+  };
+
+  let terisi = [];
+
+  if (bagian.title) {
+    document.getElementById("tpTitle").value = bagian.title;
+    terisi.push("Judul TP");
+  }
+
+  if (bagian.objective) {
+    document.getElementById("tpContent").value = bagian.objective;
+    terisi.push("Rumusan TP");
+  }
+
+  if (bagian.kko) {
+    document.getElementById("tpKKO").value = bagian.kko;
+    terisi.push("KKO");
+  }
+
+  if (bagian.cognitive) {
+    const pilihan = document.getElementById("tpCognitive");
+    const teks = bagian.cognitive.toLowerCase();
+    const cocok = Array.from(pilihan.options).find(option =>
+      option.value && teks.includes(option.value.toLowerCase().split(" ")[0])
+    );
+
+    if (cocok) {
+      pilihan.value = cocok.value;
+      terisi.push("Tingkat kognitif");
+    }
+  }
+
+  if (bagian.reason) {
+    document.getElementById("tpKKOReason").value = bagian.reason;
+    terisi.push("Alasan KKO");
+  }
+
+  if (bagian.material) {
+    document.getElementById("tpFinalMaterial").value = bagian.material;
+    terisi.push("Materi");
+  }
+
+  if (bagian.indicators) {
+    document.getElementById("tpIndicators").value = bagian.indicators;
+    terisi.push("Indikator");
+  }
+
+  if (bagian.evidence) {
+    document.getElementById("tpEvidence").value = bagian.evidence;
+    terisi.push("Bukti asesmen");
+  }
+
+  if (terisi.length === 0) {
+    showMessage(
+      "tpMessage",
+      "Belum ada bagian yang cocok. Jawaban ChatGPT perlu menggunakan label JUDUL TP, RUMUSAN TP, KKO UTAMA, TINGKAT KOGNITIF, ALASAN PEMILIHAN KKO, MATERI / KONSEP, INDIKATOR KETERCAPAIAN TP, dan BUKTI ASESMEN.",
+      "error"
+    );
+    return;
+  }
+
+  showMessage(
+    "tpMessage",
+    "Berhasil mengisi: " + terisi.join(", ") +
+    ". Periksa kembali semua kolom. Bagian yang belum terisi harus dilengkapi secara manual.",
+    "success"
+  );
+
+  document.getElementById("tpTitle").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+});
 // ==========================================
 // SIMPAN TP
 // ==========================================
