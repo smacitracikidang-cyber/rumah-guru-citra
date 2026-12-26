@@ -1162,6 +1162,80 @@ document.getElementById("copyCPPromptButton").addEventListener("click", async fu
   showMessage("cpAnalysisMessage", "Prompt berhasil disalin. Silakan tempelkan ke ChatGPT.", "success");
 });
 
+// ==========================================
+// PETAKAN HASIL ANALISIS CP
+// ==========================================
+
+document.getElementById("mapCPAnalysisButton").addEventListener("click", function() {
+  const result = document.getElementById("cpAnalysisResult").value.trim();
+
+  if (!result) {
+    showMessage("cpAnalysisMessage", "Tempelkan hasil analisis ChatGPT terlebih dahulu.", "error");
+    return;
+  }
+
+  function ambilBagian(teks, label, labelBerikutnya) {
+    const pola = new RegExp("^\\s*" + label + "\\s*:?\\s*$", "im");
+    const awal = teks.search(pola);
+
+    if (awal === -1) return "";
+
+    const sesudahLabel = teks.slice(awal).replace(
+      new RegExp("^\\s*" + label + "\\s*:?\\s*", "i"), ""
+    );
+
+    if (!labelBerikutnya) return sesudahLabel.trim();
+
+    const akhir = sesudahLabel.search(
+      new RegExp("^\\s*" + labelBerikutnya + "\\s*:?\\s*$", "im")
+    );
+
+    return (akhir === -1 ? sesudahLabel : sesudahLabel.slice(0, akhir)).trim();
+  }
+
+  const hasil = {
+    competency: ambilBagian(result, "KOMPETENSI", "RUANG LINGKUP MATERI"),
+    material: ambilBagian(result, "RUANG LINGKUP MATERI", "KKO"),
+    context: [
+      ambilBagian(result, "MAKNA DAN INTI CP", "KOMPETENSI"),
+      ambilBagian(result, "ARAH PENYUSUNAN TP", null)
+    ].filter(Boolean).join("\n\n")
+  };
+
+  let terisi = [];
+
+  if (hasil.competency) {
+    document.getElementById("tpCompetency").value = hasil.competency;
+    terisi.push("Kompetensi");
+  }
+
+  if (hasil.material) {
+    document.getElementById("tpMaterial").value = hasil.material;
+    terisi.push("Materi atau konsep");
+  }
+
+  if (hasil.context) {
+    document.getElementById("tpContext").value = hasil.context;
+    terisi.push("Makna CP dan arah penyusunan TP");
+  }
+
+  if (terisi.length === 0) {
+    showMessage(
+      "cpAnalysisMessage",
+      "Format hasil belum sesuai. Pastikan ChatGPT menggunakan label yang diminta RGC.",
+      "error"
+    );
+    return;
+  }
+
+  showMessage(
+    "cpAnalysisMessage",
+    "Berhasil memetakan: " + terisi.join(", ") +
+    ". Periksa kembali hasilnya sebelum melanjutkan.",
+    "success"
+  );
+});
+
   document.getElementById("tpTitle").scrollIntoView({
     behavior: "smooth",
     block: "center"
