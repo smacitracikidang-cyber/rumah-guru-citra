@@ -40,6 +40,9 @@ button:disabled{opacity:.6;cursor:wait}
 .status{display:inline-block;background:#fff4d6;color:#805900;padding:5px 9px;border-radius:20px;font-size:12px;margin-top:8px}
 .cp-text{white-space:pre-wrap;line-height:1.7;color:#243b53;margin-top:10px}
 .source{font-size:12px;color:#718096;margin-top:12px}
+.tp-editor{border:1px solid #b9cde6;background:#f8fbff;padding:16px;border-radius:10px;margin-top:16px}
+.tp-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.tp-actions button{flex:1}
 footer{text-align:center;padding:25px;color:#718096;font-size:13px}
 @media(max-width:650px){.container{grid-template-columns:1fr}main{margin:18px auto}.hero h2{font-size:23px}header{padding:20px}.card{padding:19px}}
 </style>
@@ -176,6 +179,26 @@ footer{text-align:center;padding:25px;color:#718096;font-size:13px}
     <h3>Bank Capaian Pembelajaran</h3>
     <div id="cpResults"><p style="color:#66768c">Pilih mata pelajaran dan kelas, lalu tekan Tampilkan CP.</p></div>
   </section>
+  <section id="tpEditorCard" class="card hidden">
+    <h3>Penyusunan Tujuan Pembelajaran (TP)</h3>
+    <div id="tpMessage" class="message"></div>
+    <p id="selectedCPInfo" style="color:#66768c;line-height:1.6"></p>
+    <label>Judul / Fokus Tujuan Pembelajaran</label>
+    <input id="tpTitle" type="text" placeholder="Contoh: Menganalisis peran badan usaha dalam perekonomian" required>
+    <label>Rumusan Tujuan Pembelajaran</label>
+    <textarea id="tpContent" rows="7" placeholder="Tuliskan rumusan TP yang akan dicapai peserta didik. Gunakan kata kerja operasional yang dapat diamati dan diukur."></textarea>
+    <div class="tp-actions">
+      <button id="saveTPButton" type="button">Simpan TP</button>
+      <button id="cancelTPButton" type="button" class="secondary">Batal</button>
+    </div>
+    <p class="source">Catatan: CP resmi tetap menjadi acuan. TP merupakan rancangan pembelajaran yang disusun dan ditinjau guru untuk kelas yang dipilih.</p>
+  </section>
+  <section class="card">
+    <h3>TP yang Telah Disimpan</h3>
+    <div id="savedTPMessage" class="message"></div>
+    <div id="savedTPList"><p style="color:#66768c">Pilih kelas untuk melihat TP yang tersimpan.</p></div>
+    <button id="refreshTPButton" class="secondary" type="button">Muat Ulang TP</button>
+  </section>
 </section>
 </main>
 
@@ -192,6 +215,7 @@ const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let currentUser = null;
 let currentProfile = null;
+let selectedCP = null;
 
 function showMessage(id, text, type) {
   const box = document.getElementById(id);
@@ -227,6 +251,8 @@ function showCurriculumArea() {
   document.getElementById("cpResults").innerHTML =
     "<p style='color:#66768c'>Pilih mata pelajaran dan kelas, lalu tekan Tampilkan CP.</p>";
   hideMessage("curriculumMessage");
+  document.getElementById("tpEditorCard").classList.add("hidden");
+  document.getElementById("savedTPList").innerHTML = "<p style='color:#66768c'>Pilih kelas untuk melihat TP yang tersimpan.</p>";
 }
 
 document.getElementById("loginForm").addEventListener("submit", async function(e) {
@@ -404,7 +430,7 @@ async function loadCP() {
 
   try {
     const { data, error } = await client.from("cp_bank")
-      .select("subject,phase,element,cp_text,source_title,source_reference,effective_year,is_verified,jenjang,kelas_target")
+      .select("id,subject,phase,element,cp_text,source_title,source_reference,effective_year,is_verified,jenjang,kelas_target")
       .eq("subject", subject)
       .eq("phase", fase)
       .eq("jenjang", "SMA")
@@ -446,14 +472,129 @@ async function loadCP() {
         (row.source_reference ? " | " + row.source_reference : "") +
         " | Tahun: " + (row.effective_year || "-") +
         " | Status verifikasi: " + (row.is_verified ? "Terverifikasi" : "Belum diverifikasi");
-      card.append(heading, meta, content, source);
+      const chooseButton = document.createElement("button");
+      chooseButton.type = "button";
+      chooseButton.className = "secondary";
+      chooseButton.textContent = "Susun TP berdasarkan CP ini";
+      chooseButton.addEventListener("click", function() {
+        openTPEditor(row, kelas);
+      });
+      card.append(heading, meta, content, source, chooseButton);
       results.appendChild(card);
     });
+    await loadSavedTPs();
   } catch (error) {
     results.innerHTML = "";
     showMessage("curriculumMessage", "Gagal mengambil Bank CP: " + error.message, "error");
   }
 }
+function openTPEditor(cpRow, kelas) {
+  selectedCP = cpRow;
+  document.getElementById("tpEditorCard").classList.remove("hidden");
+  document.getElementById("selectedCPInfo").textContent =
+    "Mata Pelajaran: " + cpRow.subject + " • Fase " + cpRow.phase + " • Kelas " + kelas + " • Elemen: " + cpRow.element;
+  document.getElementById("tpTitle").value = "TP " + cpRow.element + " - Kelas " + kelas;
+  document.getElementById("tpContent").value = "";
+  hideMessage("tpMessage");
+  document.getElementById("tpEditorCard").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+async function saveTP() {
+  if (!currentUser || !selectedCP) {
+    showMessage("tpMessage", "Pilih CP terlebih dahulu sebelum menyimpan TP.", "error");
+    return;
+  }
+  const kelas = document.getElementById("curriculumClass").value;
+  const title = document.getElementById("tpTitle").value.trim();
+  const content = document.getElementById("tpContent").value.trim();
+  if (!kelas || !title || !content) {
+    showMessage("tpMessage", "Lengkapi judul dan rumusan TP terlebih dahulu.", "error");
+    return;
+  }
+  const button = document.getElementById("saveTPButton");
+  button.disabled = true;
+  button.textContent = "Menyimpan...";
+  hideMessage("tpMessage");
+  const record = {
+    owner_id: currentUser.id,
+    cp_bank_id: selectedCP.id,
+    subject: selectedCP.subject,
+    phase: selectedCP.phase,
+    class_level: kelas,
+    document_type: "TP",
+    title: title,
+    content: content,
+    status: "draft"
+  };
+  try {
+    const { error } = await client.from("curriculum_documents").insert(record);
+    if (error) throw error;
+    showMessage("tpMessage", "TP berhasil disimpan pada akun Anda.", "success");
+    document.getElementById("tpTitle").value = "";
+    document.getElementById("tpContent").value = "";
+    await loadSavedTPs();
+  } catch (error) {
+    showMessage("tpMessage", "Gagal menyimpan TP: " + error.message, "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Simpan TP";
+  }
+}
+
+async function loadSavedTPs() {
+  const list = document.getElementById("savedTPList");
+  const kelas = document.getElementById("curriculumClass").value;
+  const subject = document.getElementById("curriculumSubject").value;
+  if (!currentUser || !kelas) {
+    list.textContent = "Pilih kelas untuk melihat TP yang tersimpan.";
+    return;
+  }
+  list.innerHTML = "<p style='color:#66768c'>Memuat TP...</p>";
+  hideMessage("savedTPMessage");
+  try {
+    const { data, error } = await client.from("curriculum_documents")
+      .select("id,title,content,phase,class_level,status,created_at")
+      .eq("subject", subject)
+      .eq("class_level", kelas)
+      .eq("document_type", "TP")
+      .order("created_at", {ascending:false});
+    if (error) throw error;
+    list.innerHTML = "";
+    if (!data || data.length === 0) {
+      list.textContent = "Belum ada TP tersimpan untuk kelas " + kelas + ".";
+      return;
+    }
+    data.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "cp-item";
+      const heading = document.createElement("h4");
+      heading.textContent = item.title;
+      const meta = document.createElement("p");
+      meta.textContent = "Ekonomi • Kelas " + item.class_level + " • Fase " + item.phase + " • Status: " + item.status;
+      const body = document.createElement("div");
+      body.className = "cp-text";
+      body.textContent = item.content;
+      card.append(heading, meta, body);
+      list.appendChild(card);
+    });
+  } catch (error) {
+    list.textContent = "";
+    showMessage("savedTPMessage", "Gagal memuat TP: " + error.message, "error");
+  }
+}
+
+document.getElementById("saveTPButton").addEventListener("click", saveTP);
+document.getElementById("cancelTPButton").addEventListener("click", function() {
+  selectedCP = null;
+  document.getElementById("tpEditorCard").classList.add("hidden");
+});
+document.getElementById("refreshTPButton").addEventListener("click", loadSavedTPs);
+document.getElementById("curriculumClass").addEventListener("change", function() {
+  document.getElementById("tpEditorCard").classList.add("hidden");
+  selectedCP = null;
+  loadSavedTPs();
+});
+
 document.getElementById("showCPButton").addEventListener("click", loadCP);
 
 document.getElementById("logoutButton").addEventListener("click", async function() {
