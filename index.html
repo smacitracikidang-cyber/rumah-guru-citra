@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -6,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rumah Guru Citra (RGC)</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f0f4fa;color:#183252}
@@ -20,22 +18,15 @@ main{max-width:1000px;margin:30px auto;padding:18px}
 .container{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .card{background:white;padding:25px;border-radius:15px;box-shadow:0 5px 20px #102b5010;margin-bottom:18px}
 h3{margin-top:0;color:#174b89}
-input,select,textarea{
- width:100%;padding:13px;margin:8px 0 15px;
- border:1px solid #ccd7e5;border-radius:8px;font-size:15px;
- background:white;color:#183252
-}
+input,select,textarea{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ccd7e5;border-radius:8px;font-size:15px;background:white;color:#183252}
 textarea{min-height:90px;resize:vertical}
-button{
- width:100%;padding:13px;border:0;border-radius:8px;
- background:#174b89;color:white;font-size:15px;
- font-weight:bold;cursor:pointer
-}
+button{width:100%;padding:13px;border:0;border-radius:8px;background:#174b89;color:white;font-size:15px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.6;cursor:wait}
 .secondary{background:#e8f0fa;color:#174b89;margin-top:10px}
 .message{display:none;padding:12px;border-radius:8px;margin:12px 0;line-height:1.5;font-size:14px;overflow-wrap:anywhere}
 .error{background:#ffeded;color:#a32626}
 .success{background:#e8f8ee;color:#176b37}
+.info{background:#edf4ff;color:#174b89}
 .hidden{display:none!important}
 .module{border:1px solid #dce5f1;padding:17px;border-radius:10px;margin-top:13px}
 .module h4{margin:0 0 8px;color:#174b89}
@@ -43,459 +34,449 @@ button:disabled{opacity:.6;cursor:wait}
 .module button{margin-top:8px}
 .row-buttons{display:flex;gap:10px;flex-wrap:wrap}
 .row-buttons button{flex:1}
-.assessment-item{border:1px solid #dce5f1;border-radius:10px;padding:15px;margin:12px 0}
-.assessment-item h4{margin:0 0 8px;color:#174b89}
-.assessment-item p{margin:5px 0;color:#63758c;font-size:14px;line-height:1.5}
+.assessment-item,.cp-item{border:1px solid #dce5f1;border-radius:10px;padding:15px;margin:12px 0;background:#fff}
+.assessment-item h4,.cp-item h4{margin:0 0 8px;color:#174b89}
+.assessment-item p,.cp-item p{margin:5px 0;color:#63758c;font-size:14px;line-height:1.6}
 .status{display:inline-block;background:#fff4d6;color:#805900;padding:5px 9px;border-radius:20px;font-size:12px;margin-top:8px}
+.cp-text{white-space:pre-wrap;line-height:1.7;color:#243b53;margin-top:10px}
+.source{font-size:12px;color:#718096;margin-top:12px}
 footer{text-align:center;padding:25px;color:#718096;font-size:13px}
-@media(max-width:650px){
- .container{grid-template-columns:1fr}
- main{margin:18px auto}
- .hero h2{font-size:23px}
- header{padding:20px}
- .card{padding:19px}
-}
+@media(max-width:650px){.container{grid-template-columns:1fr}main{margin:18px auto}.hero h2{font-size:23px}header{padding:20px}.card{padding:19px}}
 </style>
 </head>
-
 <body>
 <header>
- <h1>RUMAH GURU CITRA</h1>
- <p>Platform Digital Guru SMA PGRI Citra Cikidang</p>
+  <h1>RUMAH GURU CITRA</h1>
+  <p>Platform Digital Guru SMA PGRI Citra Cikidang</p>
 </header>
 
 <main>
 <section class="hero">
- <h2>Selamat Datang di RGC</h2>
- <p>Satu ruang digital untuk mendukung profesionalisme, kreativitas, dan kolaborasi guru.</p>
+  <h2>Selamat Datang di RGC</h2>
+  <p>Satu ruang digital untuk mendukung profesionalisme, kreativitas, dan kolaborasi guru.</p>
 </section>
 
-<!-- AREA LOGIN DAN PENDAFTARAN -->
 <div id="authArea" class="container">
- <section class="card">
-  <h3>Login Guru</h3>
-  <div id="loginMessage" class="message"></div>
-  <form id="loginForm">
-   <label>Email</label>
-   <input id="loginEmail" type="email" placeholder="Alamat email" required>
-   <label>Password</label>
-   <input id="loginPassword" type="password" placeholder="Password" required>
-   <button id="loginButton" type="submit">Masuk ke RGC</button>
-  </form>
- </section>
-
- <section class="card">
-  <h3>Pendaftaran Guru</h3>
-  <p style="color:#66768c;font-size:14px;line-height:1.5">
-   Pendaftaran hanya untuk email yang telah didaftarkan oleh admin sekolah.
-  </p>
-  <div id="signupMessage" class="message"></div>
-  <form id="signupForm">
-   <label>Nama Lengkap</label>
-   <input id="fullName" type="text" placeholder="Nama lengkap guru" required>
-   <label>Email Terdaftar</label>
-   <input id="signupEmail" type="email" placeholder="Alamat email undangan" required>
-   <label>Password</label>
-   <input id="signupPassword" type="password" placeholder="Minimal 6 karakter" minlength="6" required>
-   <button id="signupButton" type="submit">Daftar Akun Guru</button>
-  </form>
- </section>
+  <section class="card">
+    <h3>Login Guru</h3>
+    <div id="loginMessage" class="message"></div>
+    <form id="loginForm">
+      <label>Email</label>
+      <input id="loginEmail" type="email" placeholder="Alamat email" required>
+      <label>Password</label>
+      <input id="loginPassword" type="password" placeholder="Password" required>
+      <button id="loginButton" type="submit">Masuk ke RGC</button>
+    </form>
+  </section>
+  <section class="card">
+    <h3>Pendaftaran Guru</h3>
+    <p style="color:#66768c;font-size:14px;line-height:1.5">Pendaftaran hanya untuk email yang telah didaftarkan oleh admin sekolah.</p>
+    <div id="signupMessage" class="message"></div>
+    <form id="signupForm">
+      <label>Nama Lengkap</label>
+      <input id="fullName" type="text" placeholder="Nama lengkap guru" required>
+      <label>Email Terdaftar</label>
+      <input id="signupEmail" type="email" placeholder="Alamat email undangan" required>
+      <label>Password</label>
+      <input id="signupPassword" type="password" placeholder="Minimal 6 karakter" minlength="6" required>
+      <button id="signupButton" type="submit">Daftar Akun Guru</button>
+    </form>
+  </section>
 </div>
 
-<!-- DASHBOARD -->
 <section id="dashboard" class="card hidden">
- <h3>Dashboard Rumah Guru Citra</h3>
- <p id="welcomeText"></p>
- <p id="roleText"></p>
+  <h3>Dashboard Rumah Guru Citra</h3>
+  <p id="welcomeText"></p>
+  <p id="roleText"></p>
 
- <div class="module">
-  <h4>AI Asesmen Sumatif</h4>
-  <p>Ruang penyusunan perencanaan, kisi-kisi, soal, kunci jawaban, rubrik, dan analisis hasil belajar.</p>
-  <button id="openAssessmentButton">Buka AI Asesmen Sumatif</button>
- </div>
+  <div class="module">
+    <h4>AI Asesmen Sumatif</h4>
+    <p>Ruang penyusunan perencanaan, kisi-kisi, soal, kunci jawaban, rubrik, dan analisis hasil belajar.</p>
+    <button id="openAssessmentButton">Buka AI Asesmen Sumatif</button>
+  </div>
 
- <div class="module">
-  <h4>Ruang Kurikulum</h4>
-  <p>Pengelolaan perangkat pembelajaran dan kurikulum.</p>
-  <small>Dalam pengembangan</small>
- </div>
+  <div class="module">
+    <h4>Ruang Kurikulum</h4>
+    <p>Bank Capaian Pembelajaran (CP) resmi dan penyusunan perangkat pembelajaran.</p>
+    <button id="openCurriculumButton">Buka Ruang Kurikulum</button>
+  </div>
 
- <div class="module">
-  <h4>Administrasi Guru</h4>
-  <p>Pengelolaan administrasi dan dokumen guru.</p>
-  <small>Dalam pengembangan</small>
- </div>
-
- <button id="logoutButton" class="secondary">Keluar dari RGC</button>
+  <div class="module">
+    <h4>Administrasi Guru</h4>
+    <p>Pengelolaan administrasi dan dokumen guru.</p>
+    <small>Dalam pengembangan</small>
+  </div>
+  <button id="logoutButton" class="secondary">Keluar dari RGC</button>
 </section>
 
-<!-- HALAMAN PERENCANAAN ASESMEN -->
 <section id="assessmentArea" class="hidden">
- <section class="card">
-  <div class="row-buttons">
-   <button id="backDashboardButton" class="secondary">Kembali ke Dashboard</button>
-  </div>
-  <h3>AI Asesmen Sumatif</h3>
-  <p style="color:#66768c;line-height:1.5">
-   Buat dan simpan perencanaan asesmen pembelajaran Anda.
-  </p>
- </section>
+  <section class="card">
+    <button id="backDashboardButton" class="secondary">Kembali ke Dashboard</button>
+    <h3>AI Asesmen Sumatif</h3>
+    <p style="color:#66768c;line-height:1.5">Buat dan simpan perencanaan asesmen pembelajaran Anda.</p>
+  </section>
+  <section class="card">
+    <h3>Tambah Perencanaan Asesmen</h3>
+    <div id="assessmentMessage" class="message"></div>
+    <form id="assessmentForm">
+      <label>Nama Perencanaan</label>
+      <input id="assessmentTitle" type="text" placeholder="Contoh: Asesmen Sumatif Matematika Semester 1" required>
+      <label>Mata Pelajaran</label>
+      <input id="assessmentSubject" type="text" placeholder="Contoh: Matematika" required>
+      <label>Kelas</label>
+      <select id="assessmentClass" required>
+        <option value="">Pilih kelas</option><option value="X">Kelas X</option><option value="XI">Kelas XI</option><option value="XII">Kelas XII</option>
+      </select>
+      <label>Semester</label>
+      <select id="assessmentSemester" required>
+        <option value="">Pilih semester</option><option value="Ganjil">Ganjil</option><option value="Genap">Genap</option>
+      </select>
+      <label>Tahun Pelajaran</label>
+      <input id="assessmentYear" type="text" value="2026/2027" required>
+      <label>Jenis Asesmen</label>
+      <select id="assessmentType" required>
+        <option value="">Pilih jenis asesmen</option>
+        <option value="Asesmen Diagnostik">Asesmen Diagnostik</option>
+        <option value="Asesmen Formatif">Asesmen Formatif</option>
+        <option value="Asesmen Sumatif">Asesmen Sumatif</option>
+        <option value="Penilaian Praktik">Penilaian Praktik</option>
+        <option value="Penilaian Proyek">Penilaian Proyek</option>
+      </select>
+      <button id="saveAssessmentButton" type="submit">Simpan Perencanaan</button>
+    </form>
+  </section>
+  <section class="card">
+    <h3>Daftar Perencanaan Saya</h3>
+    <div id="assessmentListMessage" class="message"></div>
+    <div id="assessmentList"><p style="color:#66768c">Memuat data perencanaan...</p></div>
+    <button id="refreshAssessmentButton" class="secondary">Muat Ulang Daftar</button>
+  </section>
+</section>
 
- <section class="card">
-  <h3>Tambah Perencanaan Asesmen</h3>
-  <div id="assessmentMessage" class="message"></div>
-
-  <form id="assessmentForm">
-   <label>Nama Perencanaan</label>
-   <input id="assessmentTitle" type="text" placeholder="Contoh: Asesmen Sumatif Matematika Semester 1" required>
-
-   <label>Mata Pelajaran</label>
-   <input id="assessmentSubject" type="text" placeholder="Contoh: Matematika" required>
-
-   <label>Kelas</label>
-   <select id="assessmentClass" required>
-    <option value="">Pilih kelas</option>
-    <option value="X">Kelas X</option>
-    <option value="XI">Kelas XI</option>
-    <option value="XII">Kelas XII</option>
-   </select>
-
-   <label>Semester</label>
-   <select id="assessmentSemester" required>
-    <option value="">Pilih semester</option>
-    <option value="Ganjil">Ganjil</option>
-    <option value="Genap">Genap</option>
-   </select>
-
-   <label>Tahun Pelajaran</label>
-   <input id="assessmentYear" type="text" value="2026/2027" required>
-
-   <label>Jenis Asesmen</label>
-   <select id="assessmentType" required>
-    <option value="">Pilih jenis asesmen</option>
-    <option value="Asesmen Diagnostik">Asesmen Diagnostik</option>
-    <option value="Asesmen Formatif">Asesmen Formatif</option>
-    <option value="Asesmen Sumatif">Asesmen Sumatif</option>
-    <option value="Penilaian Praktik">Penilaian Praktik</option>
-    <option value="Penilaian Proyek">Penilaian Proyek</option>
-   </select>
-
-   <button id="saveAssessmentButton" type="submit">Simpan Perencanaan</button>
-  </form>
- </section>
-
- <section class="card">
-  <h3>Daftar Perencanaan Saya</h3>
-  <div id="assessmentListMessage" class="message"></div>
-  <div id="assessmentList">
-   <p style="color:#66768c">Memuat data perencanaan...</p>
-  </div>
-  <button id="refreshAssessmentButton" class="secondary">Muat Ulang Daftar</button>
- </section>
+<section id="curriculumArea" class="hidden">
+  <section class="card">
+    <button id="backCurriculumButton" class="secondary">Kembali ke Dashboard</button>
+    <h3>Ruang Kurikulum</h3>
+    <p style="color:#66768c;line-height:1.6">Pilih mata pelajaran dan kelas untuk melihat Capaian Pembelajaran (CP) yang tersimpan di Bank CP RGC.</p>
+    <div id="curriculumMessage" class="message"></div>
+    <label>Mata Pelajaran</label>
+    <select id="curriculumSubject">
+      <option value="Ekonomi">Ekonomi</option>
+    </select>
+    <label>Kelas</label>
+    <select id="curriculumClass">
+      <option value="">Pilih kelas</option>
+      <option value="X">Kelas X</option>
+      <option value="XI">Kelas XI</option>
+      <option value="XII">Kelas XII</option>
+    </select>
+    <button id="showCPButton">Tampilkan CP</button>
+  </section>
+  <section class="card">
+    <h3>Bank Capaian Pembelajaran</h3>
+    <div id="cpResults"><p style="color:#66768c">Pilih mata pelajaran dan kelas, lalu tekan Tampilkan CP.</p></div>
+  </section>
 </section>
 </main>
 
 <footer>
- SMA PGRI Citra Cikidang<br>
- Rumah Guru Citra • Tahun Pelajaran 2026/2027
+  SMA PGRI Citra Cikidang<br>
+  Rumah Guru Citra • Tahun Pelajaran 2026/2027
 </footer>
 
 <script>
-// ====================================
-// KONFIGURASI SUPABASE
-// ====================================
 const SUPABASE_URL = "https://ngpnhfgnuuldhebipaxa.supabase.co";
 const SUPABASE_KEY = "sb_publishable_L0SnqIZuAYU7YqIHrn2I7w_XxYEHam3";
 const SITE_URL = "https://smacitracikidang-cyber.github.io/rumah-guru-citra/";
-
 const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let currentUser = null;
 let currentProfile = null;
 
-// ====================================
-// FUNGSI PESAN
-// ====================================
 function showMessage(id, text, type) {
- const box = document.getElementById(id);
- box.textContent = text;
- box.className = "message " + type;
- box.style.display = "block";
+  const box = document.getElementById(id);
+  box.textContent = text;
+  box.className = "message " + type;
+  box.style.display = "block";
 }
-
 function hideMessage(id) {
- const box = document.getElementById(id);
- box.style.display = "none";
+  const box = document.getElementById(id);
+  box.style.display = "none";
 }
-
-function showAuth() {
- document.getElementById("authArea").classList.remove("hidden");
- document.getElementById("dashboard").classList.add("hidden");
- document.getElementById("assessmentArea").classList.add("hidden");
-}
-
-function showDashboard() {
- document.getElementById("authArea").classList.add("hidden");
- document.getElementById("dashboard").classList.remove("hidden");
- document.getElementById("assessmentArea").classList.add("hidden");
-}
-
-function showAssessmentArea() {
- document.getElementById("authArea").classList.add("hidden");
- document.getElementById("dashboard").classList.add("hidden");
- document.getElementById("assessmentArea").classList.remove("hidden");
- loadAssessments();
-}
-
-// ====================================
-// LOGIN
-// ====================================
-document.getElementById("loginForm").addEventListener("submit", async function(e) {
- e.preventDefault();
-
- const button = document.getElementById("loginButton");
- button.disabled = true;
- button.textContent = "Memproses...";
- hideMessage("loginMessage");
-
- const email = document.getElementById("loginEmail").value.trim();
- const password = document.getElementById("loginPassword").value;
-
- try {
-  const { data, error } = await client.auth.signInWithPassword({ email, password });
-  if (error) throw error;
-  if (data.user) await loadDashboard(data.user);
- } catch (error) {
-  showMessage("loginMessage", "Login gagal: " + error.message, "error");
- } finally {
-  button.disabled = false;
-  button.textContent = "Masuk ke RGC";
- }
-});
-
-// ====================================
-// PENDAFTARAN
-// ====================================
-document.getElementById("signupForm").addEventListener("submit", async function(e) {
- e.preventDefault();
-
- const button = document.getElementById("signupButton");
- button.disabled = true;
- button.textContent = "Mendaftarkan...";
- hideMessage("signupMessage");
-
- const fullName = document.getElementById("fullName").value.trim();
- const email = document.getElementById("signupEmail").value.trim();
- const password = document.getElementById("signupPassword").value;
-
- try {
-  const { error } = await client.auth.signUp({
-   email,
-   password,
-   options: {
-    data: { full_name: fullName },
-    emailRedirectTo: SITE_URL
-   }
-  });
-
-  if (error) throw error;
-
-  showMessage(
-   "signupMessage",
-   "Pendaftaran berhasil dikirim. Silakan periksa email untuk melakukan verifikasi sebelum login.",
-   "success"
+function hideAllAreas() {
+  ["authArea","dashboard","assessmentArea","curriculumArea"].forEach(id =>
+    document.getElementById(id).classList.add("hidden")
   );
-  document.getElementById("signupForm").reset();
- } catch (error) {
-  showMessage("signupMessage", "Pendaftaran gagal: " + error.message, "error");
- } finally {
-  button.disabled = false;
-  button.textContent = "Daftar Akun Guru";
- }
-});
-
-// ====================================
-// MEMUAT PROFIL DAN DASHBOARD
-// ====================================
-async function loadDashboard(user) {
- const { data: profile, error } = await client
-  .from("profiles")
-  .select("full_name,email,role")
-  .eq("id", user.id)
-  .single();
-
- if (error || !profile) {
-  await client.auth.signOut();
-  currentUser = null;
-  currentProfile = null;
-  showAuth();
-  showMessage("loginMessage", "Profil belum tersedia. Silakan hubungi admin sekolah.", "error");
-  return;
- }
-
- currentUser = user;
- currentProfile = profile;
-
- document.getElementById("welcomeText").textContent =
-  "Selamat datang, " + (profile.full_name || profile.email);
-
- document.getElementById("roleText").textContent =
-  "Peran akun: " + profile.role.replace("_", " ");
-
- showDashboard();
+}
+function showAuth() {
+  hideAllAreas();
+  document.getElementById("authArea").classList.remove("hidden");
+}
+function showDashboard() {
+  hideAllAreas();
+  document.getElementById("dashboard").classList.remove("hidden");
+}
+function showAssessmentArea() {
+  hideAllAreas();
+  document.getElementById("assessmentArea").classList.remove("hidden");
+  loadAssessments();
+}
+function showCurriculumArea() {
+  hideAllAreas();
+  document.getElementById("curriculumArea").classList.remove("hidden");
+  document.getElementById("cpResults").innerHTML =
+    "<p style='color:#66768c'>Pilih mata pelajaran dan kelas, lalu tekan Tampilkan CP.</p>";
+  hideMessage("curriculumMessage");
 }
 
-// ====================================
-// BUKA DAN KEMBALI DARI MODUL
-// ====================================
-document.getElementById("openAssessmentButton").addEventListener("click", function() {
- if (!currentUser) return;
- showAssessmentArea();
-});
-
-document.getElementById("backDashboardButton").addEventListener("click", function() {
- showDashboard();
-});
-
-// ====================================
-// SIMPAN PERENCANAAN ASESMEN
-// ====================================
-document.getElementById("assessmentForm").addEventListener("submit", async function(e) {
- e.preventDefault();
-
- if (!currentUser) {
-  showMessage("assessmentMessage", "Sesi login tidak ditemukan. Silakan login kembali.", "error");
-  return;
- }
-
- const button = document.getElementById("saveAssessmentButton");
- button.disabled = true;
- button.textContent = "Menyimpan...";
- hideMessage("assessmentMessage");
-
- const record = {
-  owner_id: currentUser.id,
-  title: document.getElementById("assessmentTitle").value.trim(),
-  subject: document.getElementById("assessmentSubject").value.trim(),
-  class_level: document.getElementById("assessmentClass").value,
-  semester: document.getElementById("assessmentSemester").value,
-  academic_year: document.getElementById("assessmentYear").value.trim(),
-  assessment_type: document.getElementById("assessmentType").value,
-  status: "draft"
- };
-
- try {
-  const { error } = await client
-   .from("assessments")
-   .insert(record);
-
-  if (error) throw error;
-
-  showMessage("assessmentMessage", "Perencanaan asesmen berhasil disimpan.", "success");
-  document.getElementById("assessmentForm").reset();
-  document.getElementById("assessmentYear").value = "2026/2027";
-  await loadAssessments();
- } catch (error) {
-  showMessage("assessmentMessage", "Gagal menyimpan: " + error.message, "error");
- } finally {
-  button.disabled = false;
-  button.textContent = "Simpan Perencanaan";
- }
-});
-
-// ====================================
-// MENAMPILKAN DAFTAR PERENCANAAN
-// ====================================
-async function loadAssessments() {
- const list = document.getElementById("assessmentList");
- list.innerHTML = "<p style='color:#66768c'>Memuat data...</p>";
- hideMessage("assessmentListMessage");
-
- if (!currentUser) {
-  list.textContent = "Silakan login kembali.";
-  return;
- }
-
- try {
-  const { data, error } = await client
-   .from("assessments")
-   .select("id,title,subject,class_level,semester,academic_year,assessment_type,status,created_at")
-   .order("created_at", { ascending: false });
-
-  if (error) throw error;
-
-  list.innerHTML = "";
-
-  if (!data || data.length === 0) {
-   list.textContent = "Belum ada perencanaan asesmen. Silakan buat perencanaan pertama Anda.";
-   return;
+document.getElementById("loginForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  button.textContent = "Memproses...";
+  hideMessage("loginMessage");
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  try {
+    const { data, error } = await client.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    if (data.user) await loadDashboard(data.user);
+  } catch (error) {
+    showMessage("loginMessage", "Login gagal: " + error.message, "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Masuk ke RGC";
   }
+});
 
-  data.forEach(function(item) {
-   const card = document.createElement("div");
-   card.className = "assessment-item";
+document.getElementById("signupForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const button = document.getElementById("signupButton");
+  button.disabled = true;
+  button.textContent = "Mendaftarkan...";
+  hideMessage("signupMessage");
+  const fullName = document.getElementById("fullName").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
+  try {
+    const { error } = await client.auth.signUp({
+      email, password,
+      options: { data: { full_name: fullName }, emailRedirectTo: SITE_URL }
+    });
+    if (error) throw error;
+    showMessage("signupMessage", "Pendaftaran berhasil dikirim. Silakan periksa email untuk melakukan verifikasi sebelum login.", "success");
+    document.getElementById("signupForm").reset();
+  } catch (error) {
+    showMessage("signupMessage", "Pendaftaran gagal: " + error.message, "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Daftar Akun Guru";
+  }
+});
 
-   const title = document.createElement("h4");
-   title.textContent = item.title;
-
-   const subject = document.createElement("p");
-   subject.textContent = "Mata Pelajaran: " + item.subject;
-
-   const classInfo = document.createElement("p");
-   classInfo.textContent = "Kelas: " + item.class_level;
-
-   const semester = document.createElement("p");
-   semester.textContent = "Semester: " + item.semester + " • Tahun Pelajaran: " + item.academic_year;
-
-   const type = document.createElement("p");
-   type.textContent = "Jenis: " + item.assessment_type;
-
-   const status = document.createElement("span");
-   status.className = "status";
-   status.textContent = "Status: " + item.status;
-
-   card.append(title, subject, classInfo, semester, type, status);
-   list.appendChild(card);
-  });
-
- } catch (error) {
-  list.textContent = "";
-  showMessage("assessmentListMessage", "Gagal memuat daftar: " + error.message, "error");
- }
+async function loadDashboard(user) {
+  const { data: profile, error } = await client
+    .from("profiles").select("full_name,email,role").eq("id", user.id).single();
+  if (error || !profile) {
+    await client.auth.signOut();
+    currentUser = null;
+    currentProfile = null;
+    showAuth();
+    showMessage("loginMessage", "Profil belum tersedia. Silakan hubungi admin sekolah.", "error");
+    return;
+  }
+  currentUser = user;
+  currentProfile = profile;
+  document.getElementById("welcomeText").textContent =
+    "Selamat datang, " + (profile.full_name || profile.email);
+  document.getElementById("roleText").textContent =
+    "Peran akun: " + String(profile.role || "guru").replace("_", " ");
+  showDashboard();
 }
 
+document.getElementById("openAssessmentButton").addEventListener("click", function() {
+  if (currentUser) showAssessmentArea();
+});
+document.getElementById("openCurriculumButton").addEventListener("click", function() {
+  if (currentUser) showCurriculumArea();
+});
+document.getElementById("backDashboardButton").addEventListener("click", showDashboard);
+document.getElementById("backCurriculumButton").addEventListener("click", showDashboard);
+
+document.getElementById("assessmentForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  if (!currentUser) {
+    showMessage("assessmentMessage", "Sesi login tidak ditemukan. Silakan login kembali.", "error");
+    return;
+  }
+  const button = document.getElementById("saveAssessmentButton");
+  button.disabled = true;
+  button.textContent = "Menyimpan...";
+  hideMessage("assessmentMessage");
+  const record = {
+    owner_id: currentUser.id,
+    title: document.getElementById("assessmentTitle").value.trim(),
+    subject: document.getElementById("assessmentSubject").value.trim(),
+    class_level: document.getElementById("assessmentClass").value,
+    semester: document.getElementById("assessmentSemester").value,
+    academic_year: document.getElementById("assessmentYear").value.trim(),
+    assessment_type: document.getElementById("assessmentType").value,
+    status: "draft"
+  };
+  try {
+    const { error } = await client.from("assessments").insert(record);
+    if (error) throw error;
+    showMessage("assessmentMessage", "Perencanaan asesmen berhasil disimpan.", "success");
+    document.getElementById("assessmentForm").reset();
+    document.getElementById("assessmentYear").value = "2026/2027";
+    await loadAssessments();
+  } catch (error) {
+    showMessage("assessmentMessage", "Gagal menyimpan: " + error.message, "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Simpan Perencanaan";
+  }
+});
+
+async function loadAssessments() {
+  const list = document.getElementById("assessmentList");
+  list.innerHTML = "<p style='color:#66768c'>Memuat data...</p>";
+  hideMessage("assessmentListMessage");
+  if (!currentUser) {
+    list.textContent = "Silakan login kembali.";
+    return;
+  }
+  try {
+    const { data, error } = await client.from("assessments")
+      .select("id,title,subject,class_level,semester,academic_year,assessment_type,status,created_at")
+      .order("created_at", { ascending: false });
+    if (error) throw error;
+    list.innerHTML = "";
+    if (!data || data.length === 0) {
+      list.textContent = "Belum ada perencanaan asesmen. Silakan buat perencanaan pertama Anda.";
+      return;
+    }
+    data.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "assessment-item";
+      const title = document.createElement("h4");
+      title.textContent = item.title;
+      const subject = document.createElement("p");
+      subject.textContent = "Mata Pelajaran: " + item.subject;
+      const classInfo = document.createElement("p");
+      classInfo.textContent = "Kelas: " + item.class_level;
+      const semester = document.createElement("p");
+      semester.textContent = "Semester: " + item.semester + " • Tahun Pelajaran: " + item.academic_year;
+      const type = document.createElement("p");
+      type.textContent = "Jenis: " + item.assessment_type;
+      const status = document.createElement("span");
+      status.className = "status";
+      status.textContent = "Status: " + item.status;
+      card.append(title, subject, classInfo, semester, type, status);
+      list.appendChild(card);
+    });
+  } catch (error) {
+    list.textContent = "";
+    showMessage("assessmentListMessage", "Gagal memuat daftar: " + error.message, "error");
+  }
+}
 document.getElementById("refreshAssessmentButton").addEventListener("click", loadAssessments);
 
-// ====================================
-// LOGOUT
-// ====================================
+async function loadCP() {
+  const subject = document.getElementById("curriculumSubject").value;
+  const kelas = document.getElementById("curriculumClass").value;
+  const results = document.getElementById("cpResults");
+  results.innerHTML = "";
+  hideMessage("curriculumMessage");
+
+  if (!currentUser) {
+    showMessage("curriculumMessage", "Sesi login tidak ditemukan. Silakan login kembali.", "error");
+    return;
+  }
+  if (!kelas) {
+    showMessage("curriculumMessage", "Silakan pilih kelas terlebih dahulu.", "error");
+    return;
+  }
+
+  // Pemetaan fase: kelas X = E; kelas XI dan XII = F.
+  const fase = kelas === "X" ? "E" : "F";
+  results.innerHTML = "<p style='color:#66768c'>Mengambil data CP dari Supabase...</p>";
+
+  try {
+    const { data, error } = await client.from("cp_bank")
+      .select("subject,phase,element,cp_text,source_title,source_reference,effective_year,is_verified,jenjang,kelas_target")
+      .eq("subject", subject)
+      .eq("phase", fase)
+      .eq("jenjang", "SMA")
+      .order("element", { ascending: true });
+
+    if (error) throw error;
+
+    const matched = (data || []).filter(row =>
+      Array.isArray(row.kelas_target) && row.kelas_target.includes(kelas)
+    );
+
+    results.innerHTML = "";
+    if (matched.length === 0) {
+      const note = document.createElement("div");
+      note.className = "message info";
+      note.style.display = "block";
+      if (kelas === "X") {
+        note.textContent = "Bank CP RGC belum memiliki CP " + subject + " Fase E untuk kelas X. RGC tidak akan membuat atau mengisi CP resmi yang belum tersedia. Silakan tambahkan data dari dokumen resmi yang telah diverifikasi.";
+      } else {
+        note.textContent = "Data CP " + subject + " Fase " + fase + " untuk kelas " + kelas + " belum ditemukan di Bank CP. Periksa data cp_bank dan pastikan kelas_target memuat " + kelas + ".";
+      }
+      results.appendChild(note);
+      return;
+    }
+
+    matched.forEach(row => {
+      const card = document.createElement("article");
+      card.className = "cp-item";
+      const heading = document.createElement("h4");
+      heading.textContent = row.element || "Capaian Pembelajaran";
+      const meta = document.createElement("p");
+      meta.textContent = row.subject + " • Fase " + row.phase + " • Kelas " + kelas + " • Jenjang " + row.jenjang;
+      const content = document.createElement("div");
+      content.className = "cp-text";
+      content.textContent = row.cp_text;
+      const source = document.createElement("div");
+      source.className = "source";
+      source.textContent = "Sumber: " + (row.source_title || "Belum dicantumkan") +
+        (row.source_reference ? " | " + row.source_reference : "") +
+        " | Tahun: " + (row.effective_year || "-") +
+        " | Status verifikasi: " + (row.is_verified ? "Terverifikasi" : "Belum diverifikasi");
+      card.append(heading, meta, content, source);
+      results.appendChild(card);
+    });
+  } catch (error) {
+    results.innerHTML = "";
+    showMessage("curriculumMessage", "Gagal mengambil Bank CP: " + error.message, "error");
+  }
+}
+document.getElementById("showCPButton").addEventListener("click", loadCP);
+
 document.getElementById("logoutButton").addEventListener("click", async function() {
- const { error } = await client.auth.signOut();
-
- if (error) {
-  alert("Gagal keluar: " + error.message);
-  return;
- }
-
- currentUser = null;
- currentProfile = null;
- showAuth();
-});
-
-// ====================================
-// PERIKSA SESI LOGIN SAAT HALAMAN DIBUKA
-// ====================================
-client.auth.getSession().then(async function(result) {
- const session = result.data.session;
- if (session) await loadDashboard(session.user);
-});
-
-client.auth.onAuthStateChange(function(event, session) {
- if (event === "SIGNED_OUT") {
+  const { error } = await client.auth.signOut();
+  if (error) {
+    alert("Gagal keluar: " + error.message);
+    return;
+  }
   currentUser = null;
   currentProfile = null;
   showAuth();
- }
+});
+
+client.auth.getSession().then(async function(result) {
+  const session = result.data.session;
+  if (session) await loadDashboard(session.user);
+});
+client.auth.onAuthStateChange(function(event) {
+  if (event === "SIGNED_OUT") {
+    currentUser = null;
+    currentProfile = null;
+    showAuth();
+  }
 });
 </script>
 </body>
