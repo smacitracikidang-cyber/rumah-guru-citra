@@ -226,101 +226,98 @@ footer{text-align:center;padding:25px;color:#718096;font-size:13px}
     </div>
   </section>
 
-  <!-- EDITOR TP BARU -->
+  <!-- EDITOR TP -->
   <section id="tpEditorCard" class="card hidden">
     <h3>Panduan Penyusunan Tujuan Pembelajaran (TP)</h3>
-
     <div id="tpMessage" class="message"></div>
     <p id="selectedCPInfo" style="color:#66768c;line-height:1.6"></p>
 
     <div class="tp-guide">
       <h4>Alur Penyusunan TP</h4>
       1. Pahami CP resmi yang dipilih.<br>
-      2. Analisis kompetensi dan materi.<br>
-      3. Tentukan kemampuan yang akan dicapai.<br>
-      4. Minta bantuan AI menyusun alternatif TP.<br>
-      5. Tinjau dan sempurnakan rumusan.<br>
-      6. Simpan TP setelah disetujui guru.
+      2. Analisis kompetensi, materi, dan konteks.<br>
+      3. Periksa KKO dan tingkat kognitifnya.<br>
+      4. Minta bantuan AI untuk menyusun alternatif.<br>
+      5. Pilih satu TP, periksa, dan sempurnakan.<br>
+      6. Setujui dan simpan setelah semua komponen diperiksa.
     </div>
 
-    <!-- TAHAP 1 -->
     <div class="tp-step">
       <h4>Tahap 1. Analisis Capaian Pembelajaran</h4>
-
       <label>Kompetensi yang ingin dikembangkan</label>
-      <textarea id="tpCompetency"
-        placeholder="Contoh: Peserta didik mampu menganalisis peran koperasi dalam perekonomian."></textarea>
-
+      <textarea id="tpCompetency" placeholder="Kemampuan yang ingin dikembangkan berdasarkan CP."></textarea>
       <label>Materi atau konsep yang akan dipelajari</label>
-      <textarea id="tpMaterial"
-        placeholder="Contoh: Pengertian, prinsip, jenis, tujuan, dan peran koperasi."></textarea>
-
+      <textarea id="tpMaterial" placeholder="Materi atau konsep pembelajaran."></textarea>
       <label>Konteks pembelajaran</label>
-      <textarea id="tpContext"
-        placeholder="Contoh: Kegiatan koperasi dan kehidupan ekonomi masyarakat sekitar."></textarea>
+      <textarea id="tpContext" placeholder="Konteks atau contoh nyata di lingkungan peserta didik."></textarea>
     </div>
 
-    <!-- TAHAP 2 -->
     <div class="tp-step">
-      <h4>Tahap 2. Bantuan AI Menyusun TP</h4>
-
-      <p class="small-note">
-        RGC membuat prompt berdasarkan CP resmi dan analisis yang Anda masukkan.
-        Salin prompt ke ChatGPT untuk memperoleh alternatif rumusan TP.
-      </p>
-
+      <h4>Tahap 2. Bantuan AI Menyusun Alternatif TP</h4>
+      <p class="small-note">RGC membuat prompt berdasarkan CP resmi dan analisis guru. Salin prompt ke ChatGPT. Minta ChatGPT memberikan satu rekomendasi TP dalam format terstruktur.</p>
       <button id="generatePromptButton" type="button">Buat Prompt AI</button>
-
       <div class="ai-prompt">
         <label>Prompt untuk ChatGPT</label>
-        <textarea id="aiPromptText" rows="12"
-          placeholder="Prompt AI akan muncul di sini..." readonly></textarea>
-
-        <button id="copyPromptButton" type="button" class="secondary">
-          Salin Prompt AI
-        </button>
+        <textarea id="aiPromptText" rows="12" placeholder="Prompt AI akan muncul di sini..." readonly></textarea>
+        <button id="copyPromptButton" type="button" class="secondary">Salin Prompt AI</button>
       </div>
     </div>
 
-    <!-- TAHAP 3 -->
     <div class="tp-step">
       <h4>Tahap 3. Masukkan Hasil Bantuan AI</h4>
-
-      <p class="small-note">
-        Setelah ChatGPT memberikan alternatif TP, salin hasilnya dan tempelkan ke kolom berikut.
-      </p>
-
-      <label>Hasil rumusan TP dari ChatGPT</label>
-      <textarea id="aiResultText" rows="8"
-        placeholder="Tempelkan hasil rumusan TP dari ChatGPT di sini."></textarea>
-
-      <button id="useAIResultButton" type="button" class="secondary">
-        Gunakan Hasil AI sebagai Rumusan TP
-      </button>
+      <p class="small-note">Tempel jawaban ChatGPT. Setelah itu, pilih dan salin satu alternatif TP yang akan digunakan ke kolom Rumusan TP pada Tahap 4. Jangan menyalin seluruh analisis AI sebagai satu TP.</p>
+      <label>Hasil lengkap dari ChatGPT (bahan pemeriksaan)</label>
+      <textarea id="aiResultText" rows="9" placeholder="Tempel seluruh jawaban ChatGPT di sini untuk dibaca dan diperiksa."></textarea>
+      <p class="small-note">Catatan: tombol di bawah menyalin seluruh teks sebagai bahan awal. Guru tetap harus memilih satu rumusan TP dan melengkapi komponennya pada Tahap 4.</p>
+      <button id="useAIResultButton" type="button" class="secondary">Salin Hasil AI ke Kolom Rumusan (untuk diedit)</button>
     </div>
 
-    <!-- TAHAP 4 -->
     <div class="tp-step">
       <h4>Tahap 4. Pemeriksaan dan Penyempurnaan Guru</h4>
-
       <label>Judul / Fokus Tujuan Pembelajaran</label>
-      <input id="tpTitle" type="text"
-        placeholder="Tuliskan judul TP">
+      <input id="tpTitle" type="text" placeholder="Contoh: Menganalisis Peran Koperasi dalam Perekonomian">
 
-      <label>Rumusan Tujuan Pembelajaran</label>
-      <textarea id="tpContent" rows="8"
-        placeholder="Guru meninjau dan menyempurnakan rumusan TP di sini."></textarea>
+      <label>Rumusan Tujuan Pembelajaran (satu TP saja)</label>
+      <textarea id="tpContent" rows="4" placeholder="Peserta didik mampu ..."></textarea>
+
+      <label>KKO (Kata Kerja Operasional) utama</label>
+      <input id="tpKKO" type="text" placeholder="Contoh: Menganalisis">
+
+      <label>Tingkat kognitif</label>
+      <select id="tpCognitive">
+        <option value="">Pilih tingkat kognitif</option>
+        <option value="C1 – Mengingat">C1 – Mengingat</option>
+        <option value="C2 – Memahami">C2 – Memahami</option>
+        <option value="C3 – Menerapkan">C3 – Menerapkan</option>
+        <option value="C4 – Menganalisis">C4 – Menganalisis</option>
+        <option value="C5 – Mengevaluasi">C5 – Mengevaluasi</option>
+        <option value="C6 – Mencipta">C6 – Mencipta</option>
+      </select>
+
+      <label>Alasan pemilihan KKO</label>
+      <textarea id="tpKKOReason" rows="3" placeholder="Jelaskan mengapa KKO tersebut sesuai dengan tuntutan CP dan kemampuan yang diharapkan."></textarea>
+
+      <label>Materi atau konsep terkait</label>
+      <textarea id="tpFinalMaterial" rows="2" placeholder="Materi yang mendukung pencapaian TP."></textarea>
+
+      <label>Indikator ketercapaian TP</label>
+      <textarea id="tpIndicators" rows="3" placeholder="Tuliskan perilaku atau bukti yang dapat diamati untuk menunjukkan TP tercapai."></textarea>
+
+      <label>Bukti asesmen</label>
+      <textarea id="tpEvidence" rows="2" placeholder="Contoh: laporan analisis, peta konsep, presentasi, atau lembar kerja."></textarea>
+
+      <label style="display:flex;align-items:flex-start;gap:10px;margin:14px 0;">
+        <input id="tpTeacherApproval" type="checkbox" style="width:auto;margin:3px 0 0;">
+        <span>Saya telah memeriksa kesesuaian TP dengan CP resmi, KKO, materi, indikator, dan bukti asesmen. Saya menyetujui TP ini untuk disimpan.</span>
+      </label>
 
       <div class="tp-actions">
-        <button id="saveTPButton" type="button">Simpan TP</button>
+        <button id="saveTPButton" type="button">Setujui dan Simpan TP</button>
         <button id="cancelTPButton" type="button" class="secondary">Batal</button>
       </div>
     </div>
 
-    <p class="source">
-      Catatan: AI hanya memberikan alternatif rumusan.
-      Guru bertanggung jawab memeriksa kesesuaian TP dengan CP resmi sebelum menyimpannya.
-    </p>
+    <p class="source">Catatan: KKO dan tingkat kognitif merupakan panduan analisis, bukan penetapan otomatis. Guru harus menilai kesesuaiannya dengan CP, konteks, dan karakteristik peserta didik. AI hanya memberikan usulan; guru bertanggung jawab atas persetujuan akhir.</p>
   </section>
 
   <!-- TP TERSIMPAN -->
@@ -822,9 +819,18 @@ FORMAT JAWABAN:
 A. Analisis CP
 B. Kompetensi yang perlu dikembangkan
 C. Materi atau konsep
-D. Alternatif rumusan TP (nomor 1 sampai 5)
-E. Bukti atau indikator ketercapaian
-F. Catatan pertimbangan untuk guru
+D. Berikan 3 alternatif TP. Untuk setiap alternatif, tuliskan:
+   - Judul TP
+   - Rumusan TP satu kalimat yang jelas
+   - KKO utama
+   - Perkiraan tingkat kognitif C1-C6 beserta alasan
+   - Alasan kesesuaian rumusan dengan CP
+   - Indikator ketercapaian yang dapat diamati
+   - Contoh bukti asesmen
+E. Pilih satu rekomendasi TP utama dan tuliskan kembali seluruh komponennya secara terpisah.
+F. Catatan pertimbangan untuk guru.
+
+Jangan menganggap tingkat C1-C6 sebagai label otomatis yang mutlak. Tentukan berdasarkan proses berpikir yang benar-benar diminta oleh rumusan, bukan hanya mengandalkan satu kata kerja. Jika ragu, jelaskan kepada guru.
 
 Penting:
 Hasil Anda adalah usulan profesional yang harus ditinjau dan disetujui guru. Jangan menyatakan bahwa TP tersebut merupakan TP resmi pemerintah.`;
@@ -875,35 +881,24 @@ document.getElementById("copyPromptButton").addEventListener("click", async func
 });
 
 // ==========================================
-// GUNAKAN HASIL AI
+// GUNAKAN HASIL AI SEBAGAI BAHAN AWAL
 // ==========================================
 document.getElementById("useAIResultButton").addEventListener("click", function() {
   const result = document.getElementById("aiResultText").value.trim();
-
   if (!result) {
-    showMessage("tpMessage", "Tempelkan hasil dari ChatGPT terlebih dahulu.", "error");
+    showMessage("tpMessage", "Tempelkan hasil ChatGPT terlebih dahulu.", "error");
     return;
   }
-
   document.getElementById("tpContent").value = result;
-
   if (!document.getElementById("tpTitle").value.trim()) {
-    const subject = selectedCP ? selectedCP.subject : "Pembelajaran";
-    const kelas = document.getElementById("curriculumClass").value;
-    document.getElementById("tpTitle").value =
-      "TP " + subject + " - Kelas " + kelas;
+    document.getElementById("tpTitle").value = "TP " +
+      (selectedCP ? selectedCP.subject : "Pembelajaran") +
+      " - Kelas " + document.getElementById("curriculumClass").value;
   }
-
-  showMessage(
-    "tpMessage",
-    "Hasil AI sudah dipindahkan ke kolom rumusan TP. Silakan periksa dan edit sebelum menyimpan.",
-    "success"
-  );
-
-  document.getElementById("tpContent").scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
+  showMessage("tpMessage",
+    "Hasil AI disalin sebagai bahan awal. Pilih satu rumusan TP saja, lalu lengkapi judul, KKO, tingkat kognitif, alasan, indikator, dan bukti asesmen. Jangan simpan seluruh analisis AI sebagai satu TP.",
+    "info");
+  document.getElementById("tpContent").scrollIntoView({behavior:"smooth",block:"center"});
 });
 
 // ==========================================
@@ -917,12 +912,33 @@ async function saveTP() {
 
   const kelas = document.getElementById("curriculumClass").value;
   const title = document.getElementById("tpTitle").value.trim();
-  const content = document.getElementById("tpContent").value.trim();
+  const objective = document.getElementById("tpContent").value.trim();
+  const kko = document.getElementById("tpKKO").value.trim();
+  const cognitive = document.getElementById("tpCognitive").value;
+  const reason = document.getElementById("tpKKOReason").value.trim();
+  const material = document.getElementById("tpFinalMaterial").value.trim();
+  const indicators = document.getElementById("tpIndicators").value.trim();
+  const evidence = document.getElementById("tpEvidence").value.trim();
+  const approved = document.getElementById("tpTeacherApproval").checked;
 
-  if (!kelas || !title || !content) {
-    showMessage("tpMessage", "Lengkapi judul dan rumusan TP terlebih dahulu.", "error");
+  if (!title || !objective || !kko || !cognitive || !reason || !material || !indicators || !evidence) {
+    showMessage("tpMessage", "Lengkapi judul, rumusan, KKO, tingkat kognitif, alasan, materi, indikator, dan bukti asesmen.", "error");
     return;
   }
+  if (!approved) {
+    showMessage("tpMessage", "Beri persetujuan guru setelah memeriksa seluruh komponen TP.", "error");
+    return;
+  }
+
+  const content =
+    "RUMUSAN TUJUAN PEMBELAJARAN\n" + objective +
+    "\n\nKKO UTAMA\n" + kko +
+    "\n\nTINGKAT KOGNITIF\n" + cognitive +
+    "\n\nALASAN PEMILIHAN KKO\n" + reason +
+    "\n\nMATERI / KONSEP\n" + material +
+    "\n\nINDIKATOR KETERCAPAIAN\n" + indicators +
+    "\n\nBUKTI ASESMEN\n" + evidence +
+    "\n\nPERSETUJUAN GURU\nDisetujui oleh guru setelah pemeriksaan.";
 
   const button = document.getElementById("saveTPButton");
   button.disabled = true;
@@ -938,26 +954,25 @@ async function saveTP() {
     document_type: "TP",
     title: title,
     content: content,
-    status: "draft"
+    status: "approved"
   };
 
   try {
     const { error } = await client.from("curriculum_documents").insert(record);
-
     if (error) throw error;
 
-    showMessage("tpMessage", "TP berhasil disimpan pada akun Anda.", "success");
-
-    // Bersihkan kolom rumusan setelah berhasil disimpan.
-    document.getElementById("tpTitle").value = "";
-    document.getElementById("tpContent").value = "";
-
+    showMessage("tpMessage", "TP berhasil disimpan dengan status disetujui guru.", "success");
+    ["tpTitle","tpContent","tpKKO","tpKKOReason","tpFinalMaterial","tpIndicators","tpEvidence"].forEach(id => {
+      document.getElementById(id).value = "";
+    });
+    document.getElementById("tpCognitive").value = "";
+    document.getElementById("tpTeacherApproval").checked = false;
     await loadSavedTPs();
   } catch (error) {
     showMessage("tpMessage", "Gagal menyimpan TP: " + error.message, "error");
   } finally {
     button.disabled = false;
-    button.textContent = "Simpan TP";
+    button.textContent = "Setujui dan Simpan TP";
   }
 }
 
