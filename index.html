@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -5,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rumah Guru Citra (RGC)</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f0f4fa;color:#183252}
@@ -19,7 +21,7 @@ main{max-width:1000px;margin:30px auto;padding:18px}
 .card{background:white;padding:25px;border-radius:15px;box-shadow:0 5px 20px #102b5010;margin-bottom:18px}
 h3{margin-top:0;color:#174b89}
 input,select,textarea{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ccd7e5;border-radius:8px;font-size:15px;background:white;color:#183252}
-textarea{min-height:90px;resize:vertical}
+textarea{min-height:90px;resize:vertical;line-height:1.5}
 button{width:100%;padding:13px;border:0;border-radius:8px;background:#174b89;color:white;font-size:15px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.6;cursor:wait}
 .secondary{background:#e8f0fa;color:#174b89;margin-top:10px}
@@ -32,21 +34,34 @@ button:disabled{opacity:.6;cursor:wait}
 .module h4{margin:0 0 8px;color:#174b89}
 .module p{color:#66768c;line-height:1.5}
 .module button{margin-top:8px}
-.row-buttons{display:flex;gap:10px;flex-wrap:wrap}
-.row-buttons button{flex:1}
 .assessment-item,.cp-item{border:1px solid #dce5f1;border-radius:10px;padding:15px;margin:12px 0;background:#fff}
 .assessment-item h4,.cp-item h4{margin:0 0 8px;color:#174b89}
 .assessment-item p,.cp-item p{margin:5px 0;color:#63758c;font-size:14px;line-height:1.6}
 .status{display:inline-block;background:#fff4d6;color:#805900;padding:5px 9px;border-radius:20px;font-size:12px;margin-top:8px}
 .cp-text{white-space:pre-wrap;line-height:1.7;color:#243b53;margin-top:10px}
-.source{font-size:12px;color:#718096;margin-top:12px}
+.source{font-size:12px;color:#718096;margin-top:12px;line-height:1.6}
 .tp-editor{border:1px solid #b9cde6;background:#f8fbff;padding:16px;border-radius:10px;margin-top:16px}
 .tp-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .tp-actions button{flex:1}
+.tp-guide{background:#edf4ff;border:1px solid #d5e4f7;padding:15px;border-radius:10px;margin:15px 0;line-height:1.7}
+.tp-guide h4{margin:0 0 8px;color:#174b89}
+.tp-step{border:1px solid #dce5f1;padding:15px;border-radius:10px;margin:14px 0;background:white}
+.tp-step h4{margin:0 0 10px;color:#174b89}
+.ai-prompt{background:#f8fbff;border:1px solid #b9cde6;padding:14px;border-radius:10px;margin:12px 0}
+.ai-result{background:#f8fbff;border:1px solid #b9cde6;padding:14px;border-radius:10px;margin:12px 0}
+.small-note{font-size:13px;color:#718096;line-height:1.6}
 footer{text-align:center;padding:25px;color:#718096;font-size:13px}
-@media(max-width:650px){.container{grid-template-columns:1fr}main{margin:18px auto}.hero h2{font-size:23px}header{padding:20px}.card{padding:19px}}
+@media(max-width:650px){
+ .container{grid-template-columns:1fr}
+ main{margin:18px auto}
+ .hero h2{font-size:23px}
+ header{padding:20px}
+ .card{padding:19px}
+ .tp-actions{flex-direction:column}
+}
 </style>
 </head>
+
 <body>
 <header>
   <h1>RUMAH GURU CITRA</h1>
@@ -59,6 +74,7 @@ footer{text-align:center;padding:25px;color:#718096;font-size:13px}
   <p>Satu ruang digital untuk mendukung profesionalisme, kreativitas, dan kolaborasi guru.</p>
 </section>
 
+<!-- LOGIN DAN PENDAFTARAN -->
 <div id="authArea" class="container">
   <section class="card">
     <h3>Login Guru</h3>
@@ -71,9 +87,12 @@ footer{text-align:center;padding:25px;color:#718096;font-size:13px}
       <button id="loginButton" type="submit">Masuk ke RGC</button>
     </form>
   </section>
+
   <section class="card">
     <h3>Pendaftaran Guru</h3>
-    <p style="color:#66768c;font-size:14px;line-height:1.5">Pendaftaran hanya untuk email yang telah didaftarkan oleh admin sekolah.</p>
+    <p style="color:#66768c;font-size:14px;line-height:1.5">
+      Pendaftaran hanya untuk email yang telah didaftarkan oleh admin sekolah.
+    </p>
     <div id="signupMessage" class="message"></div>
     <form id="signupForm">
       <label>Nama Lengkap</label>
@@ -87,6 +106,7 @@ footer{text-align:center;padding:25px;color:#718096;font-size:13px}
   </section>
 </div>
 
+<!-- DASHBOARD -->
 <section id="dashboard" class="card hidden">
   <h3>Dashboard Rumah Guru Citra</h3>
   <p id="welcomeText"></p>
@@ -109,33 +129,46 @@ footer{text-align:center;padding:25px;color:#718096;font-size:13px}
     <p>Pengelolaan administrasi dan dokumen guru.</p>
     <small>Dalam pengembangan</small>
   </div>
+
   <button id="logoutButton" class="secondary">Keluar dari RGC</button>
 </section>
 
+<!-- ASESMEN -->
 <section id="assessmentArea" class="hidden">
   <section class="card">
     <button id="backDashboardButton" class="secondary">Kembali ke Dashboard</button>
     <h3>AI Asesmen Sumatif</h3>
     <p style="color:#66768c;line-height:1.5">Buat dan simpan perencanaan asesmen pembelajaran Anda.</p>
   </section>
+
   <section class="card">
     <h3>Tambah Perencanaan Asesmen</h3>
     <div id="assessmentMessage" class="message"></div>
     <form id="assessmentForm">
       <label>Nama Perencanaan</label>
       <input id="assessmentTitle" type="text" placeholder="Contoh: Asesmen Sumatif Matematika Semester 1" required>
+
       <label>Mata Pelajaran</label>
       <input id="assessmentSubject" type="text" placeholder="Contoh: Matematika" required>
+
       <label>Kelas</label>
       <select id="assessmentClass" required>
-        <option value="">Pilih kelas</option><option value="X">Kelas X</option><option value="XI">Kelas XI</option><option value="XII">Kelas XII</option>
+        <option value="">Pilih kelas</option>
+        <option value="X">Kelas X</option>
+        <option value="XI">Kelas XI</option>
+        <option value="XII">Kelas XII</option>
       </select>
+
       <label>Semester</label>
       <select id="assessmentSemester" required>
-        <option value="">Pilih semester</option><option value="Ganjil">Ganjil</option><option value="Genap">Genap</option>
+        <option value="">Pilih semester</option>
+        <option value="Ganjil">Ganjil</option>
+        <option value="Genap">Genap</option>
       </select>
+
       <label>Tahun Pelajaran</label>
       <input id="assessmentYear" type="text" value="2026/2027" required>
+
       <label>Jenis Asesmen</label>
       <select id="assessmentType" required>
         <option value="">Pilih jenis asesmen</option>
@@ -145,9 +178,11 @@ footer{text-align:center;padding:25px;color:#718096;font-size:13px}
         <option value="Penilaian Praktik">Penilaian Praktik</option>
         <option value="Penilaian Proyek">Penilaian Proyek</option>
       </select>
+
       <button id="saveAssessmentButton" type="submit">Simpan Perencanaan</button>
     </form>
   </section>
+
   <section class="card">
     <h3>Daftar Perencanaan Saya</h3>
     <div id="assessmentListMessage" class="message"></div>
@@ -156,16 +191,23 @@ footer{text-align:center;padding:25px;color:#718096;font-size:13px}
   </section>
 </section>
 
+<!-- RUANG KURIKULUM -->
 <section id="curriculumArea" class="hidden">
+
   <section class="card">
     <button id="backCurriculumButton" class="secondary">Kembali ke Dashboard</button>
     <h3>Ruang Kurikulum</h3>
-    <p style="color:#66768c;line-height:1.6">Pilih mata pelajaran dan kelas untuk melihat Capaian Pembelajaran (CP) yang tersimpan di Bank CP RGC.</p>
+    <p style="color:#66768c;line-height:1.6">
+      Pilih mata pelajaran dan kelas untuk melihat Capaian Pembelajaran (CP) yang tersimpan di Bank CP RGC.
+    </p>
+
     <div id="curriculumMessage" class="message"></div>
+
     <label>Mata Pelajaran</label>
     <select id="curriculumSubject">
       <option value="Ekonomi">Ekonomi</option>
     </select>
+
     <label>Kelas</label>
     <select id="curriculumClass">
       <option value="">Pilih kelas</option>
@@ -173,30 +215,121 @@ footer{text-align:center;padding:25px;color:#718096;font-size:13px}
       <option value="XI">Kelas XI</option>
       <option value="XII">Kelas XII</option>
     </select>
+
     <button id="showCPButton">Tampilkan CP</button>
   </section>
+
   <section class="card">
     <h3>Bank Capaian Pembelajaran</h3>
-    <div id="cpResults"><p style="color:#66768c">Pilih mata pelajaran dan kelas, lalu tekan Tampilkan CP.</p></div>
+    <div id="cpResults">
+      <p style="color:#66768c">Pilih mata pelajaran dan kelas, lalu tekan Tampilkan CP.</p>
+    </div>
   </section>
+
+  <!-- EDITOR TP BARU -->
   <section id="tpEditorCard" class="card hidden">
-    <h3>Penyusunan Tujuan Pembelajaran (TP)</h3>
+    <h3>Panduan Penyusunan Tujuan Pembelajaran (TP)</h3>
+
     <div id="tpMessage" class="message"></div>
     <p id="selectedCPInfo" style="color:#66768c;line-height:1.6"></p>
-    <label>Judul / Fokus Tujuan Pembelajaran</label>
-    <input id="tpTitle" type="text" placeholder="Contoh: Menganalisis peran badan usaha dalam perekonomian" required>
-    <label>Rumusan Tujuan Pembelajaran</label>
-    <textarea id="tpContent" rows="7" placeholder="Tuliskan rumusan TP yang akan dicapai peserta didik. Gunakan kata kerja operasional yang dapat diamati dan diukur."></textarea>
-    <div class="tp-actions">
-      <button id="saveTPButton" type="button">Simpan TP</button>
-      <button id="cancelTPButton" type="button" class="secondary">Batal</button>
+
+    <div class="tp-guide">
+      <h4>Alur Penyusunan TP</h4>
+      1. Pahami CP resmi yang dipilih.<br>
+      2. Analisis kompetensi dan materi.<br>
+      3. Tentukan kemampuan yang akan dicapai.<br>
+      4. Minta bantuan AI menyusun alternatif TP.<br>
+      5. Tinjau dan sempurnakan rumusan.<br>
+      6. Simpan TP setelah disetujui guru.
     </div>
-    <p class="source">Catatan: CP resmi tetap menjadi acuan. TP merupakan rancangan pembelajaran yang disusun dan ditinjau guru untuk kelas yang dipilih.</p>
+
+    <!-- TAHAP 1 -->
+    <div class="tp-step">
+      <h4>Tahap 1. Analisis Capaian Pembelajaran</h4>
+
+      <label>Kompetensi yang ingin dikembangkan</label>
+      <textarea id="tpCompetency"
+        placeholder="Contoh: Peserta didik mampu menganalisis peran koperasi dalam perekonomian."></textarea>
+
+      <label>Materi atau konsep yang akan dipelajari</label>
+      <textarea id="tpMaterial"
+        placeholder="Contoh: Pengertian, prinsip, jenis, tujuan, dan peran koperasi."></textarea>
+
+      <label>Konteks pembelajaran</label>
+      <textarea id="tpContext"
+        placeholder="Contoh: Kegiatan koperasi dan kehidupan ekonomi masyarakat sekitar."></textarea>
+    </div>
+
+    <!-- TAHAP 2 -->
+    <div class="tp-step">
+      <h4>Tahap 2. Bantuan AI Menyusun TP</h4>
+
+      <p class="small-note">
+        RGC membuat prompt berdasarkan CP resmi dan analisis yang Anda masukkan.
+        Salin prompt ke ChatGPT untuk memperoleh alternatif rumusan TP.
+      </p>
+
+      <button id="generatePromptButton" type="button">Buat Prompt AI</button>
+
+      <div class="ai-prompt">
+        <label>Prompt untuk ChatGPT</label>
+        <textarea id="aiPromptText" rows="12"
+          placeholder="Prompt AI akan muncul di sini..." readonly></textarea>
+
+        <button id="copyPromptButton" type="button" class="secondary">
+          Salin Prompt AI
+        </button>
+      </div>
+    </div>
+
+    <!-- TAHAP 3 -->
+    <div class="tp-step">
+      <h4>Tahap 3. Masukkan Hasil Bantuan AI</h4>
+
+      <p class="small-note">
+        Setelah ChatGPT memberikan alternatif TP, salin hasilnya dan tempelkan ke kolom berikut.
+      </p>
+
+      <label>Hasil rumusan TP dari ChatGPT</label>
+      <textarea id="aiResultText" rows="8"
+        placeholder="Tempelkan hasil rumusan TP dari ChatGPT di sini."></textarea>
+
+      <button id="useAIResultButton" type="button" class="secondary">
+        Gunakan Hasil AI sebagai Rumusan TP
+      </button>
+    </div>
+
+    <!-- TAHAP 4 -->
+    <div class="tp-step">
+      <h4>Tahap 4. Pemeriksaan dan Penyempurnaan Guru</h4>
+
+      <label>Judul / Fokus Tujuan Pembelajaran</label>
+      <input id="tpTitle" type="text"
+        placeholder="Tuliskan judul TP">
+
+      <label>Rumusan Tujuan Pembelajaran</label>
+      <textarea id="tpContent" rows="8"
+        placeholder="Guru meninjau dan menyempurnakan rumusan TP di sini."></textarea>
+
+      <div class="tp-actions">
+        <button id="saveTPButton" type="button">Simpan TP</button>
+        <button id="cancelTPButton" type="button" class="secondary">Batal</button>
+      </div>
+    </div>
+
+    <p class="source">
+      Catatan: AI hanya memberikan alternatif rumusan.
+      Guru bertanggung jawab memeriksa kesesuaian TP dengan CP resmi sebelum menyimpannya.
+    </p>
   </section>
+
+  <!-- TP TERSIMPAN -->
   <section class="card">
     <h3>TP yang Telah Disimpan</h3>
     <div id="savedTPMessage" class="message"></div>
-    <div id="savedTPList"><p style="color:#66768c">Pilih kelas untuk melihat TP yang tersimpan.</p></div>
+    <div id="savedTPList">
+      <p style="color:#66768c">Pilih kelas untuk melihat TP yang tersimpan.</p>
+    </div>
     <button id="refreshTPButton" class="secondary" type="button">Muat Ulang TP</button>
   </section>
 </section>
@@ -208,61 +341,84 @@ footer{text-align:center;padding:25px;color:#718096;font-size:13px}
 </footer>
 
 <script>
+// ==========================================
+// KONFIGURASI SUPABASE
+// ==========================================
 const SUPABASE_URL = "https://ngpnhfgnuuldhebipaxa.supabase.co";
 const SUPABASE_KEY = "sb_publishable_L0SnqIZuAYU7YqIHrn2I7w_XxYEHam3";
 const SITE_URL = "https://smacitracikidang-cyber.github.io/rumah-guru-citra/";
+
 const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let currentUser = null;
 let currentProfile = null;
 let selectedCP = null;
 
+// ==========================================
+// FUNGSI PESAN
+// ==========================================
 function showMessage(id, text, type) {
   const box = document.getElementById(id);
   box.textContent = text;
   box.className = "message " + type;
   box.style.display = "block";
 }
+
 function hideMessage(id) {
   const box = document.getElementById(id);
   box.style.display = "none";
 }
+
 function hideAllAreas() {
   ["authArea","dashboard","assessmentArea","curriculumArea"].forEach(id =>
     document.getElementById(id).classList.add("hidden")
   );
 }
+
 function showAuth() {
   hideAllAreas();
   document.getElementById("authArea").classList.remove("hidden");
 }
+
 function showDashboard() {
   hideAllAreas();
   document.getElementById("dashboard").classList.remove("hidden");
 }
+
 function showAssessmentArea() {
   hideAllAreas();
   document.getElementById("assessmentArea").classList.remove("hidden");
   loadAssessments();
 }
+
 function showCurriculumArea() {
   hideAllAreas();
   document.getElementById("curriculumArea").classList.remove("hidden");
+
   document.getElementById("cpResults").innerHTML =
     "<p style='color:#66768c'>Pilih mata pelajaran dan kelas, lalu tekan Tampilkan CP.</p>";
+
   hideMessage("curriculumMessage");
   document.getElementById("tpEditorCard").classList.add("hidden");
-  document.getElementById("savedTPList").innerHTML = "<p style='color:#66768c'>Pilih kelas untuk melihat TP yang tersimpan.</p>";
+
+  document.getElementById("savedTPList").innerHTML =
+    "<p style='color:#66768c'>Pilih kelas untuk melihat TP yang tersimpan.</p>";
 }
 
+// ==========================================
+// LOGIN
+// ==========================================
 document.getElementById("loginForm").addEventListener("submit", async function(e) {
   e.preventDefault();
+
   const button = document.getElementById("loginButton");
   button.disabled = true;
   button.textContent = "Memproses...";
   hideMessage("loginMessage");
+
   const email = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value;
+
   try {
     const { data, error } = await client.auth.signInWithPassword({ email, password });
     if (error) throw error;
@@ -275,22 +431,39 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
   }
 });
 
+// ==========================================
+// PENDAFTARAN
+// ==========================================
 document.getElementById("signupForm").addEventListener("submit", async function(e) {
   e.preventDefault();
+
   const button = document.getElementById("signupButton");
   button.disabled = true;
   button.textContent = "Mendaftarkan...";
   hideMessage("signupMessage");
+
   const fullName = document.getElementById("fullName").value.trim();
   const email = document.getElementById("signupEmail").value.trim();
   const password = document.getElementById("signupPassword").value;
+
   try {
     const { error } = await client.auth.signUp({
-      email, password,
-      options: { data: { full_name: fullName }, emailRedirectTo: SITE_URL }
+      email,
+      password,
+      options: {
+        data: { full_name: fullName },
+        emailRedirectTo: SITE_URL
+      }
     });
+
     if (error) throw error;
-    showMessage("signupMessage", "Pendaftaran berhasil dikirim. Silakan periksa email untuk melakukan verifikasi sebelum login.", "success");
+
+    showMessage(
+      "signupMessage",
+      "Pendaftaran berhasil dikirim. Silakan periksa email untuk melakukan verifikasi sebelum login.",
+      "success"
+    );
+
     document.getElementById("signupForm").reset();
   } catch (error) {
     showMessage("signupMessage", "Pendaftaran gagal: " + error.message, "error");
@@ -300,9 +473,16 @@ document.getElementById("signupForm").addEventListener("submit", async function(
   }
 });
 
+// ==========================================
+// DASHBOARD
+// ==========================================
 async function loadDashboard(user) {
   const { data: profile, error } = await client
-    .from("profiles").select("full_name,email,role").eq("id", user.id).single();
+    .from("profiles")
+    .select("full_name,email,role")
+    .eq("id", user.id)
+    .single();
+
   if (error || !profile) {
     await client.auth.signOut();
     currentUser = null;
@@ -311,34 +491,46 @@ async function loadDashboard(user) {
     showMessage("loginMessage", "Profil belum tersedia. Silakan hubungi admin sekolah.", "error");
     return;
   }
+
   currentUser = user;
   currentProfile = profile;
+
   document.getElementById("welcomeText").textContent =
     "Selamat datang, " + (profile.full_name || profile.email);
+
   document.getElementById("roleText").textContent =
     "Peran akun: " + String(profile.role || "guru").replace("_", " ");
+
   showDashboard();
 }
 
 document.getElementById("openAssessmentButton").addEventListener("click", function() {
   if (currentUser) showAssessmentArea();
 });
+
 document.getElementById("openCurriculumButton").addEventListener("click", function() {
   if (currentUser) showCurriculumArea();
 });
+
 document.getElementById("backDashboardButton").addEventListener("click", showDashboard);
 document.getElementById("backCurriculumButton").addEventListener("click", showDashboard);
 
+// ==========================================
+// ASESMEN
+// ==========================================
 document.getElementById("assessmentForm").addEventListener("submit", async function(e) {
   e.preventDefault();
+
   if (!currentUser) {
     showMessage("assessmentMessage", "Sesi login tidak ditemukan. Silakan login kembali.", "error");
     return;
   }
+
   const button = document.getElementById("saveAssessmentButton");
   button.disabled = true;
   button.textContent = "Menyimpan...";
   hideMessage("assessmentMessage");
+
   const record = {
     owner_id: currentUser.id,
     title: document.getElementById("assessmentTitle").value.trim(),
@@ -349,12 +541,15 @@ document.getElementById("assessmentForm").addEventListener("submit", async funct
     assessment_type: document.getElementById("assessmentType").value,
     status: "draft"
   };
+
   try {
     const { error } = await client.from("assessments").insert(record);
     if (error) throw error;
+
     showMessage("assessmentMessage", "Perencanaan asesmen berhasil disimpan.", "success");
     document.getElementById("assessmentForm").reset();
     document.getElementById("assessmentYear").value = "2026/2027";
+
     await loadAssessments();
   } catch (error) {
     showMessage("assessmentMessage", "Gagal menyimpan: " + error.message, "error");
@@ -368,36 +563,49 @@ async function loadAssessments() {
   const list = document.getElementById("assessmentList");
   list.innerHTML = "<p style='color:#66768c'>Memuat data...</p>";
   hideMessage("assessmentListMessage");
+
   if (!currentUser) {
     list.textContent = "Silakan login kembali.";
     return;
   }
+
   try {
     const { data, error } = await client.from("assessments")
       .select("id,title,subject,class_level,semester,academic_year,assessment_type,status,created_at")
       .order("created_at", { ascending: false });
+
     if (error) throw error;
+
     list.innerHTML = "";
+
     if (!data || data.length === 0) {
       list.textContent = "Belum ada perencanaan asesmen. Silakan buat perencanaan pertama Anda.";
       return;
     }
+
     data.forEach(item => {
       const card = document.createElement("div");
       card.className = "assessment-item";
+
       const title = document.createElement("h4");
       title.textContent = item.title;
+
       const subject = document.createElement("p");
       subject.textContent = "Mata Pelajaran: " + item.subject;
+
       const classInfo = document.createElement("p");
       classInfo.textContent = "Kelas: " + item.class_level;
+
       const semester = document.createElement("p");
       semester.textContent = "Semester: " + item.semester + " • Tahun Pelajaran: " + item.academic_year;
+
       const type = document.createElement("p");
       type.textContent = "Jenis: " + item.assessment_type;
+
       const status = document.createElement("span");
       status.className = "status";
       status.textContent = "Status: " + item.status;
+
       card.append(title, subject, classInfo, semester, type, status);
       list.appendChild(card);
     });
@@ -406,12 +614,17 @@ async function loadAssessments() {
     showMessage("assessmentListMessage", "Gagal memuat daftar: " + error.message, "error");
   }
 }
+
 document.getElementById("refreshAssessmentButton").addEventListener("click", loadAssessments);
 
+// ==========================================
+// BANK CP
+// ==========================================
 async function loadCP() {
   const subject = document.getElementById("curriculumSubject").value;
   const kelas = document.getElementById("curriculumClass").value;
   const results = document.getElementById("cpResults");
+
   results.innerHTML = "";
   hideMessage("curriculumMessage");
 
@@ -419,12 +632,12 @@ async function loadCP() {
     showMessage("curriculumMessage", "Sesi login tidak ditemukan. Silakan login kembali.", "error");
     return;
   }
+
   if (!kelas) {
     showMessage("curriculumMessage", "Silakan pilih kelas terlebih dahulu.", "error");
     return;
   }
 
-  // Pemetaan fase: kelas X = E; kelas XI dan XII = F.
   const fase = kelas === "X" ? "E" : "F";
   results.innerHTML = "<p style='color:#66768c'>Mengambil data CP dari Supabase...</p>";
 
@@ -443,15 +656,23 @@ async function loadCP() {
     );
 
     results.innerHTML = "";
+
     if (matched.length === 0) {
       const note = document.createElement("div");
       note.className = "message info";
       note.style.display = "block";
+
       if (kelas === "X") {
-        note.textContent = "Bank CP RGC belum memiliki CP " + subject + " Fase E untuk kelas X. RGC tidak akan membuat atau mengisi CP resmi yang belum tersedia. Silakan tambahkan data dari dokumen resmi yang telah diverifikasi.";
+        note.textContent =
+          "Bank CP RGC belum memiliki CP " + subject +
+          " Fase E untuk kelas X. RGC tidak akan membuat atau mengisi CP resmi yang belum tersedia. Silakan tambahkan data dari dokumen resmi yang telah diverifikasi.";
       } else {
-        note.textContent = "Data CP " + subject + " Fase " + fase + " untuk kelas " + kelas + " belum ditemukan di Bank CP. Periksa data cp_bank dan pastikan kelas_target memuat " + kelas + ".";
+        note.textContent =
+          "Data CP " + subject + " Fase " + fase +
+          " untuk kelas " + kelas +
+          " belum ditemukan di Bank CP. Periksa data cp_bank dan pastikan kelas_target memuat " + kelas + ".";
       }
+
       results.appendChild(note);
       return;
     }
@@ -459,62 +680,255 @@ async function loadCP() {
     matched.forEach(row => {
       const card = document.createElement("article");
       card.className = "cp-item";
+
       const heading = document.createElement("h4");
       heading.textContent = row.element || "Capaian Pembelajaran";
+
       const meta = document.createElement("p");
-      meta.textContent = row.subject + " • Fase " + row.phase + " • Kelas " + kelas + " • Jenjang " + row.jenjang;
+      meta.textContent =
+        row.subject + " • Fase " + row.phase +
+        " • Kelas " + kelas + " • Jenjang " + row.jenjang;
+
       const content = document.createElement("div");
       content.className = "cp-text";
       content.textContent = row.cp_text;
+
       const source = document.createElement("div");
       source.className = "source";
-      source.textContent = "Sumber: " + (row.source_title || "Belum dicantumkan") +
+      source.textContent =
+        "Sumber: " + (row.source_title || "Belum dicantumkan") +
         (row.source_reference ? " | " + row.source_reference : "") +
         " | Tahun: " + (row.effective_year || "-") +
         " | Status verifikasi: " + (row.is_verified ? "Terverifikasi" : "Belum diverifikasi");
+
       const chooseButton = document.createElement("button");
       chooseButton.type = "button";
       chooseButton.className = "secondary";
       chooseButton.textContent = "Susun TP berdasarkan CP ini";
+
       chooseButton.addEventListener("click", function() {
         openTPEditor(row, kelas);
       });
+
       card.append(heading, meta, content, source, chooseButton);
       results.appendChild(card);
     });
+
     await loadSavedTPs();
   } catch (error) {
     results.innerHTML = "";
     showMessage("curriculumMessage", "Gagal mengambil Bank CP: " + error.message, "error");
   }
 }
+
+// ==========================================
+// BUKA EDITOR TP
+// ==========================================
 function openTPEditor(cpRow, kelas) {
   selectedCP = cpRow;
+
   document.getElementById("tpEditorCard").classList.remove("hidden");
+
   document.getElementById("selectedCPInfo").textContent =
-    "Mata Pelajaran: " + cpRow.subject + " • Fase " + cpRow.phase + " • Kelas " + kelas + " • Elemen: " + cpRow.element;
-  document.getElementById("tpTitle").value = "TP " + cpRow.element + " - Kelas " + kelas;
+    "Mata Pelajaran: " + cpRow.subject +
+    " • Fase " + cpRow.phase +
+    " • Kelas " + kelas +
+    " • Elemen: " + cpRow.element;
+
+  // Kosongkan analisis untuk penyusunan baru.
+  document.getElementById("tpCompetency").value = "";
+  document.getElementById("tpMaterial").value = "";
+  document.getElementById("tpContext").value = "";
+  document.getElementById("aiPromptText").value = "";
+  document.getElementById("aiResultText").value = "";
+  document.getElementById("tpTitle").value = "";
   document.getElementById("tpContent").value = "";
+
   hideMessage("tpMessage");
-  document.getElementById("tpEditorCard").scrollIntoView({behavior:"smooth",block:"start"});
+
+  document.getElementById("tpEditorCard").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
 }
 
+// ==========================================
+// BUAT PROMPT AI BERDASARKAN CP
+// ==========================================
+document.getElementById("generatePromptButton").addEventListener("click", function() {
+  if (!selectedCP) {
+    showMessage("tpMessage", "Silakan pilih CP terlebih dahulu.", "error");
+    return;
+  }
+
+  const competency = document.getElementById("tpCompetency").value.trim();
+  const material = document.getElementById("tpMaterial").value.trim();
+  const context = document.getElementById("tpContext").value.trim();
+
+  if (!competency || !material) {
+    showMessage(
+      "tpMessage",
+      "Isi terlebih dahulu kompetensi dan materi atau konsep yang akan dipelajari.",
+      "error"
+    );
+    return;
+  }
+
+  const kelas = document.getElementById("curriculumClass").value;
+
+  const prompt = `Saya adalah guru SMA yang sedang menyusun Tujuan Pembelajaran (TP) berdasarkan Capaian Pembelajaran Kurikulum Merdeka.
+
+Bantu saya menganalisis CP dan menyusun alternatif rumusan TP secara sistematis.
+
+IDENTITAS PEMBELAJARAN
+Mata Pelajaran: ${selectedCP.subject}
+Jenjang: SMA
+Kelas: ${kelas}
+Fase: ${selectedCP.phase}
+Elemen: ${selectedCP.element}
+
+CAPAIAN PEMBELAJARAN RESMI:
+${selectedCP.cp_text}
+
+SUMBER CP:
+${selectedCP.source_title || "Tidak dicantumkan"}
+${selectedCP.source_reference || ""}
+
+ANALISIS AWAL DARI GURU:
+Kompetensi yang ingin dikembangkan:
+${competency}
+
+Materi atau konsep yang akan dipelajari:
+${material}
+
+Konteks pembelajaran:
+${context || "Belum ditentukan oleh guru."}
+
+TUGAS ANDA:
+1. Analisis tuntutan kompetensi yang terdapat dalam CP.
+2. Identifikasi kemampuan yang perlu dikuasai peserta didik.
+3. Identifikasi materi atau konsep yang relevan.
+4. Periksa kesesuaian analisis awal guru dengan CP.
+5. Susun 3 sampai 5 alternatif rumusan TP.
+6. Gunakan kata kerja operasional yang dapat diamati dan diukur.
+7. Rumusan TP harus jelas, spesifik, dan sesuai tingkat perkembangan peserta didik SMA.
+8. Jelaskan hubungan setiap TP dengan CP.
+9. Berikan contoh bukti ketercapaian setiap TP.
+10. Jangan mengarang atau mengubah CP resmi.
+11. Jangan memaksakan materi yang tidak memiliki dasar dalam CP atau arahan guru.
+12. Jika ada bagian yang perlu diputuskan guru, berikan catatan.
+
+FORMAT JAWABAN:
+A. Analisis CP
+B. Kompetensi yang perlu dikembangkan
+C. Materi atau konsep
+D. Alternatif rumusan TP (nomor 1 sampai 5)
+E. Bukti atau indikator ketercapaian
+F. Catatan pertimbangan untuk guru
+
+Penting:
+Hasil Anda adalah usulan profesional yang harus ditinjau dan disetujui guru. Jangan menyatakan bahwa TP tersebut merupakan TP resmi pemerintah.`;
+
+  document.getElementById("aiPromptText").value = prompt;
+
+  showMessage(
+    "tpMessage",
+    "Prompt AI berhasil dibuat berdasarkan CP dan analisis guru. Silakan salin dan gunakan di ChatGPT.",
+    "success"
+  );
+
+  document.getElementById("aiPromptText").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+});
+
+// ==========================================
+// SALIN PROMPT
+// ==========================================
+document.getElementById("copyPromptButton").addEventListener("click", async function() {
+  const prompt = document.getElementById("aiPromptText").value;
+
+  if (!prompt.trim()) {
+    showMessage("tpMessage", "Buat prompt AI terlebih dahulu.", "error");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(prompt);
+    showMessage(
+      "tpMessage",
+      "Prompt berhasil disalin. Sekarang buka ChatGPT, tempelkan prompt, lalu kirim.",
+      "success"
+    );
+  } catch (error) {
+    const area = document.getElementById("aiPromptText");
+    area.focus();
+    area.select();
+
+    showMessage(
+      "tpMessage",
+      "Penyalinan otomatis tidak tersedia. Teks prompt sudah dipilih. Tekan Ctrl+C untuk menyalin.",
+      "info"
+    );
+  }
+});
+
+// ==========================================
+// GUNAKAN HASIL AI
+// ==========================================
+document.getElementById("useAIResultButton").addEventListener("click", function() {
+  const result = document.getElementById("aiResultText").value.trim();
+
+  if (!result) {
+    showMessage("tpMessage", "Tempelkan hasil dari ChatGPT terlebih dahulu.", "error");
+    return;
+  }
+
+  document.getElementById("tpContent").value = result;
+
+  if (!document.getElementById("tpTitle").value.trim()) {
+    const subject = selectedCP ? selectedCP.subject : "Pembelajaran";
+    const kelas = document.getElementById("curriculumClass").value;
+    document.getElementById("tpTitle").value =
+      "TP " + subject + " - Kelas " + kelas;
+  }
+
+  showMessage(
+    "tpMessage",
+    "Hasil AI sudah dipindahkan ke kolom rumusan TP. Silakan periksa dan edit sebelum menyimpan.",
+    "success"
+  );
+
+  document.getElementById("tpContent").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+});
+
+// ==========================================
+// SIMPAN TP
+// ==========================================
 async function saveTP() {
   if (!currentUser || !selectedCP) {
     showMessage("tpMessage", "Pilih CP terlebih dahulu sebelum menyimpan TP.", "error");
     return;
   }
+
   const kelas = document.getElementById("curriculumClass").value;
   const title = document.getElementById("tpTitle").value.trim();
   const content = document.getElementById("tpContent").value.trim();
+
   if (!kelas || !title || !content) {
     showMessage("tpMessage", "Lengkapi judul dan rumusan TP terlebih dahulu.", "error");
     return;
   }
+
   const button = document.getElementById("saveTPButton");
   button.disabled = true;
   button.textContent = "Menyimpan...";
   hideMessage("tpMessage");
+
   const record = {
     owner_id: currentUser.id,
     cp_bank_id: selectedCP.id,
@@ -526,12 +940,18 @@ async function saveTP() {
     content: content,
     status: "draft"
   };
+
   try {
     const { error } = await client.from("curriculum_documents").insert(record);
+
     if (error) throw error;
+
     showMessage("tpMessage", "TP berhasil disimpan pada akun Anda.", "success");
+
+    // Bersihkan kolom rumusan setelah berhasil disimpan.
     document.getElementById("tpTitle").value = "";
     document.getElementById("tpContent").value = "";
+
     await loadSavedTPs();
   } catch (error) {
     showMessage("tpMessage", "Gagal menyimpan TP: " + error.message, "error");
@@ -541,39 +961,56 @@ async function saveTP() {
   }
 }
 
+// ==========================================
+// MEMUAT TP TERSIMPAN
+// ==========================================
 async function loadSavedTPs() {
   const list = document.getElementById("savedTPList");
   const kelas = document.getElementById("curriculumClass").value;
   const subject = document.getElementById("curriculumSubject").value;
+
   if (!currentUser || !kelas) {
     list.textContent = "Pilih kelas untuk melihat TP yang tersimpan.";
     return;
   }
+
   list.innerHTML = "<p style='color:#66768c'>Memuat TP...</p>";
   hideMessage("savedTPMessage");
+
   try {
     const { data, error } = await client.from("curriculum_documents")
       .select("id,title,content,phase,class_level,status,created_at")
       .eq("subject", subject)
       .eq("class_level", kelas)
       .eq("document_type", "TP")
-      .order("created_at", {ascending:false});
+      .order("created_at", { ascending: false });
+
     if (error) throw error;
+
     list.innerHTML = "";
+
     if (!data || data.length === 0) {
       list.textContent = "Belum ada TP tersimpan untuk kelas " + kelas + ".";
       return;
     }
+
     data.forEach(item => {
       const card = document.createElement("article");
       card.className = "cp-item";
+
       const heading = document.createElement("h4");
       heading.textContent = item.title;
+
       const meta = document.createElement("p");
-      meta.textContent = "Ekonomi • Kelas " + item.class_level + " • Fase " + item.phase + " • Status: " + item.status;
+      meta.textContent =
+        subject + " • Kelas " + item.class_level +
+        " • Fase " + item.phase +
+        " • Status: " + item.status;
+
       const body = document.createElement("div");
       body.className = "cp-text";
       body.textContent = item.content;
+
       card.append(heading, meta, body);
       list.appendChild(card);
     });
@@ -583,12 +1020,18 @@ async function loadSavedTPs() {
   }
 }
 
+// ==========================================
+// TOMBOL DAN EVENT LAINNYA
+// ==========================================
 document.getElementById("saveTPButton").addEventListener("click", saveTP);
+
 document.getElementById("cancelTPButton").addEventListener("click", function() {
   selectedCP = null;
   document.getElementById("tpEditorCard").classList.add("hidden");
 });
+
 document.getElementById("refreshTPButton").addEventListener("click", loadSavedTPs);
+
 document.getElementById("curriculumClass").addEventListener("change", function() {
   document.getElementById("tpEditorCard").classList.add("hidden");
   selectedCP = null;
@@ -597,21 +1040,30 @@ document.getElementById("curriculumClass").addEventListener("change", function()
 
 document.getElementById("showCPButton").addEventListener("click", loadCP);
 
+// ==========================================
+// LOGOUT
+// ==========================================
 document.getElementById("logoutButton").addEventListener("click", async function() {
   const { error } = await client.auth.signOut();
+
   if (error) {
     alert("Gagal keluar: " + error.message);
     return;
   }
+
   currentUser = null;
   currentProfile = null;
   showAuth();
 });
 
+// ==========================================
+// PEMERIKSAAN SESI LOGIN
+// ==========================================
 client.auth.getSession().then(async function(result) {
   const session = result.data.session;
   if (session) await loadDashboard(session.user);
 });
+
 client.auth.onAuthStateChange(function(event) {
   if (event === "SIGNED_OUT") {
     currentUser = null;
