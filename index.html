@@ -10,7 +10,7 @@
 :root{--navy:#123b70;--blue:#1769aa;--blue2:#eaf3fc;--ink:#183252;--muted:#64748b;--line:#dce5ef;--bg:#f3f6fb;--white:#fff;--green:#16804a;--red:#b42318;--shadow:0 8px 28px #1832520d}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}header{background:var(--navy);color:#fff;padding:17px max(4%,calc((100% - 1180px)/2));box-shadow:0 3px 12px #0002}header h1{font-size:21px;letter-spacing:.5px;margin:0}header p{font-size:13px;margin:2px 0 0;color:#dceaff}.hero{background:linear-gradient(125deg,#123b70,#2678bb);color:#fff;padding:30px 5%;text-align:center}.hero h2{font-size:clamp(22px,3vw,30px);margin:0 0 6px}.hero p{max-width:800px;margin:auto;color:#e8f2ff}.container{width:min(94%,1180px);margin:24px auto 38px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:var(--white);padding:clamp(17px,2.5vw,25px);border:1px solid #e8edf4;border-radius:16px;box-shadow:var(--shadow);min-width:0}.full{grid-column:1/-1}h2,h3,h4{color:var(--navy);line-height:1.3}h2{font-size:23px;margin:0 0 12px}h3{font-size:19px;margin:0 0 12px}h4{font-size:16px;margin:0 0 10px}p{margin:8px 0}.small-note{font-size:13px;color:var(--muted)}label{display:block;font-weight:650;font-size:14px;margin:13px 0 6px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;color:var(--ink);background:#fff;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769aa18}textarea{min-height:105px;resize:vertical}button{border:0;background:var(--blue);color:white;padding:10px 16px;border-radius:9px;cursor:pointer;font:inherit;font-weight:650;margin:8px 6px 3px 0;transition:.15s}button:hover{filter:brightness(.92);transform:translateY(-1px)}button:disabled{opacity:.55;cursor:not-allowed;transform:none}.secondary{background:#64748b}.success{background:var(--green)}.danger{background:var(--red)}.hidden{display:none!important}.message{padding:11px 13px;border-radius:9px;background:#eaf3fc;color:#174779;margin:12px 0;white-space:pre-wrap;border:1px solid #d6e8fa}.message.error{background:#fff0ef;color:#9b2018;border-color:#f4d0cc}.message.success-message{background:#ecfdf3;color:#166534;border-color:#ccebd8}.module,.assessment-item,.cp-item,.tp-step{border:1px solid var(--line);border-radius:12px;padding:16px;margin:13px 0;background:#fff}.module{background:#f8fbff}.cp-text{white-space:pre-wrap;margin:10px 0}.source{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.tp-editor{border:1px solid #c6d9ee;border-radius:12px;padding:18px;margin-top:18px;background:#fafdff}.tp-step{margin:16px 0}.tp-guide{background:var(--blue2);border-left:4px solid #2674b9;padding:12px 14px;border-radius:7px;margin:12px 0}.ai-prompt{background:#f5f7fa;font-family:ui-monospace,Consolas,monospace;font-size:13px;min-height:180px}.ai-result{width:100%;min-height:300px;height:360px;max-height:70vh;resize:vertical;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere;box-sizing:border-box;font-size:14px;line-height:1.6}.tp-actions{display:flex;flex-wrap:wrap;gap:6px}.pill{display:inline-block;padding:3px 9px;background:#edf5ff;color:#1c5b92;border-radius:99px;font-size:12px;font-weight:700}details{margin-top:10px}summary{cursor:pointer;color:var(--blue);font-weight:650}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#f8fafc;padding:12px;border-radius:8px}.inline-check{display:flex;align-items:flex-start;gap:9px;margin:16px 0}.inline-check input{width:auto;margin-top:5px}.inline-check label{margin:0;font-weight:500}.actions{display:flex;flex-wrap:wrap;gap:5px}.empty{color:var(--muted);padding:14px;background:#f8fafc;border-radius:9px}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 10px;border-top:1px solid var(--line)}
 @media(max-width:720px){.container{grid-template-columns:1fr;width:94%;margin-top:16px}.full{grid-column:auto}.hero{padding:24px 5%}.hero p{font-size:14px}header{padding:15px 4%}.card{border-radius:13px}button{width:auto;max-width:100%}.ai-result{height:300px}}
-</style>
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.atp-meeting-card{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:#fbfdff}.atp-meeting-card h4{margin-bottom:4px}.atp-meeting-card textarea{min-height:110px}@media(max-width:650px){.form-grid{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <header><h1>RUMAH GURU CITRA</h1><p>Platform Digital Guru SMA PGRI Citra Cikidang</p></header>
@@ -33,6 +33,16 @@
 <label for="documentSemester">Semester</label><select id="documentSemester"><option value="Ganjil">Ganjil</option><option value="Genap">Genap</option><option value="Tahunan">Tahunan</option></select>
 <label for="documentYear">Tahun Pelajaran</label><input id="documentYear" value="2026/2027" type="text">
 <div id="documentTPChoices" class="module"><p class="small-note">Daftar TP akan dimuat setelah memilih mata pelajaran dan kelas.</p></div>
+<div id="atpMeetingSettings" class="module">
+  <h4>Pengaturan ATP per Pertemuan</h4>
+  <div class="form-grid">
+    <div><label for="atpMeetingCount">Jumlah Pertemuan</label><input id="atpMeetingCount" type="number" min="1" max="40" value="4"></div>
+    <div><label for="atpJPPerMeeting">Alokasi JP per Pertemuan</label><input id="atpJPPerMeeting" type="number" min="1" max="12" value="2"></div>
+  </div>
+  <button type="button" id="buildATPMeetingsButton" class="secondary">Buat Ruang Kerja Pertemuan</button>
+  <p class="small-note">Setiap pertemuan akan memiliki kolom sendiri dan disimpan sebagai dokumen ATP tersendiri.</p>
+  <div id="atpMeetingEditor"></div>
+</div>
 <div class="tp-actions"><button id="makeDocumentPromptButton">Buat Prompt Dokumen</button><button id="copyDocumentPromptButton" class="secondary">Salin Prompt</button></div>
 <label for="documentPrompt">Prompt Penyusunan Dokumen</label><textarea id="documentPrompt" class="ai-prompt" readonly placeholder="Prompt akan dibuat berdasarkan TP yang dipilih..."></textarea>
 <label for="documentAIResult">Hasil dari ChatGPT</label><textarea id="documentAIResult" class="ai-result" placeholder="Tempel hasil dari ChatGPT di sini..."></textarea>
@@ -68,7 +78,7 @@ function hideAllAreas(){["authArea","dashboardArea","assessmentArea","curriculum
 function showAuth(){hideAllAreas();el("authArea").classList.remove("hidden")}
 function showDashboard(){hideAllAreas();el("dashboardArea").classList.remove("hidden");el("welcomeText").textContent="Selamat Datang, "+(currentProfile?.full_name||currentUser?.email||"Pengguna");el("roleText").textContent="Hak akses: "+(currentProfile?.role||"-")}
 function showAssessmentArea(){hideAllAreas();el("assessmentArea").classList.remove("hidden");loadAssessments()}
-function showCurriculumArea(){hideAllAreas();el("curriculumArea").classList.remove("hidden");loadCP();loadSavedDocuments()}
+function showCurriculumArea(){hideAllAreas();el("curriculumArea").classList.remove("hidden");loadCP();loadSavedDocuments();loadDocumentTPChoices()}
 function setButtonLoading(id,loading,loadingText,normalText){const b=el(id);if(b){b.disabled=loading;b.textContent=loading?loadingText:normalText}}
 function clearTPFields(){["tpCompetency","tpMaterial","tpContext","cpAnalysisPromptText","cpAnalysisResult","cpAnalysisReference","aiPromptText","aiResultText","tpTitle","tpContent","tpKKO","tpKKOReason","tpFinalMaterial","tpIndicators","tpEvidence"].forEach(id=>{if(el(id))el(id).value=""});el("tpCognitive").value="";el("tpTeacherApproval").checked=false}
 async function copyTextareaValue(id,messageId){const field=el(id);if(!field||!field.value.trim()){showMessage(messageId,"Belum ada teks yang dapat disalin.","error");return false}const value=field.value;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);showMessage(messageId,"Teks berhasil disalin. Silakan tempelkan ke ChatGPT.","success");return true}}catch(e){console.warn("Clipboard API:",e)}try{field.focus();field.select();field.setSelectionRange(0,field.value.length);if(document.execCommand("copy")){showMessage(messageId,"Teks berhasil disalin. Silakan tempelkan ke ChatGPT.","success");return true}}catch(e){console.warn("Salin alternatif:",e)}showMessage(messageId,"Teks sudah dipilih. Tekan Ctrl+C untuk menyalin.");return false}
@@ -119,20 +129,125 @@ function readSection(content,label,nextLabels=[]){const text=String(content||"")
 function fillTPForEdit(item){const c=item.content||"";editingTPId=item.id;editingTPMeta={id:item.cp_bank_id,subject:item.subject||el("curriculumSubject").value,phase:item.phase,cp_text:readSection(c,"CP RUJUKAN",["SUMBER CP","HASIL ANALISIS CP"]),source_title:"Dokumen tersimpan",source_reference:"-"};selectedCP=null;clearTPFields();el("tpTitle").value=item.title||"";el("tpContent").value=readSection(c,"RUMUSAN TUJUAN PEMBELAJARAN",["KOMPETENSI"]);el("tpCompetency").value=readSection(c,"KOMPETENSI",["KATA KERJA OPERASIONAL"]);el("tpKKO").value=readSection(c,"KATA KERJA OPERASIONAL",["TINGKAT KOGNITIF"]);el("tpCognitive").value=readSection(c,"TINGKAT KOGNITIF",["ALASAN PEMILIHAN KKO DAN TINGKAT KOGNITIF"]);el("tpKKOReason").value=readSection(c,"ALASAN PEMILIHAN KKO DAN TINGKAT KOGNITIF",["MATERI ATAU KONSEP TERKAIT"]);el("tpFinalMaterial").value=readSection(c,"MATERI ATAU KONSEP TERKAIT",["INDIKATOR KETERCAPAIAN TP"]);el("tpIndicators").value=readSection(c,"INDIKATOR KETERCAPAIAN TP",["BUKTI ASESMEN"]);el("tpEvidence").value=readSection(c,"BUKTI ASESMEN",["CP RUJUKAN"]);el("tpTeacherApproval").checked=true;el("saveTPButton").textContent="Simpan Perubahan";el("selectedCPInfo").textContent=`Mode edit TP tersimpan | Mata Pelajaran: ${item.subject||el("curriculumSubject").value} | Kelas: ${item.class_level||el("curriculumClass").value} | Fase: ${item.phase||"-"}\n\nPeriksa semua kolom sebelum menyimpan perubahan.`;el("tpEditorCard").classList.remove("hidden");hideMessage("tpMessage");el("tpEditorCard").scrollIntoView({behavior:"smooth",block:"start"})}
 async function deleteTP(item){if(!confirm(`Hapus TP "${item.title}"?\nPenghapusan tidak dapat dibatalkan.`))return;const {error}=await client.from("curriculum_documents").delete().eq("id",item.id).eq("owner_id",currentUser.id).eq("document_type","TP");if(error){showMessage("savedTPMessage","Gagal menghapus TP: "+error.message,"error");return}showMessage("savedTPMessage","TP berhasil dihapus.","success");await loadSavedTPs();await loadDocumentTPChoices()}
 async function loadSavedTPs(){if(!currentUser)return;const subject=el("curriculumSubject").value,kelas=el("curriculumClass").value,list=el("savedTPList");list.textContent="Memuat TP yang telah disimpan...";const {data,error}=await client.from("curriculum_documents").select("id,title,content,phase,class_level,status,created_at,subject,cp_bank_id").eq("owner_id",currentUser.id).eq("subject",subject).eq("class_level",kelas).eq("document_type","TP").order("created_at",{ascending:false});if(error){list.textContent="Gagal memuat TP: "+error.message;return}list.innerHTML="";if(!data?.length){list.innerHTML='<div class="empty">Belum ada TP yang disimpan untuk kelas ini.</div>';await loadDocumentTPChoices();return}data.forEach(item=>{const card=document.createElement("div");card.className="assessment-item";const h=document.createElement("h4");h.textContent=item.title||"Tanpa judul";const p=document.createElement("p");p.className="small-note";p.textContent=`Kelas ${item.class_level||"-"} | Fase ${item.phase||"-"} | Status: ${item.status||"-"}`;const details=document.createElement("details"),summary=document.createElement("summary"),body=document.createElement("pre");summary.textContent="Lihat isi TP";body.textContent=item.content||"";details.append(summary,body);const actions=document.createElement("div");actions.className="actions";const edit=document.createElement("button");edit.textContent="Edit TP";edit.addEventListener("click",()=>fillTPForEdit(item));const del=document.createElement("button");del.textContent="Hapus TP";del.className="danger";del.addEventListener("click",()=>deleteTP(item));actions.append(edit,del);card.append(h,p,details,actions);list.append(card)});await loadDocumentTPChoices()}
-el("refreshTPButton").addEventListener("click",loadSavedTPs);
+el("refreshTPButton").addEventListener("click",async()=>{await loadSavedTPs();await loadDocumentTPChoices()});
 
 // PENYUSUNAN ATP, MODUL AJAR/RENCANA PEMBELAJARAN, DAN SKENARIO PEMBELAJARAN
 let documentTPData=[];
-async function loadDocumentTPChoices(){if(!currentUser||!el("documentTPChoices"))return;const {data,error}=await client.from("curriculum_documents").select("id,title,content,phase,class_level,subject,cp_bank_id").eq("owner_id",currentUser.id).eq("subject",el("curriculumSubject").value).eq("class_level",el("curriculumClass").value).eq("document_type","TP").order("created_at",{ascending:true});const box=el("documentTPChoices");box.innerHTML="";if(error){box.textContent="Gagal memuat pilihan TP: "+error.message;return}documentTPData=data||[];if(!documentTPData.length){box.textContent="Belum ada TP tersimpan. Simpan TP terlebih dahulu.";return}const title=document.createElement("strong");title.textContent="Pilih TP yang akan digunakan:";box.append(title);documentTPData.forEach((tp,i)=>{const wrap=document.createElement("div");wrap.className="inline-check";const cb=document.createElement("input");cb.type="checkbox";cb.id="docTP_"+tp.id;cb.value=tp.id;cb.className="document-tp-check";const label=document.createElement("label");label.htmlFor=cb.id;label.textContent=tp.title||`TP ${i+1}`;wrap.append(cb,label);box.append(wrap)})}
+async function loadDocumentTPChoices(){
+ if(!currentUser||!el("documentTPChoices"))return;
+ const type=el("documentType").value;
+ const sourceType=type==="ATP"?"TP":"ATP";
+ const {data,error}=await client.from("curriculum_documents").select("id,title,content,phase,class_level,subject,cp_bank_id,document_type").eq("owner_id",currentUser.id).eq("subject",el("curriculumSubject").value).eq("class_level",el("curriculumClass").value).eq("document_type",sourceType).order("created_at",{ascending:true});
+ const box=el("documentTPChoices");box.innerHTML="";
+ if(error){box.textContent="Gagal memuat pilihan dokumen: "+error.message;return}
+ documentTPData=data||[];
+ if(!documentTPData.length){box.textContent=sourceType==="TP"?"Belum ada TP tersimpan. Simpan TP terlebih dahulu.":"Belum ada ATP per pertemuan tersimpan. Selesaikan ATP terlebih dahulu.";return}
+ const title=document.createElement("strong");title.textContent=sourceType==="TP"?"Pilih TP yang akan diuraikan menjadi ATP:":"Pilih ATP per pertemuan sebagai dasar dokumen:";box.append(title);
+ documentTPData.forEach((item,i)=>{const wrap=document.createElement("div");wrap.className="inline-check";const cb=document.createElement("input");cb.type="checkbox";cb.id="docTP_"+item.id;cb.value=item.id;cb.className="document-tp-check";const label=document.createElement("label");label.htmlFor=cb.id;label.textContent=item.title||`${sourceType} ${i+1}`;wrap.append(cb,label);box.append(wrap)});
+}
 function selectedDocumentTPs(){const ids=[...document.querySelectorAll(".document-tp-check:checked")].map(x=>x.value);return documentTPData.filter(x=>ids.includes(String(x.id)))}
 function documentTypeName(type){return type==="ATP"?"Alur Tujuan Pembelajaran (ATP)":type==="MODUL_AJAR"?"Modul Ajar / Rencana Pembelajaran":"Skenario Pembelajaran"}
-el("makeDocumentPromptButton").addEventListener("click",()=>{const type=el("documentType").value,chosen=selectedDocumentTPs();if(!chosen.length){showMessage("documentMessage","Pilih minimal satu TP terlebih dahulu.","error");return}const tpText=chosen.map((x,i)=>`${i+1}. ${x.title}\n${x.content}`).join("\n\n--------------------\n\n");let instruction="";if(type==="ATP")instruction="Susun ATP yang runtut dari TP terpilih. Sajikan identitas pembelajaran, rasional/alur, urutan TP, materi/lingkup, perkiraan alokasi waktu per TP, semester, dan catatan keterkaitan. Jangan mengubah substansi TP dan tandai alokasi waktu sebagai usulan guru.";else if(type==="MODUL_AJAR")instruction="Susun Modul Ajar/Rencana Pembelajaran yang dapat digunakan guru. Sertakan identitas, kompetensi awal, profil/karakter yang relevan, sarana prasarana, target peserta didik, model/metode, tujuan berdasarkan TP terpilih, pemahaman bermakna, pertanyaan pemantik, langkah pembelajaran pendahuluan-inti-penutup, asesmen diagnostik-formatif-sumatif yang relevan, remedial, pengayaan, refleksi guru dan peserta didik, serta sumber belajar. Jangan mengarang data sekolah atau kondisi kelas.";else instruction="Susun skenario pembelajaran rinci dan operasional berdasarkan TP terpilih dan konteks Modul Ajar jika tersedia. Buat urutan kegiatan pendahuluan, inti, dan penutup; aktivitas guru dan peserta didik; pertanyaan/pemantik; media/sumber; estimasi waktu; asesmen/cek pemahaman; diferensiasi bila relevan; dan tindak lanjut. Jangan mengubah substansi TP.";const prompt=`Saya guru SMA yang menyusun ${documentTypeName(type)} berdasarkan TP yang telah ditetapkan guru.\n\nIDENTITAS\nMata Pelajaran: ${el("curriculumSubject").value}\nKelas: ${el("curriculumClass").value}\nSemester: ${el("documentSemester").value}\nTahun Pelajaran: ${el("documentYear").value.trim()}\n\nTUJUAN PEMBELAJARAN RUJUKAN (jangan diubah):\n${tpText}\n\nTUGAS: ${instruction}\n\nKETENTUAN: gunakan bahasa Indonesia profesional, sistematis, realistis, dan mudah diterapkan; jangan mengarang CP resmi; bedakan usulan pedagogis dari ketentuan resmi; jika data penting belum tersedia, tulis [perlu dilengkapi guru]; pastikan seluruh rancangan selaras dengan TP terpilih.`;el("documentPrompt").value=prompt;el("documentTitle").value=`${documentTypeName(type)} ${el("curriculumSubject").value} Kelas ${el("curriculumClass").value}`;showMessage("documentMessage","Prompt berhasil dibuat. Salin ke ChatGPT, lalu tempelkan hasilnya di kolom Hasil dari ChatGPT.","success")});
+function buildATPMeetingEditors(){
+ const count=Math.max(1,Math.min(40,Number(el("atpMeetingCount").value)||1));
+ const jp=Math.max(1,Math.min(12,Number(el("atpJPPerMeeting").value)||2));
+ el("atpMeetingCount").value=count;el("atpJPPerMeeting").value=jp;
+ const host=el("atpMeetingEditor");host.innerHTML="";
+ for(let i=1;i<=count;i++){
+  const card=document.createElement("div");card.className="atp-meeting-card";
+  const heading=document.createElement("h4");heading.textContent=`Pertemuan ${i} — ${jp} JP`;
+  const title=document.createElement("input");title.id=`atpMeetingTitle${i}`;title.placeholder=`Fokus/tujuan pembelajaran pertemuan ${i}`;
+  const content=document.createElement("textarea");content.id=`atpMeetingContent${i}`;content.placeholder="Tempel atau susun isi alur pertemuan ini: tujuan, materi, kegiatan inti, dan bukti/asesmen...";
+  const label1=document.createElement("label");label1.textContent="Fokus Pertemuan";label1.htmlFor=title.id;
+  const label2=document.createElement("label");label2.textContent="Rincian Alur Pertemuan";label2.htmlFor=content.id;
+  card.append(heading,label1,title,label2,content);host.append(card);
+ }
+ showMessage("documentMessage",`${count} ruang kerja pertemuan berhasil dibuat. Isi setiap pertemuan setelah menerima hasil ChatGPT.`,`success`);
+}
+el("buildATPMeetingsButton").addEventListener("click",buildATPMeetingEditors);
+el("makeDocumentPromptButton").addEventListener("click",()=>{
+ const type=el("documentType").value,chosen=selectedDocumentTPs();
+ if(!chosen.length){showMessage("documentMessage","Pilih minimal satu dokumen rujukan terlebih dahulu.","error");return}
+ const sourceType=type==="ATP"?"TP":"ATP";
+ const sourceText=chosen.map((x,i)=>`${i+1}. ${x.title}\\n${x.content}`).join("\\n\\n--------------------\\n\\n");
+ let instruction="";
+ if(type==="ATP"){
+  const count=Math.max(1,Math.min(40,Number(el("atpMeetingCount").value)||1)),jp=Math.max(1,Math.min(12,Number(el("atpJPPerMeeting").value)||2));
+  instruction=`Uraikan TP menjadi tepat ${count} pertemuan, masing-masing ${jp} JP. Buat urutan yang logis dan bertahap. Untuk SETIAP pertemuan tulis: nomor dan fokus pertemuan, tujuan/indikator yang diturunkan dari TP (tanpa mengubah substansi), materi inti, kegiatan/alur pembelajaran ringkas, dan bukti/asesmen ketercapaian. Pastikan seluruh TP terakomodasi sepanjang rangkaian pertemuan, tidak memaksakan satu TP menjadi satu pertemuan, dan jangan mengarang CP resmi. Berikan hasil dengan heading yang jelas: PERTEMUAN 1, PERTEMUAN 2, dan seterusnya.`;
+  if(!el("atpMeetingEditor").children.length)buildATPMeetingEditors();
+ }else if(type==="MODUL_AJAR"){
+  instruction="Susun Modul Ajar/Rencana Pembelajaran untuk ATP pertemuan yang dipilih. Fokus hanya pada pertemuan yang dipilih. Sertakan identitas, kompetensi awal, sarana prasarana, target peserta didik, model/metode, tujuan berdasarkan ATP, pemahaman bermakna, pertanyaan pemantik, langkah pendahuluan-inti-penutup, asesmen, remedial, pengayaan, refleksi, dan sumber belajar. Jangan mengarang data sekolah atau kondisi kelas.";
+ }else{
+  instruction="Susun skenario pembelajaran rinci untuk ATP pertemuan yang dipilih. Fokus pada satu pertemuan. Buat urutan pendahuluan, inti, penutup; aktivitas guru dan peserta didik; pertanyaan pemantik; media/sumber; estimasi waktu yang sesuai JP; asesmen/cek pemahaman; diferensiasi bila relevan; dan tindak lanjut.";
+ }
+ const prompt=`Saya guru SMA yang menyusun ${documentTypeName(type)} berdasarkan ${sourceType} yang telah ditetapkan guru.\\n\\nIDENTITAS\\nMata Pelajaran: ${el("curriculumSubject").value}\\nKelas: ${el("curriculumClass").value}\\nSemester: ${el("documentSemester").value}\\nTahun Pelajaran: ${el("documentYear").value.trim()}\\n\\nDOKUMEN RUJUKAN (jangan mengubah substansi):\\n${sourceText}\\n\\nTUGAS: ${instruction}\\n\\nKETENTUAN: gunakan bahasa Indonesia profesional, realistis, mudah diterapkan; bedakan usulan pedagogis dari ketentuan resmi; jika data belum tersedia tulis [perlu dilengkapi guru].`;
+ el("documentPrompt").value=prompt;
+ el("documentTitle").value=`${documentTypeName(type)} ${el("curriculumSubject").value} Kelas ${el("curriculumClass").value}`;
+ showMessage("documentMessage","Prompt berhasil dibuat. Salin ke ChatGPT, lalu tempelkan hasilnya.","success");
+});
 el("copyDocumentPromptButton").addEventListener("click",()=>copyTextareaValue("documentPrompt","documentMessage"));
-el("useDocumentAIButton").addEventListener("click",()=>{const result=el("documentAIResult").value.trim();if(!result){showMessage("documentMessage","Tempelkan hasil ChatGPT terlebih dahulu.","error");return}el("documentContent").value=result;showMessage("documentMessage","Hasil AI dipindahkan. Silakan periksa dan edit sebelum disimpan.","success")});
-el("saveDocumentButton").addEventListener("click",async()=>{if(!currentUser){showMessage("documentMessage","Silakan masuk terlebih dahulu.","error");return}const chosen=selectedDocumentTPs(),type=el("documentType").value,title=el("documentTitle").value.trim(),content=el("documentContent").value.trim();if(!chosen.length){showMessage("documentMessage","Pilih minimal satu TP sebagai dasar dokumen.","error");return}if(!title||!content){showMessage("documentMessage","Judul dan isi dokumen harus diisi.","error");return}const record={owner_id:currentUser.id,cp_bank_id:chosen[0].cp_bank_id||null,subject:el("curriculumSubject").value,phase:chosen[0].phase,class_level:el("curriculumClass").value,document_type:type,title,content:`SEMESTER: ${el("documentSemester").value}\nTAHUN PELAJARAN: ${el("documentYear").value.trim()}\nTP RUJUKAN: ${chosen.map(x=>x.title).join("; ")}\n\n${content}`,status:"draft"};setButtonLoading("saveDocumentButton",true,"Menyimpan...","Simpan Dokumen");try{const {error}=await client.from("curriculum_documents").insert(record);if(error)throw error;showMessage("documentMessage",documentTypeName(type)+" berhasil disimpan.","success");el("documentAIResult").value="";el("documentContent").value="";await loadSavedDocuments()}catch(err){showMessage("documentMessage","Gagal menyimpan dokumen: "+err.message,"error")}finally{setButtonLoading("saveDocumentButton",false,"Menyimpan...","Simpan Dokumen")}});
+el("useDocumentAIButton").addEventListener("click",()=>{
+ const result=el("documentAIResult").value.trim();
+ if(!result){showMessage("documentMessage","Tempelkan hasil ChatGPT terlebih dahulu.","error");return}
+ if(el("documentType").value==="ATP"){
+  if(!el("atpMeetingEditor").children.length)buildATPMeetingEditors();
+  const count=Math.max(1,Math.min(40,Number(el("atpMeetingCount").value)||1));
+  const re=/(?:^|\\n)\\s*(?:#{1,6}\\s*)?(?:\\*\\*)?PERTEMUAN\\s+(\\d+)[^\\n]*(?:\\*\\*)?\\s*[:：-]?\\s*/gi;
+  const matches=[...result.matchAll(re)];
+  if(!matches.length){showMessage("documentMessage","Judul PERTEMUAN 1, PERTEMUAN 2, dan seterusnya tidak ditemukan. Hasil tetap tersedia di kolom Hasil ChatGPT; silakan salin bagian pertemuan secara manual.","error");return}
+  let moved=0;
+  matches.forEach((m,index)=>{
+   const n=Number(m[1]);if(n<1||n>count)return;
+   const begin=m.index+(m[0].startsWith("\\n")?1:0)+m[0].length;
+   const finish=index+1<matches.length?matches[index+1].index:result.length;
+   const section=result.slice(begin,finish).trim();
+   const titleMatch=section.match(/^([^\\n]{3,120})/);
+   const title=el(`atpMeetingTitle${n}`),content=el(`atpMeetingContent${n}`);
+   if(title&&!title.value)title.value=titleMatch?titleMatch[1].replace(/^[-:*#\\s]+/,"").trim():`Fokus Pertemuan ${n}`;
+   if(content)content.value=section;
+   moved++;
+  });
+  showMessage("documentMessage",`${moved} bagian pertemuan dipindahkan ke ruang kerja masing-masing. Periksa dan edit sebelum menyimpan.`,`success`);
+ }else{
+  el("documentContent").value=result;
+  showMessage("documentMessage","Hasil AI dipindahkan. Silakan periksa dan edit sebelum disimpan.","success");
+ }
+});
+el("saveDocumentButton").addEventListener("click",async()=>{
+ if(!currentUser){showMessage("documentMessage","Silakan masuk terlebih dahulu.","error");return}
+ const chosen=selectedDocumentTPs(),type=el("documentType").value;
+ if(!chosen.length){showMessage("documentMessage","Pilih dokumen rujukan terlebih dahulu.","error");return}
+ const baseTitle=el("documentTitle").value.trim();
+ if(!baseTitle){showMessage("documentMessage","Judul dokumen harus diisi.","error");return}
+ setButtonLoading("saveDocumentButton",true,"Menyimpan...","Simpan Dokumen");
+ try{
+  const common={owner_id:currentUser.id,cp_bank_id:chosen[0].cp_bank_id||null,subject:el("curriculumSubject").value,phase:chosen[0].phase,class_level:el("curriculumClass").value,status:"draft"};
+  if(type==="ATP"){
+   const cards=[...el("atpMeetingEditor").querySelectorAll(".atp-meeting-card")];
+   if(!cards.length)throw new Error("Buat ruang kerja pertemuan terlebih dahulu.");
+   const records=[];
+   for(let i=0;i<cards.length;i++){
+    const n=i+1,title=el(`atpMeetingTitle${n}`).value.trim(),content=el(`atpMeetingContent${n}`).value.trim();
+    if(!title||!content)throw new Error(`Lengkapi fokus dan rincian ATP Pertemuan ${n} sebelum menyimpan.`);
+    records.push({...common,document_type:"ATP",title:`${baseTitle} - Pertemuan ${n}`,content:`SEMESTER: ${el("documentSemester").value}\\nTAHUN PELAJARAN: ${el("documentYear").value.trim()}\\nTP RUJUKAN: ${chosen.map(x=>x.title).join("; ")}\\nPERTEMUAN: ${n}\\nALOKASI: ${el("atpJPPerMeeting").value} JP\\nFOKUS: ${title}\\n\\n${content}`});
+   }
+   const {error}=await client.from("curriculum_documents").insert(records);if(error)throw error;
+   showMessage("documentMessage",`${records.length} dokumen ATP per pertemuan berhasil disimpan.`,`success`);
+  }else{
+   const title=baseTitle,content=el("documentContent").value.trim();
+   if(!content)throw new Error("Isi dokumen harus diisi.");
+   const record={...common,document_type:type,title,content:`SEMESTER: ${el("documentSemester").value}\\nTAHUN PELAJARAN: ${el("documentYear").value.trim()}\\nDOKUMEN RUJUKAN: ${chosen.map(x=>x.title).join("; ")}\\n\\n${content}`};
+   const {error}=await client.from("curriculum_documents").insert(record);if(error)throw error;
+   showMessage("documentMessage",documentTypeName(type)+" berhasil disimpan.","success");
+  }
+  el("documentAIResult").value="";el("documentContent").value="";await loadSavedDocuments();await loadDocumentTPChoices();
+ }catch(err){showMessage("documentMessage","Gagal menyimpan dokumen: "+err.message,"error")}
+ finally{setButtonLoading("saveDocumentButton",false,"Menyimpan...","Simpan Dokumen")}
+});
 async function loadSavedDocuments(){if(!currentUser)return;const box=el("savedDocumentsList");box.textContent="Memuat dokumen tersimpan...";const {data,error}=await client.from("curriculum_documents").select("id,title,content,document_type,status,created_at").eq("owner_id",currentUser.id).eq("subject",el("curriculumSubject").value).eq("class_level",el("curriculumClass").value).in("document_type",["ATP","MODUL_AJAR","SKENARIO_PEMBELAJARAN"]).order("created_at",{ascending:false});if(error){box.textContent="Gagal memuat dokumen: "+error.message;return}box.innerHTML="<h4>Dokumen yang Telah Disimpan</h4>";if(!data?.length){box.insertAdjacentHTML("beforeend",'<div class="empty">Belum ada ATP, Modul Ajar, atau Skenario Pembelajaran tersimpan.</div>');return}data.forEach(item=>{const card=document.createElement("div");card.className="assessment-item";const h=document.createElement("h4");h.textContent=item.title;const p=document.createElement("p");p.className="small-note";p.textContent=`${documentTypeName(item.document_type)} | Status: ${item.status||"draft"}`;const details=document.createElement("details"),summary=document.createElement("summary"),pre=document.createElement("pre");summary.textContent="Lihat isi dokumen";pre.textContent=item.content||"";details.append(summary,pre);const del=document.createElement("button");del.className="danger";del.textContent="Hapus Dokumen";del.addEventListener("click",async()=>{if(!confirm(`Hapus dokumen ${item.title}?`))return;const {error}=await client.from("curriculum_documents").delete().eq("id",item.id).eq("owner_id",currentUser.id);if(error){showMessage("documentMessage","Gagal menghapus: "+error.message,"error");return}showMessage("documentMessage","Dokumen berhasil dihapus.","success");loadSavedDocuments()});card.append(h,p,details,del);box.append(card)})}
 el("refreshDocumentsButton").addEventListener("click",loadSavedDocuments);
-el("documentType").addEventListener("change",()=>{el("documentPrompt").value="";el("documentAIResult").value="";el("documentContent").value="";hideMessage("documentMessage")});
+el("documentType").addEventListener("change",()=>{el("documentPrompt").value="";el("documentAIResult").value="";el("documentContent").value="";el("atpMeetingSettings").classList.toggle("hidden",el("documentType").value!=="ATP");hideMessage("documentMessage");loadDocumentTPChoices()});
+el("curriculumSubject").addEventListener("change",loadDocumentTPChoices);el("curriculumClass").addEventListener("change",loadDocumentTPChoices);
+el("atpMeetingSettings").classList.toggle("hidden",el("documentType").value!=="ATP");
 
 // KELUAR DAN PEMERIKSAAN SESI
 el("logoutButton").addEventListener("click",async()=>{const {error}=await client.auth.signOut();if(error){alert("Gagal keluar: "+error.message);return}currentUser=null;currentProfile=null;selectedCP=null;showAuth()});
