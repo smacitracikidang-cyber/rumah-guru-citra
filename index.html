@@ -84,7 +84,25 @@ function clearTPFields(){["tpCompetency","tpMaterial","tpContext","cpAnalysisPro
 async function copyTextareaValue(id,messageId){const field=el(id);if(!field||!field.value.trim()){showMessage(messageId,"Belum ada teks yang dapat disalin.","error");return false}const value=field.value;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);showMessage(messageId,"Teks berhasil disalin. Silakan tempelkan ke ChatGPT.","success");return true}}catch(e){console.warn("Clipboard API:",e)}try{field.focus();field.select();field.setSelectionRange(0,field.value.length);if(document.execCommand("copy")){showMessage(messageId,"Teks berhasil disalin. Silakan tempelkan ke ChatGPT.","success");return true}}catch(e){console.warn("Salin alternatif:",e)}showMessage(messageId,"Teks sudah dipilih. Tekan Ctrl+C untuk menyalin.");return false}
 function normalizeHeading(s){return String(s||"").replace(/\*\*/g,"").replace(/__/g,"").replace(/^\s*#+\s*/,"").replace(/^\s*\d+[.)]\s*/,"").replace(/\s*[:：]\s*$/ ,"").trim().toUpperCase().replace(/\s+/g," ")}
 function extractAnalysisSection(text,label,labels){const lines=String(text||"").split(/\r?\n/);const target=normalizeHeading(label);let start=-1,parts=[];for(let i=0;i<lines.length;i++){const line=lines[i].trim();const clean=normalizeHeading(line);if(clean===target){start=i+1;break}const m=line.match(/^\s*(?:\*\*)?(?:\d+[.)]\s*)?(.+?)(?:\*\*)?\s*[:：]\s*(.*)$/);if(m&&normalizeHeading(m[1])===target){start=i+1;if(m[2])parts.push(m[2]);break}}if(start<0)return "";for(let i=start;i<lines.length;i++){const line=lines[i].trim();const clean=normalizeHeading(line);if(labels.some(x=>clean===normalizeHeading(x)))break;const m=line.match(/^\s*(?:\*\*)?(?:\d+[.)]\s*)?(.+?)(?:\*\*)?\s*[:：]\s*/);if(m&&labels.some(x=>normalizeHeading(m[1])===normalizeHeading(x)))break;parts.push(lines[i])}return parts.join("\n").trim()}
-function extractField(text,label,stopLabels=[]){const lines=String(text||"").split(/\r?\n/);const wanted=normalizeHeading(label);let start=-1,parts=[];for(let i=0;i<lines.length;i++){const m=lines[i].trim().match(/^\s*(?:[-*]\s*)?(?:\*\*)?([^:：]+?)(?:\*\*)?\s*[:：]\s*(.*)$/);if(m&&normalizeHeading(m[1])===wanted){start=i+1;if(m[2])parts.push(m[2]);break}}if(start<0)return "";for(let i=start;i<lines.length;i++){const line=lines[i].trim();const m=line.match(/^\s*(?:[-*]\s*)?(?:\*\*)?([^:：]+?)(?:\*\*)?\s*[:：]\s*(.*)$/);if(m&&stopLabels.some(x=>normalizeHeading(m[1])===normalizeHeading(x)))break;parts.push(lines[i])}return parts.join("\n").trim()}
+function extractField(text,label,stopLabels=[]){
+ const lines=String(text||"").replace(/\r/g,"").split("\n");
+ const wanted=normalizeHeading(label), stops=stopLabels.map(normalizeHeading);
+ let start=-1,parts=[];
+ for(let i=0;i<lines.length;i++){
+  const line=lines[i].trim().replace(/\\+$/g,"").trim();
+  const m=line.match(/^(?:[-*]\s*)?(?:\*\*)?([^:：]+?)(?:\*\*)?\s*[:：]\s*(.*)$/);
+  if(m&&normalizeHeading(m[1])===wanted){start=i+1;if(m[2].trim())parts.push(m[2].trim());break;}
+ }
+ if(start<0)return "";
+ for(let i=start;i<lines.length;i++){
+  const raw=lines[i].trim(),clean=raw.replace(/\\+$/g,"").trim();
+  const m=clean.match(/^(?:[-*]\s*)?(?:\*\*)?([^:：]+?)(?:\*\*)?\s*[:：]\s*(.*)$/);
+  if(m&&stops.includes(normalizeHeading(m[1])))break;
+  if(/^---+$/.test(clean)||/^#{1,6}\s*TP\s*\d+/i.test(clean))break;
+  parts.push(clean);
+ }
+ return parts.join("\n").replace(/\\+\s*$/g,"").trim();
+}
 
 // LOGIN DAN PENDAFTARAN
 el("loginForm").addEventListener("submit",async e=>{e.preventDefault();hideMessage("loginMessage");setButtonLoading("loginButton",true,"Sedang masuk...","Masuk");try{const {data,error}=await client.auth.signInWithPassword({email:el("loginEmail").value.trim(),password:el("loginPassword").value});if(error)throw error;await loadDashboard(data.user)}catch(err){showMessage("loginMessage","Login gagal: "+err.message,"error")}finally{setButtonLoading("loginButton",false,"Sedang masuk...","Masuk")}});
