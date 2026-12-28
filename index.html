@@ -196,40 +196,6 @@ function printSchoolDocument(title,content,meta="",preview=false){
  for(const line of lines){const t=line.trim();if(/^\|.*\|$/.test(t)){const cells=t.split("|").slice(1,-1).map(x=>x.trim());if(cells.every(x=>/^:?-{3,}:?$/.test(x)))continue;rows.push(cells);inTable=true;continue}if(inTable)flushTable();if(!t){html+='<div class="gap"></div>';continue}if(/^#/.test(t)){html+='<h3>'+safe(t.replace(/^#+\s*/,""))+'</h3>'}else if(/^[-*] /.test(t)){html+='<p class="list">• '+safe(t.slice(2))+'</p>'}else{html+='<p>'+safe(t.replace(/\*\*/g,""))+'</p>'}}
  if(inTable)flushTable();
  const documentHtml=`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>${safe(title)}</title><style>@page{size:A4 portrait;margin:16mm 16mm 18mm}*{box-sizing:border-box}body{font:10.5pt Arial,sans-serif;color:#111;line-height:1.4}.kop{display:flex;align-items:center;gap:14px;border-bottom:4px double #111;padding-bottom:9px;margin-bottom:16px}.kop img{width:88px;height:88px;object-fit:contain;flex:none}.identitas{flex:1;text-align:center}.identitas h1{font-size:14pt;margin:0;font-weight:700}.identitas h2{font-size:12pt;margin:2px 0;font-weight:700}.identitas p{font-size:9pt;margin:1px 0}h2.judul{font-size:13pt;text-align:center;margin:16px 0 7px;text-transform:uppercase}.meta{text-align:center;font-size:9.5pt;margin-bottom:14px}p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}h3{font-size:11pt;margin:12px 0 5px;page-break-after:avoid}.gap{height:4px}.list{padding-left:12px}table{width:100%;border-collapse:collapse;margin:8px 0 12px;table-layout:auto;font-size:9.5pt}thead{display:table-header-group}tr{page-break-inside:avoid}th,td{border:1px solid #333;padding:5px 6px;vertical-align:top;overflow-wrap:anywhere}th{background:#e9edf2;text-align:center;font-weight:700}.num{width:34px;text-align:center}td.num{font-weight:600}img{print-color-adjust:exact;-webkit-print-color-adjust:exact}</style></head><body><div class="kop"><img src="${SCHOOL_LOGO}" alt="Logo SMA PGRI Citra Cikidang"><div class="identitas"><h1>PEMERINTAH KABUPATEN SUKABUMI</h1><h2>SMA PGRI CITRA CIKIDANG</h2><p>Jalan Lio RT 02/08, Desa Bumisari, Kecamatan Cikidang</p><p>Kabupaten Sukabumi, Jawa Barat 43367</p></div></div><h2 class="judul">${safe(title)}</h2><div class="meta">${safe(meta)}</div><main>${html}</main>
-<script>
-(function(){
- const type=document.getElementById('documentType');
- const tools=document.getElementById('scenarioVideoTools');
- const topic=document.getElementById('scenarioVideoTopic');
- const style=document.getElementById('scenarioVideoStyle');
- const results=document.getElementById('scenarioVideoResults');
- const links=document.getElementById('scenarioVideoLinks');
- function updateScenarioTools(){if(tools) tools.style.display=type && type.value==='SKENARIO_PEMBELAJARAN'?'block':'none';}
- if(type){type.addEventListener('change',updateScenarioTools);updateScenarioTools();}
- document.querySelectorAll('[data-document-type]').forEach(b=>b.addEventListener('click',()=>setTimeout(updateScenarioTools,0)));
- const search=document.getElementById('searchScenarioVideoButton');
- if(search) search.addEventListener('click',()=>{
-   const subject=document.getElementById('subjectSelect')?.value || document.getElementById('subject')?.value || '';
-   const grade=document.getElementById('classSelect')?.value || document.getElementById('classLevel')?.value || '';
-   const material=(topic?.value||'').trim();
-   const query=[subject,grade,material,style?.value||'video pembelajaran'].filter(Boolean).join(' ');
-   if(!material){alert('Isi materi atau kata kunci video terlebih dahulu.');return;}
-   const url='https://www.youtube.com/results?search_query='+encodeURIComponent(query);
-   results.innerHTML='<p>Hasil pencarian untuk: <strong>'+query.replace(/[&<>"]/g,'')+'</strong></p><p><a href="'+url+'" target="_blank" rel="noopener">Buka hasil pencarian YouTube</a></p><p>Setelah memilih video yang sesuai, salin tautannya ke kolom Link video pilihan guru.</p>';
-   window.open(url,'_blank','noopener');
- });
- const make=document.getElementById('makeDocumentPromptButton');
- if(make) make.addEventListener('click',()=>{
-   if(!type || type.value!=='SKENARIO_PEMBELAJARAN') return;
-   setTimeout(()=>{
-     const prompt=document.getElementById('documentPrompt');
-     if(prompt && !prompt.value.includes('REFERENSI VIDEO YOUTUBE')) {
-       prompt.value += '\n\nREFERENSI VIDEO YOUTUBE:\nRekomendasikan 2–3 jenis video pembelajaran yang relevan dengan materi dan alur cerita skenario. Untuk setiap rekomendasi tuliskan judul/topik pencarian, jenis video (penjelasan, kasus nyata, cerita/simulasi, animasi, atau demonstrasi), bagian skenario yang cocok, tujuan penggunaannya, serta kata kunci pencarian YouTube. Jangan mengarang judul, kanal, atau URL video spesifik yang belum diverifikasi. Guru akan mencari dan memeriksa video, lalu memasukkan tautan terpilih pada bagian referensi video.';
-     }
-   },0);
- });
-})();
-</script>
 
 </body></html>`;
  if(preview){
@@ -496,6 +462,42 @@ el("logoutButton").addEventListener("click",async()=>{const {error}=await client
 async function checkSession(){const {data,error}=await client.auth.getSession();if(error){showAuth();showMessage("loginMessage","Tidak dapat memeriksa sesi: "+error.message,"error");return}if(data.session?.user)await loadDashboard(data.session.user);else showAuth()}
 client.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){currentUser=null;currentProfile=null;selectedCP=null;showAuth()}});
 checkSession();
+<\/script>
+
+<script>
+(function(){
+ const type=document.getElementById('documentType');
+ const tools=document.getElementById('scenarioVideoTools');
+ const topic=document.getElementById('scenarioVideoTopic');
+ const style=document.getElementById('scenarioVideoStyle');
+ const results=document.getElementById('scenarioVideoResults');
+ const links=document.getElementById('scenarioVideoLinks');
+ function updateScenarioTools(){if(tools) tools.style.display=type && type.value==='SKENARIO_PEMBELAJARAN'?'block':'none';}
+ if(type){type.addEventListener('change',updateScenarioTools);updateScenarioTools();}
+ document.querySelectorAll('[data-document-type]').forEach(b=>b.addEventListener('click',()=>setTimeout(updateScenarioTools,0)));
+ const search=document.getElementById('searchScenarioVideoButton');
+ if(search) search.addEventListener('click',()=>{
+   const subject=document.getElementById('subjectSelect')?.value || document.getElementById('subject')?.value || '';
+   const grade=document.getElementById('classSelect')?.value || document.getElementById('classLevel')?.value || '';
+   const material=(topic?.value||'').trim();
+   const query=[subject,grade,material,style?.value||'video pembelajaran'].filter(Boolean).join(' ');
+   if(!material){alert('Isi materi atau kata kunci video terlebih dahulu.');return;}
+   const url='https://www.youtube.com/results?search_query='+encodeURIComponent(query);
+   results.innerHTML='<p>Hasil pencarian untuk: <strong>'+query.replace(/[&<>"]/g,'')+'</strong></p><p><a href="'+url+'" target="_blank" rel="noopener">Buka hasil pencarian YouTube</a></p><p>Setelah memilih video yang sesuai, salin tautannya ke kolom Link video pilihan guru.</p>';
+   window.open(url,'_blank','noopener');
+ });
+ const make=document.getElementById('makeDocumentPromptButton');
+ if(make) make.addEventListener('click',()=>{
+   if(!type || type.value!=='SKENARIO_PEMBELAJARAN') return;
+   setTimeout(()=>{
+     const prompt=document.getElementById('documentPrompt');
+     if(prompt && !prompt.value.includes('REFERENSI VIDEO YOUTUBE')) {
+       prompt.value += '\n\nREFERENSI VIDEO YOUTUBE:\nRekomendasikan 2–3 jenis video pembelajaran yang relevan dengan materi dan alur cerita skenario. Untuk setiap rekomendasi tuliskan judul/topik pencarian, jenis video, bagian skenario yang cocok, tujuan penggunaannya, serta kata kunci pencarian YouTube. Jangan mengarang judul, kanal, atau URL video spesifik yang belum diverifikasi. Guru akan mencari dan memeriksa video, lalu memasukkan tautan terpilih pada bagian referensi video.';
+     }
+   },0);
+ });
+})();
 </script>
+
 </body>
 </html>
