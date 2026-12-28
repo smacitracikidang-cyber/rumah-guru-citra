@@ -272,9 +272,11 @@ el("useDocumentAIButton").addEventListener("click",()=>{
  if(el("documentType").value==="ATP"){
   if(!el("atpMeetingEditor").children.length)buildATPMeetingEditors();
   const count=Math.max(1,Math.min(40,Number(el("atpMeetingCount").value)||1));
-  // Menerima heading umum: PERTEMUAN 1, ## Pertemuan 1: ..., atau **PERTEMUAN 1 — ...**
-  const re=/(?:^|\n)[ \t]*(?:#{1,6}[ \t]*)?(?:\*\*)?PERTEMUAN[ \t]+(\d+)\b([^\n]*?)(?:\*\*)?[ \t]*:?[ \t]*(?=\n|$)/gi;
-  const matches=[...result.matchAll(re)];
+  // Membaca setiap blok PERTEMUAN dan mempertahankan seluruh uraian di dalamnya.
+  // Heading pertemuan harus berada di awal baris; ringkasan alokasi waktu di bagian akhir tidak dipakai.
+  const normalized=result.replace(/\r\n?/g,"\n");
+  const re=/^\s{0,3}(?:#{1,6}\s+|\*\*)PERTEMUAN\s+(\d+)\b([^\n]*?)(?:\*\*)?\s*:?[ \t]*$/gim;
+  const matches=[...normalized.matchAll(re)];
   if(!matches.length){
    showMessage("documentMessage","Penanda pertemuan belum terbaca. Pastikan hasil AI memiliki heading terpisah seperti PERTEMUAN 1, PERTEMUAN 2, dan seterusnya. Hasil AI tetap aman di kolomnya; belum ada isi ruang kerja yang diubah.","error");
    return;
@@ -283,22 +285,40 @@ el("useDocumentAIButton").addEventListener("click",()=>{
   matches.forEach((m,index)=>{
    const n=Number(m[1]);
    if(n<1||n>count){skipped.push(n);return}
-   const finish=index+1<matches.length?matches[index+1].index:result.length;
-   const section=result.slice(m.index+m[0].length,finish).trim();
+   const finish=index+1<matches.length?matches[index+1].index:normalized.length;
+   let section=normalized.slice(m.index+m[0].length,finish).trim();
    if(!section){skipped.push(n);return}
-   const headingFocus=(m[2]||"").replace(/^\s*[-:：—–|]\s*/,"").replace(/\*\*/g,"").trim();
+   // Judul fokus biasanya berada pada heading setelah PERTEMUAN n.
+   const lines=section.split("\n");
+   let headingFocus="";
+   for(let i=0;i<Math.min(lines.length,5);i++){
+    const line=lines[i].trim();
+    if(!line)continue;
+    const cleaned=line.replace(/^#{1,6}\s*/,"").replace(/^\*\*(.*?)\*\*$/,"$1").replace(/^[-*]\s*/,"").trim();
+    if(/^(?:\d+[.)]\s*)?(?:tujuan|materi|kegiatan|alokasi|total waktu)/i.test(cleaned)) break;
+    if(cleaned.length>5 && !/^\*+$/.test(cleaned)){headingFocus=cleaned;break;}
+   }
    const focusLine=section.match(/(?:^|\n)\s*(?:[-*]\s*)?(?:\*\*)?Fokus(?:\s+Pertemuan)?(?:\*\*)?\s*[:：-]\s*([^\n]+)/i);
-   const firstUsefulLine=section.split(/\r?\n/).map(x=>x.trim()).find(x=>x&&!/^[-*#\s]+$/.test(x));
-   const focus=(focusLine&&focusLine[1].trim())||headingFocus||
-    (firstUsefulLine||"").replace(/^\s*(?:[-*#]|\d+[.)])\s*/,"").replace(/\*\*/g,"").slice(0,160);
+   const explicitFocus=focusLine?.[1]?.trim()||"";
+   const focus=(explicitFocus||headingFocus||`Fokus Pertemuan ${n}`).replace(/\*\*/g,"").trim();
+   // Pastikan rincian tetap berisi isi pembelajaran, bukan hanya rekap alokasi waktu.
+   const meaningful=section.replace(/\*\*/g,"").trim();
+   const hasLearningDetail=/(tujuan|indikator|materi|kegiatan|guru|peserta didik|asesmen|karakter|7KAIH|Panca Waluya)/i.test(meaningful);
+   if(!hasLearningDetail){skipped.push(n);return}
    const title=el(`atpMeetingTitle${n}`),content=el(`atpMeetingContent${n}`);
-   if(title)title.value=focus||`Fokus Pertemuan ${n}`;
+   if(title)title.value=focus;
    if(content)content.value=section;
    moved++;
   });
   if(moved){
+   // ATP juga ditampilkan utuh pada ruang kerja dokumen agar judul dan isi tidak kosong.
+   // Penyimpanan ATP tetap memakai rekaman per pertemuan dari dua kolom di atas.
+   if(!el("documentTitle").value.trim()){
+    el("documentTitle").value=`Alur Tujuan Pembelajaran (ATP) ${el("curriculumSubject").value} Kelas ${el("curriculumClass").value}`;
+   }
+   el("documentContent").value=result;
    const note=skipped.length?` Pertemuan yang dilewati: ${[...new Set(skipped)].join(", ")}.`:"";
-   showMessage("documentMessage",`${moved} bagian hasil AI berhasil dipindahkan ke ruang kerja pertemuan. Periksa fokus dan rincian setiap pertemuan sebelum disimpan.${note}`,"success");
+   showMessage("documentMessage",`${moved} bagian hasil AI berhasil dipindahkan ke ruang kerja pertemuan. Judul Dokumen dan Isi Dokumen juga telah diisi dengan dokumen ATP lengkap. Periksa seluruh bagian sebelum menyimpan.${note}`,"success");
   }else{
    showMessage("documentMessage","Heading pertemuan ditemukan, tetapi isi tiap bagian belum terbaca atau nomor pertemuan di luar jumlah yang ditetapkan. Hasil AI tetap aman di kolomnya.","error");
   }
