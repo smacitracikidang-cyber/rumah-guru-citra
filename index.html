@@ -48,7 +48,7 @@
 <label for="documentAIResult">Hasil dari ChatGPT</label><textarea id="documentAIResult" class="ai-result" placeholder="Tempel hasil dari ChatGPT di sini..."></textarea>
 <label for="documentTitle">Judul Dokumen</label><input id="documentTitle" placeholder="Judul dokumen">
 <label for="documentContent">Isi Dokumen (dapat diperiksa dan diedit)</label><textarea id="documentContent" class="ai-result" placeholder="Isi dokumen final..."></textarea>
-<div class="tp-actions"><button id="useDocumentAIButton" class="secondary">Pindahkan Hasil AI ke Isi Dokumen</button><button id="saveDocumentButton" class="success">Simpan Dokumen</button><button id="refreshDocumentsButton" class="secondary">Muat Ulang Dokumen</button></div>
+<div class="tp-actions"><button id="useDocumentAIButton" class="secondary">Pindahkan Hasil AI ke Ruang Kerja Pertemuan</button><button id="saveDocumentButton" class="success">Simpan Dokumen</button><button id="refreshDocumentsButton" class="secondary">Muat Ulang Dokumen</button></div>
 <div id="savedDocumentsList"></div>
 </section>
 
@@ -270,22 +270,36 @@ el("useDocumentAIButton").addEventListener("click",()=>{
  if(el("documentType").value==="ATP"){
   if(!el("atpMeetingEditor").children.length)buildATPMeetingEditors();
   const count=Math.max(1,Math.min(40,Number(el("atpMeetingCount").value)||1));
-  const re=/(?:^|\\n)\\s*(?:#{1,6}\\s*)?(?:\\*\\*)?PERTEMUAN\\s+(\\d+)[^\\n]*(?:\\*\\*)?\\s*[:：-]?\\s*/gi;
+  // Menerima heading umum: PERTEMUAN 1, ## Pertemuan 1: ..., atau **PERTEMUAN 1 — ...**
+  const re=/(?:^|\n)[ \t]*(?:#{1,6}[ \t]*)?(?:\*\*)?PERTEMUAN[ \t]+(\d+)\b([^\n]*?)(?:\*\*)?[ \t]*:?[ \t]*(?=\n|$)/gi;
   const matches=[...result.matchAll(re)];
-  if(!matches.length){showMessage("documentMessage","Judul PERTEMUAN 1, PERTEMUAN 2, dan seterusnya tidak ditemukan. Hasil tetap tersedia di kolom Hasil ChatGPT; silakan salin bagian pertemuan secara manual.","error");return}
-  let moved=0;
+  if(!matches.length){
+   showMessage("documentMessage","Penanda pertemuan belum terbaca. Pastikan hasil AI memiliki heading terpisah seperti PERTEMUAN 1, PERTEMUAN 2, dan seterusnya. Hasil AI tetap aman di kolomnya; belum ada isi ruang kerja yang diubah.","error");
+   return;
+  }
+  let moved=0, skipped=[];
   matches.forEach((m,index)=>{
-   const n=Number(m[1]);if(n<1||n>count)return;
-   const begin=m.index+(m[0].startsWith("\\n")?1:0)+m[0].length;
+   const n=Number(m[1]);
+   if(n<1||n>count){skipped.push(n);return}
    const finish=index+1<matches.length?matches[index+1].index:result.length;
-   const section=result.slice(begin,finish).trim();
-   const titleMatch=section.match(/^([^\\n]{3,120})/);
+   const section=result.slice(m.index+m[0].length,finish).trim();
+   if(!section){skipped.push(n);return}
+   const headingFocus=(m[2]||"").replace(/^\s*[-:：—–|]\s*/,"").replace(/\*\*/g,"").trim();
+   const focusLine=section.match(/(?:^|\n)\s*(?:[-*]\s*)?(?:\*\*)?Fokus(?:\s+Pertemuan)?(?:\*\*)?\s*[:：-]\s*([^\n]+)/i);
+   const firstUsefulLine=section.split(/\r?\n/).map(x=>x.trim()).find(x=>x&&!/^[-*#\s]+$/.test(x));
+   const focus=(focusLine&&focusLine[1].trim())||headingFocus||
+    (firstUsefulLine||"").replace(/^\s*(?:[-*#]|\d+[.)])\s*/,"").replace(/\*\*/g,"").slice(0,160);
    const title=el(`atpMeetingTitle${n}`),content=el(`atpMeetingContent${n}`);
-   if(title&&!title.value)title.value=titleMatch?titleMatch[1].replace(/^[-:*#\\s]+/,"").trim():`Fokus Pertemuan ${n}`;
+   if(title)title.value=focus||`Fokus Pertemuan ${n}`;
    if(content)content.value=section;
    moved++;
   });
-  showMessage("documentMessage",`${moved} bagian pertemuan dipindahkan ke ruang kerja masing-masing. Periksa dan edit sebelum menyimpan.`,`success`);
+  if(moved){
+   const note=skipped.length?` Pertemuan yang dilewati: ${[...new Set(skipped)].join(", ")}.`:"";
+   showMessage("documentMessage",`${moved} bagian hasil AI berhasil dipindahkan ke ruang kerja pertemuan. Periksa fokus dan rincian setiap pertemuan sebelum disimpan.${note}`,"success");
+  }else{
+   showMessage("documentMessage","Heading pertemuan ditemukan, tetapi isi tiap bagian belum terbaca atau nomor pertemuan di luar jumlah yang ditetapkan. Hasil AI tetap aman di kolomnya.","error");
+  }
  }else{
   el("documentContent").value=result;
   showMessage("documentMessage","Hasil AI dipindahkan. Silakan periksa dan edit sebelum disimpan.","success");
@@ -325,7 +339,8 @@ el("saveDocumentButton").addEventListener("click",async()=>{
 });
 async function loadSavedDocuments(){if(!currentUser)return;const box=el("savedDocumentsList");box.textContent="Memuat dokumen tersimpan...";const {data,error}=await client.from("curriculum_documents").select("id,title,content,document_type,status,created_at").eq("owner_id",currentUser.id).eq("subject",el("curriculumSubject").value).eq("class_level",el("curriculumClass").value).in("document_type",["ATP","MODUL_AJAR","SKENARIO_PEMBELAJARAN"]).order("created_at",{ascending:false});if(error){box.textContent="Gagal memuat dokumen: "+error.message;return}box.innerHTML="<h4>Dokumen yang Telah Disimpan</h4>";if(!data?.length){box.insertAdjacentHTML("beforeend",'<div class="empty">Belum ada ATP, Modul Ajar, atau Skenario Pembelajaran tersimpan.</div>');return}data.forEach(item=>{const card=document.createElement("div");card.className="assessment-item";const h=document.createElement("h4");h.textContent=item.title;const p=document.createElement("p");p.className="small-note";p.textContent=`${documentTypeName(item.document_type)} | Status: ${item.status||"draft"}`;const details=document.createElement("details"),summary=document.createElement("summary"),pre=document.createElement("pre");summary.textContent="Lihat isi dokumen";pre.textContent=item.content||"";details.append(summary,pre);const del=document.createElement("button");del.className="danger";del.textContent="Hapus Dokumen";del.addEventListener("click",async()=>{if(!confirm(`Hapus dokumen ${item.title}?`))return;const {error}=await client.from("curriculum_documents").delete().eq("id",item.id).eq("owner_id",currentUser.id);if(error){showMessage("documentMessage","Gagal menghapus: "+error.message,"error");return}showMessage("documentMessage","Dokumen berhasil dihapus.","success");loadSavedDocuments()});card.append(h,p,details,del);box.append(card)})}
 el("refreshDocumentsButton").addEventListener("click",loadSavedDocuments);
-el("documentType").addEventListener("change",()=>{el("documentPrompt").value="";el("documentAIResult").value="";el("documentContent").value="";el("atpMeetingSettings").classList.toggle("hidden",el("documentType").value!=="ATP");hideMessage("documentMessage");loadDocumentTPChoices()});
+el("documentType").addEventListener("change",()=>{el("documentPrompt").value="";el("documentAIResult").value="";el("documentContent").value="";el("atpMeetingSettings").classList.toggle("hidden",el("documentType").value!=="ATP");
+el("useDocumentAIButton").textContent=el("documentType").value==="ATP"?"Pindahkan Hasil AI ke Ruang Kerja Pertemuan":"Pindahkan Hasil AI ke Isi Dokumen";el("useDocumentAIButton").textContent=el("documentType").value==="ATP"?"Pindahkan Hasil AI ke Ruang Kerja Pertemuan":"Pindahkan Hasil AI ke Isi Dokumen";hideMessage("documentMessage");loadDocumentTPChoices()});
 el("curriculumSubject").addEventListener("change",loadDocumentTPChoices);el("curriculumClass").addEventListener("change",loadDocumentTPChoices);
 el("atpMeetingSettings").classList.toggle("hidden",el("documentType").value!=="ATP");
 
