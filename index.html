@@ -49,6 +49,42 @@
  .source{font-size:11px}
 }
 @media print{body{background:#fff!important;color:#111}.no-print{display:none!important}}
+
+/* RGC STEP WORKSPACE: mobile-first, satu fokus per layar */
+.stepper-shell{border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px;margin:12px 0 16px}
+.stepper-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);font-weight:700}
+.stepper-track{height:6px;background:#e8eef5;border-radius:99px;overflow:hidden;margin:9px 0 11px}
+.stepper-fill{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .2s}
+.stepper-dots{display:flex;gap:6px;overflow-x:auto;padding:2px 0 5px;scrollbar-width:thin}
+.stepper-dot{flex:1 0 auto;border:1px solid var(--line);border-radius:9px;background:#f8fafc;color:#64748b;padding:7px 9px;font-size:11px;font-weight:700;text-align:center;white-space:nowrap}
+.stepper-dot.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stepper-dot.done{background:#ecfdf3;color:#166534;border-color:#b7e4c7}
+.stepper-page{display:none!important}
+.stepper-page.step-active{display:block!important;animation:stepFade .16s ease-out}
+.stepper-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;bottom:0;z-index:20;background:#ffffffef;backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom));margin-top:14px}
+.stepper-controls button{margin:0;min-width:112px}
+.stepper-controls .step-next{margin-left:auto}
+.stepper-page>.module,.stepper-page>.tp-step{margin-top:8px}
+#documentStudioCard .stepper-page textarea,#tpEditorCard .stepper-page textarea{min-height:105px}
+#documentStudioCard .stepper-page .ai-result,#tpEditorCard .stepper-page .ai-result{min-height:170px;height:190px;max-height:38vh}
+@keyframes stepFade{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media(max-width:720px){
+ body{font-size:15px}
+ #curriculumArea{display:block;width:100%;padding:0 8px}
+ #curriculumArea .card{padding:12px}
+ .stepper-shell{padding:10px;margin:9px 0 12px}
+ .stepper-dot{font-size:10px;padding:7px 8px}
+ .stepper-controls{margin-left:-2px;margin-right:-2px}
+ .stepper-controls button{width:48%;min-width:0;padding:12px 8px}
+ #documentStudioCard .stepper-page .tp-actions,#tpEditorCard .stepper-page .tp-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ #documentStudioCard .stepper-page .tp-actions button,#tpEditorCard .stepper-page .tp-actions button{width:100%;margin:0;font-size:12px;padding:10px 6px}
+ #documentStudioCard .document-nav{grid-template-columns:1fr 1fr}
+ #documentStudioCard .document-nav button{font-size:12px}
+ #tpEditorCard .tp-guide{font-size:13px;padding:10px}
+ #documentStudioCard label,#tpEditorCard label{margin-top:9px}
+}
+@media(min-width:721px){.stepper-shell{padding:14px 16px}.stepper-dot{font-size:12px}.stepper-controls{position:static;background:transparent;padding:12px 0 0}}
+
 </style>
 </head>
 <body>
@@ -197,11 +233,143 @@ function printSchoolDocument(title,content,meta="",preview=false){
  if(inTable)flushTable();
  const documentHtml=`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>${safe(title)}</title><style>@page{size:A4 portrait;margin:16mm 16mm 18mm}*{box-sizing:border-box}body{font:10.5pt Arial,sans-serif;color:#111;line-height:1.4}.kop{display:flex;align-items:center;gap:14px;border-bottom:4px double #111;padding-bottom:9px;margin-bottom:16px}.kop img{width:88px;height:88px;object-fit:contain;flex:none}.identitas{flex:1;text-align:center}.identitas h1{font-size:14pt;margin:0;font-weight:700}.identitas h2{font-size:12pt;margin:2px 0;font-weight:700}.identitas p{font-size:9pt;margin:1px 0}h2.judul{font-size:13pt;text-align:center;margin:16px 0 7px;text-transform:uppercase}.meta{text-align:center;font-size:9.5pt;margin-bottom:14px}p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}h3{font-size:11pt;margin:12px 0 5px;page-break-after:avoid}.gap{height:4px}.list{padding-left:12px}table{width:100%;border-collapse:collapse;margin:8px 0 12px;table-layout:auto;font-size:9.5pt}thead{display:table-header-group}tr{page-break-inside:avoid}th,td{border:1px solid #333;padding:5px 6px;vertical-align:top;overflow-wrap:anywhere}th{background:#e9edf2;text-align:center;font-weight:700}.num{width:34px;text-align:center}td.num{font-weight:600}img{print-color-adjust:exact;-webkit-print-color-adjust:exact}</style></head><body><div class="kop"><img src="${SCHOOL_LOGO}" alt="Logo SMA PGRI Citra Cikidang"><div class="identitas"><h1>PEMERINTAH KABUPATEN SUKABUMI</h1><h2>SMA PGRI CITRA CIKIDANG</h2><p>Jalan Lio RT 02/08, Desa Bumisari, Kecamatan Cikidang</p><p>Kabupaten Sukabumi, Jawa Barat 43367</p></div></div><h2 class="judul">${safe(title)}</h2><div class="meta">${safe(meta)}</div><main>${html}</main>
 
+
+<script>
+/* Navigasi bertahap: elemen form asli dipertahankan agar seluruh fungsi dan listener lama tetap bekerja. */
+(function(){
+ const $=id=>document.getElementById(id);
+ function makeStepper(host, pages, labels, key){
+   if(!host||host.dataset.stepperReady==='1'||!pages.length)return;
+   host.dataset.stepperReady='1';
+   const shell=document.createElement('div');shell.className='stepper-shell no-print';shell.innerHTML='<div class="stepper-head"><span class="stepper-title">LANGKAH 1 DARI '+pages.length+'</span><span class="stepper-percent">0% selesai</span></div><div class="stepper-track"><div class="stepper-fill"></div></div><div class="stepper-dots" aria-label="Tahapan pengerjaan"></div>';
+   const dots=shell.querySelector('.stepper-dots');
+   pages.forEach((page,i)=>{page.classList.add('stepper-page');page.dataset.stepIndex=String(i);const b=document.createElement('button');b.type='button';b.className='stepper-dot';b.textContent=(i+1)+'. '+labels[i];b.addEventListener('click',()=>show(i));dots.append(b)});
+   const controls=document.createElement('div');controls.className='stepper-controls no-print';controls.innerHTML='<button type="button" class="secondary step-prev">← Kembali</button><button type="button" class="step-next">Berikutnya →</button>';
+   host.insertBefore(shell,pages[0]);host.append(controls);
+   let current=0;
+   function show(index){current=Math.max(0,Math.min(pages.length-1,index));pages.forEach((p,i)=>p.classList.toggle('step-active',i===current));[...dots.children].forEach((b,i)=>{b.classList.toggle('active',i===current);b.classList.toggle('done',i<current)});shell.querySelector('.stepper-title').textContent='LANGKAH '+(current+1)+' DARI '+pages.length+' · '+labels[current].toUpperCase();shell.querySelector('.stepper-percent').textContent=Math.round(((current+1)/pages.length)*100)+'%';shell.querySelector('.stepper-fill').style.width=((current+1)/pages.length*100)+'%';controls.querySelector('.step-prev').disabled=current===0;controls.querySelector('.step-next').textContent=current===pages.length-1?'Selesai ✓':'Berikutnya →';controls.querySelector('.step-next').classList.toggle('success',current===pages.length-1);if(window.matchMedia('(max-width:720px)').matches)host.scrollIntoView({behavior:'smooth',block:'start'});}
+   controls.querySelector('.step-prev').addEventListener('click',()=>show(current-1));controls.querySelector('.step-next').addEventListener('click',()=>{if(current<pages.length-1)show(current+1);else{show(0);}});show(0);
+   host._rgcStepper={show,get current(){return current}};
+ }
+ function buildDocumentSteps(){
+   const host=$('documentStudioCard');if(!host||host.dataset.restructured==='1')return;host.dataset.restructured='1';
+   const groups=[
+    {label:'Pengaturan',ids:['documentType','documentSemester','documentYear','documentTPChoices','atpMeetingSettings']},
+    {label:'Prompt AI',ids:['makeDocumentPromptButton','copyDocumentPromptButton','documentPrompt']},
+    {label:'Hasil AI & Video',ids:['scenarioVideoTools','documentAIResult']},
+    {label:'Periksa & Simpan',ids:['documentTitle','documentContent','useDocumentAIButton','saveDocumentButton','previewDocumentButton','printDocumentButton','refreshDocumentsButton','savedDocumentsList']}
+   ];
+   const pages=[];
+   groups.forEach((g,idx)=>{const page=document.createElement('section');page.className='stepper-page';page.dataset.workspaceStep=String(idx);const h=document.createElement('h4');h.textContent='Tahap '+(idx+1)+' — '+g.label;page.append(h);g.ids.forEach(id=>{const node=$(id);if(!node)return;const label=host.querySelector('label[for="'+id+'"]');if(label)page.append(label);page.append(node)});pages.push(page)});
+   // Pindahkan pilihan jenis dokumen ke tahap pertama dan biarkan pengantar di atas alur.
+   const intro=host.querySelector('.module');if(intro)pages[0].insertBefore(intro,pages[0].children[1]||null);
+   const typeLabel=host.querySelector('label[for="documentType"]');if(typeLabel&&typeLabel.parentElement!==pages[0])pages[0].insertBefore(typeLabel,pages[0].children[2]||null);
+   host.append(...pages);makeStepper(host,pages,groups.map(g=>g.label),'document');
+   // Ubah label tombol dokumen panjang menjadi ringkas di layar kecil.
+   const select=$('documentType');document.querySelectorAll('.document-type-button').forEach(btn=>btn.addEventListener('click',()=>{if(select)select.value=btn.dataset.documentType;}));
+ }
+ function buildTPSteps(){const host=$('tpEditorCard');if(!host||host.dataset.stepperReady==='1')return;const pages=[...host.querySelectorAll(':scope > .tp-step')];if(!pages.length)return;makeStepper(host,pages,['Identifikasi','Analisis CP','Prompt TP','Hasil AI','Validasi'],'tp');}
+ function init(){buildDocumentSteps();buildTPSteps();}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+ // Jika editor TP baru dibuka setelah login, pastikan stepper aktif.
+ const observer=new MutationObserver(()=>{if($('tpEditorCard')&&!$('tpEditorCard').classList.contains('hidden'))buildTPSteps()});
+ if($('tpEditorCard'))observer.observe($('tpEditorCard'),{attributes:true,attributeFilter:['class']});
+})();
+</script>
+
 </body></html>`;
  if(preview){
   const w=window.open("","_blank");
   if(!w){alert("Pratinjau diblokir browser. Izinkan pop-up untuk RGC, lalu coba lagi.");return}
-  w.document.open();w.document.write(documentHtml.replace("</body>",'<div class="preview-tools" style="position:sticky;top:0;background:#123b70;color:white;padding:10px;text-align:center;z-index:9"><button onclick="window.print()" style="padding:9px 16px;margin-right:8px">Cetak</button><button onclick="window.close()" style="padding:9px 16px">Tutup Pratinjau</button></div></body>'));w.document.close();return;
+  w.document.open();w.document.write(documentHtml.replace("
+<script>
+/* Navigasi bertahap: elemen form asli dipertahankan agar seluruh fungsi dan listener lama tetap bekerja. */
+(function(){
+ const $=id=>document.getElementById(id);
+ function makeStepper(host, pages, labels, key){
+   if(!host||host.dataset.stepperReady==='1'||!pages.length)return;
+   host.dataset.stepperReady='1';
+   const shell=document.createElement('div');shell.className='stepper-shell no-print';shell.innerHTML='<div class="stepper-head"><span class="stepper-title">LANGKAH 1 DARI '+pages.length+'</span><span class="stepper-percent">0% selesai</span></div><div class="stepper-track"><div class="stepper-fill"></div></div><div class="stepper-dots" aria-label="Tahapan pengerjaan"></div>';
+   const dots=shell.querySelector('.stepper-dots');
+   pages.forEach((page,i)=>{page.classList.add('stepper-page');page.dataset.stepIndex=String(i);const b=document.createElement('button');b.type='button';b.className='stepper-dot';b.textContent=(i+1)+'. '+labels[i];b.addEventListener('click',()=>show(i));dots.append(b)});
+   const controls=document.createElement('div');controls.className='stepper-controls no-print';controls.innerHTML='<button type="button" class="secondary step-prev">← Kembali</button><button type="button" class="step-next">Berikutnya →</button>';
+   host.insertBefore(shell,pages[0]);host.append(controls);
+   let current=0;
+   function show(index){current=Math.max(0,Math.min(pages.length-1,index));pages.forEach((p,i)=>p.classList.toggle('step-active',i===current));[...dots.children].forEach((b,i)=>{b.classList.toggle('active',i===current);b.classList.toggle('done',i<current)});shell.querySelector('.stepper-title').textContent='LANGKAH '+(current+1)+' DARI '+pages.length+' · '+labels[current].toUpperCase();shell.querySelector('.stepper-percent').textContent=Math.round(((current+1)/pages.length)*100)+'%';shell.querySelector('.stepper-fill').style.width=((current+1)/pages.length*100)+'%';controls.querySelector('.step-prev').disabled=current===0;controls.querySelector('.step-next').textContent=current===pages.length-1?'Selesai ✓':'Berikutnya →';controls.querySelector('.step-next').classList.toggle('success',current===pages.length-1);if(window.matchMedia('(max-width:720px)').matches)host.scrollIntoView({behavior:'smooth',block:'start'});}
+   controls.querySelector('.step-prev').addEventListener('click',()=>show(current-1));controls.querySelector('.step-next').addEventListener('click',()=>{if(current<pages.length-1)show(current+1);else{show(0);}});show(0);
+   host._rgcStepper={show,get current(){return current}};
+ }
+ function buildDocumentSteps(){
+   const host=$('documentStudioCard');if(!host||host.dataset.restructured==='1')return;host.dataset.restructured='1';
+   const groups=[
+    {label:'Pengaturan',ids:['documentType','documentSemester','documentYear','documentTPChoices','atpMeetingSettings']},
+    {label:'Prompt AI',ids:['makeDocumentPromptButton','copyDocumentPromptButton','documentPrompt']},
+    {label:'Hasil AI & Video',ids:['scenarioVideoTools','documentAIResult']},
+    {label:'Periksa & Simpan',ids:['documentTitle','documentContent','useDocumentAIButton','saveDocumentButton','previewDocumentButton','printDocumentButton','refreshDocumentsButton','savedDocumentsList']}
+   ];
+   const pages=[];
+   groups.forEach((g,idx)=>{const page=document.createElement('section');page.className='stepper-page';page.dataset.workspaceStep=String(idx);const h=document.createElement('h4');h.textContent='Tahap '+(idx+1)+' — '+g.label;page.append(h);g.ids.forEach(id=>{const node=$(id);if(!node)return;const label=host.querySelector('label[for="'+id+'"]');if(label)page.append(label);page.append(node)});pages.push(page)});
+   // Pindahkan pilihan jenis dokumen ke tahap pertama dan biarkan pengantar di atas alur.
+   const intro=host.querySelector('.module');if(intro)pages[0].insertBefore(intro,pages[0].children[1]||null);
+   const typeLabel=host.querySelector('label[for="documentType"]');if(typeLabel&&typeLabel.parentElement!==pages[0])pages[0].insertBefore(typeLabel,pages[0].children[2]||null);
+   host.append(...pages);makeStepper(host,pages,groups.map(g=>g.label),'document');
+   // Ubah label tombol dokumen panjang menjadi ringkas di layar kecil.
+   const select=$('documentType');document.querySelectorAll('.document-type-button').forEach(btn=>btn.addEventListener('click',()=>{if(select)select.value=btn.dataset.documentType;}));
+ }
+ function buildTPSteps(){const host=$('tpEditorCard');if(!host||host.dataset.stepperReady==='1')return;const pages=[...host.querySelectorAll(':scope > .tp-step')];if(!pages.length)return;makeStepper(host,pages,['Identifikasi','Analisis CP','Prompt TP','Hasil AI','Validasi'],'tp');}
+ function init(){buildDocumentSteps();buildTPSteps();}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+ // Jika editor TP baru dibuka setelah login, pastikan stepper aktif.
+ const observer=new MutationObserver(()=>{if($('tpEditorCard')&&!$('tpEditorCard').classList.contains('hidden'))buildTPSteps()});
+ if($('tpEditorCard'))observer.observe($('tpEditorCard'),{attributes:true,attributeFilter:['class']});
+})();
+</script>
+
+</body>",'<div class="preview-tools" style="position:sticky;top:0;background:#123b70;color:white;padding:10px;text-align:center;z-index:9"><button onclick="window.print()" style="padding:9px 16px;margin-right:8px">Cetak</button><button onclick="window.close()" style="padding:9px 16px">Tutup Pratinjau</button></div>
+<script>
+/* Navigasi bertahap: elemen form asli dipertahankan agar seluruh fungsi dan listener lama tetap bekerja. */
+(function(){
+ const $=id=>document.getElementById(id);
+ function makeStepper(host, pages, labels, key){
+   if(!host||host.dataset.stepperReady==='1'||!pages.length)return;
+   host.dataset.stepperReady='1';
+   const shell=document.createElement('div');shell.className='stepper-shell no-print';shell.innerHTML='<div class="stepper-head"><span class="stepper-title">LANGKAH 1 DARI '+pages.length+'</span><span class="stepper-percent">0% selesai</span></div><div class="stepper-track"><div class="stepper-fill"></div></div><div class="stepper-dots" aria-label="Tahapan pengerjaan"></div>';
+   const dots=shell.querySelector('.stepper-dots');
+   pages.forEach((page,i)=>{page.classList.add('stepper-page');page.dataset.stepIndex=String(i);const b=document.createElement('button');b.type='button';b.className='stepper-dot';b.textContent=(i+1)+'. '+labels[i];b.addEventListener('click',()=>show(i));dots.append(b)});
+   const controls=document.createElement('div');controls.className='stepper-controls no-print';controls.innerHTML='<button type="button" class="secondary step-prev">← Kembali</button><button type="button" class="step-next">Berikutnya →</button>';
+   host.insertBefore(shell,pages[0]);host.append(controls);
+   let current=0;
+   function show(index){current=Math.max(0,Math.min(pages.length-1,index));pages.forEach((p,i)=>p.classList.toggle('step-active',i===current));[...dots.children].forEach((b,i)=>{b.classList.toggle('active',i===current);b.classList.toggle('done',i<current)});shell.querySelector('.stepper-title').textContent='LANGKAH '+(current+1)+' DARI '+pages.length+' · '+labels[current].toUpperCase();shell.querySelector('.stepper-percent').textContent=Math.round(((current+1)/pages.length)*100)+'%';shell.querySelector('.stepper-fill').style.width=((current+1)/pages.length*100)+'%';controls.querySelector('.step-prev').disabled=current===0;controls.querySelector('.step-next').textContent=current===pages.length-1?'Selesai ✓':'Berikutnya →';controls.querySelector('.step-next').classList.toggle('success',current===pages.length-1);if(window.matchMedia('(max-width:720px)').matches)host.scrollIntoView({behavior:'smooth',block:'start'});}
+   controls.querySelector('.step-prev').addEventListener('click',()=>show(current-1));controls.querySelector('.step-next').addEventListener('click',()=>{if(current<pages.length-1)show(current+1);else{show(0);}});show(0);
+   host._rgcStepper={show,get current(){return current}};
+ }
+ function buildDocumentSteps(){
+   const host=$('documentStudioCard');if(!host||host.dataset.restructured==='1')return;host.dataset.restructured='1';
+   const groups=[
+    {label:'Pengaturan',ids:['documentType','documentSemester','documentYear','documentTPChoices','atpMeetingSettings']},
+    {label:'Prompt AI',ids:['makeDocumentPromptButton','copyDocumentPromptButton','documentPrompt']},
+    {label:'Hasil AI & Video',ids:['scenarioVideoTools','documentAIResult']},
+    {label:'Periksa & Simpan',ids:['documentTitle','documentContent','useDocumentAIButton','saveDocumentButton','previewDocumentButton','printDocumentButton','refreshDocumentsButton','savedDocumentsList']}
+   ];
+   const pages=[];
+   groups.forEach((g,idx)=>{const page=document.createElement('section');page.className='stepper-page';page.dataset.workspaceStep=String(idx);const h=document.createElement('h4');h.textContent='Tahap '+(idx+1)+' — '+g.label;page.append(h);g.ids.forEach(id=>{const node=$(id);if(!node)return;const label=host.querySelector('label[for="'+id+'"]');if(label)page.append(label);page.append(node)});pages.push(page)});
+   // Pindahkan pilihan jenis dokumen ke tahap pertama dan biarkan pengantar di atas alur.
+   const intro=host.querySelector('.module');if(intro)pages[0].insertBefore(intro,pages[0].children[1]||null);
+   const typeLabel=host.querySelector('label[for="documentType"]');if(typeLabel&&typeLabel.parentElement!==pages[0])pages[0].insertBefore(typeLabel,pages[0].children[2]||null);
+   host.append(...pages);makeStepper(host,pages,groups.map(g=>g.label),'document');
+   // Ubah label tombol dokumen panjang menjadi ringkas di layar kecil.
+   const select=$('documentType');document.querySelectorAll('.document-type-button').forEach(btn=>btn.addEventListener('click',()=>{if(select)select.value=btn.dataset.documentType;}));
+ }
+ function buildTPSteps(){const host=$('tpEditorCard');if(!host||host.dataset.stepperReady==='1')return;const pages=[...host.querySelectorAll(':scope > .tp-step')];if(!pages.length)return;makeStepper(host,pages,['Identifikasi','Analisis CP','Prompt TP','Hasil AI','Validasi'],'tp');}
+ function init(){buildDocumentSteps();buildTPSteps();}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+ // Jika editor TP baru dibuka setelah login, pastikan stepper aktif.
+ const observer=new MutationObserver(()=>{if($('tpEditorCard')&&!$('tpEditorCard').classList.contains('hidden'))buildTPSteps()});
+ if($('tpEditorCard'))observer.observe($('tpEditorCard'),{attributes:true,attributeFilter:['class']});
+})();
+</script>
+
+</body>'));w.document.close();return;
  }
  const blob=new Blob(["\ufeff",documentHtml],{type:"application/msword;charset=utf-8"});
  const url=URL.createObjectURL(blob),a=document.createElement("a");
@@ -501,6 +669,50 @@ checkSession();
      }
    },0);
  });
+})();
+</script>
+
+
+<script>
+/* Navigasi bertahap: elemen form asli dipertahankan agar seluruh fungsi dan listener lama tetap bekerja. */
+(function(){
+ const $=id=>document.getElementById(id);
+ function makeStepper(host, pages, labels, key){
+   if(!host||host.dataset.stepperReady==='1'||!pages.length)return;
+   host.dataset.stepperReady='1';
+   const shell=document.createElement('div');shell.className='stepper-shell no-print';shell.innerHTML='<div class="stepper-head"><span class="stepper-title">LANGKAH 1 DARI '+pages.length+'</span><span class="stepper-percent">0% selesai</span></div><div class="stepper-track"><div class="stepper-fill"></div></div><div class="stepper-dots" aria-label="Tahapan pengerjaan"></div>';
+   const dots=shell.querySelector('.stepper-dots');
+   pages.forEach((page,i)=>{page.classList.add('stepper-page');page.dataset.stepIndex=String(i);const b=document.createElement('button');b.type='button';b.className='stepper-dot';b.textContent=(i+1)+'. '+labels[i];b.addEventListener('click',()=>show(i));dots.append(b)});
+   const controls=document.createElement('div');controls.className='stepper-controls no-print';controls.innerHTML='<button type="button" class="secondary step-prev">← Kembali</button><button type="button" class="step-next">Berikutnya →</button>';
+   host.insertBefore(shell,pages[0]);host.append(controls);
+   let current=0;
+   function show(index){current=Math.max(0,Math.min(pages.length-1,index));pages.forEach((p,i)=>p.classList.toggle('step-active',i===current));[...dots.children].forEach((b,i)=>{b.classList.toggle('active',i===current);b.classList.toggle('done',i<current)});shell.querySelector('.stepper-title').textContent='LANGKAH '+(current+1)+' DARI '+pages.length+' · '+labels[current].toUpperCase();shell.querySelector('.stepper-percent').textContent=Math.round(((current+1)/pages.length)*100)+'%';shell.querySelector('.stepper-fill').style.width=((current+1)/pages.length*100)+'%';controls.querySelector('.step-prev').disabled=current===0;controls.querySelector('.step-next').textContent=current===pages.length-1?'Selesai ✓':'Berikutnya →';controls.querySelector('.step-next').classList.toggle('success',current===pages.length-1);if(window.matchMedia('(max-width:720px)').matches)host.scrollIntoView({behavior:'smooth',block:'start'});}
+   controls.querySelector('.step-prev').addEventListener('click',()=>show(current-1));controls.querySelector('.step-next').addEventListener('click',()=>{if(current<pages.length-1)show(current+1);else{show(0);}});show(0);
+   host._rgcStepper={show,get current(){return current}};
+ }
+ function buildDocumentSteps(){
+   const host=$('documentStudioCard');if(!host||host.dataset.restructured==='1')return;host.dataset.restructured='1';
+   const groups=[
+    {label:'Pengaturan',ids:['documentType','documentSemester','documentYear','documentTPChoices','atpMeetingSettings']},
+    {label:'Prompt AI',ids:['makeDocumentPromptButton','copyDocumentPromptButton','documentPrompt']},
+    {label:'Hasil AI & Video',ids:['scenarioVideoTools','documentAIResult']},
+    {label:'Periksa & Simpan',ids:['documentTitle','documentContent','useDocumentAIButton','saveDocumentButton','previewDocumentButton','printDocumentButton','refreshDocumentsButton','savedDocumentsList']}
+   ];
+   const pages=[];
+   groups.forEach((g,idx)=>{const page=document.createElement('section');page.className='stepper-page';page.dataset.workspaceStep=String(idx);const h=document.createElement('h4');h.textContent='Tahap '+(idx+1)+' — '+g.label;page.append(h);g.ids.forEach(id=>{const node=$(id);if(!node)return;const label=host.querySelector('label[for="'+id+'"]');if(label)page.append(label);page.append(node)});pages.push(page)});
+   // Pindahkan pilihan jenis dokumen ke tahap pertama dan biarkan pengantar di atas alur.
+   const intro=host.querySelector('.module');if(intro)pages[0].insertBefore(intro,pages[0].children[1]||null);
+   const typeLabel=host.querySelector('label[for="documentType"]');if(typeLabel&&typeLabel.parentElement!==pages[0])pages[0].insertBefore(typeLabel,pages[0].children[2]||null);
+   host.append(...pages);makeStepper(host,pages,groups.map(g=>g.label),'document');
+   // Ubah label tombol dokumen panjang menjadi ringkas di layar kecil.
+   const select=$('documentType');document.querySelectorAll('.document-type-button').forEach(btn=>btn.addEventListener('click',()=>{if(select)select.value=btn.dataset.documentType;}));
+ }
+ function buildTPSteps(){const host=$('tpEditorCard');if(!host||host.dataset.stepperReady==='1')return;const pages=[...host.querySelectorAll(':scope > .tp-step')];if(!pages.length)return;makeStepper(host,pages,['Identifikasi','Analisis CP','Prompt TP','Hasil AI','Validasi'],'tp');}
+ function init(){buildDocumentSteps();buildTPSteps();}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+ // Jika editor TP baru dibuka setelah login, pastikan stepper aktif.
+ const observer=new MutationObserver(()=>{if($('tpEditorCard')&&!$('tpEditorCard').classList.contains('hidden'))buildTPSteps()});
+ if($('tpEditorCard'))observer.observe($('tpEditorCard'),{attributes:true,attributeFilter:['class']});
 })();
 </script>
 
