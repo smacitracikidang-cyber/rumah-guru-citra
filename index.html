@@ -224,7 +224,8 @@ footer{border-color:#e4e7f1}
 <div id="sipbdProfileDashboard">
 <h3>Dashboard Rekap Profil Sekolah</h3>
 <div id="sipbdProfileSummary" class="sipbd-muted">Memuat data profil sekolah...</div>
-<div id="sipbdProfileDetails"></div>
+<div class="actions" style="margin:8px 0 12px"><button type="button" id="toggleProfileDetails" class="secondary" aria-expanded="false">▼ Lihat rincian lengkap</button></div>
+<div id="sipbdProfileDetails" class="hidden"></div>
 </div>
 <div class="card full">
 <h3>Riwayat Pembaruan Dapodik</h3>
@@ -966,12 +967,14 @@ wireProgram("PROTA");wireProgram("PROMES");
    card("Prasarana",table(["Nama","Keterangan","Panjang","Lebar","Status"],praRows))+
    card("Sarana",table(["Jenis sarana","Letak","Kepemilikan","Jumlah","Laik","Tidak laik"],sarRows))+
    card("Bantuan / Blockgrant",table(["Tahun","Jenis bantuan","Sumber","Besar bantuan","Peruntukan"],bgRows));
+   $("sipbdProfileDetails").classList.add("hidden");
+   const toggle=$("toggleProfileDetails");if(toggle){toggle.classList.remove("hidden");toggle.textContent="▼ Lihat rincian lengkap";toggle.setAttribute("aria-expanded","false")}
  }
  async function loadProfile(){
    if(!currentUser)return;
    const q=await client.from("sipbd_school_profile").select("*").order("updated_at",{ascending:false}).limit(1);
    if(q.error){$("sipbdProfileSummary").textContent="Gagal memuat profil: "+q.error.message;return}
-   if(!q.data?.length){$("sipbdProfileSummary").textContent="Belum ada profil Dapodik. Silakan unggah file Excel Dapodik."; $("sipbdProfileDetails").innerHTML="";$("sipbdImportHistory").textContent="Belum ada riwayat impor.";return}
+   if(!q.data?.length){$("sipbdProfileSummary").textContent="Belum ada profil Dapodik. Silakan unggah file Excel Dapodik."; $("sipbdProfileDetails").innerHTML="";$("sipbdProfileDetails").classList.add("hidden");$("toggleProfileDetails").classList.add("hidden");$("sipbdImportHistory").textContent="Belum ada riwayat impor.";return}
    const row=q.data[0];render(row);
    const h=await client.from("sipbd_school_profile_imports").select("file_name,imported_at").eq("profile_id",row.id).order("imported_at",{ascending:false}).limit(20);
    $("sipbdImportHistory").innerHTML=h.error?esc(h.error.message):(!h.data?.length?"Belum ada riwayat impor.":table(["Nama file","Waktu impor"],h.data.map(x=>[x.file_name,new Date(x.imported_at).toLocaleString("id-ID")]),20));
@@ -979,7 +982,10 @@ wireProgram("PROTA");wireProgram("PROMES");
  function profilePrintContent(){
    const dashboard=$("sipbdProfileDashboard");
    if(!dashboard||!dashboard.querySelector(".sipbd-stat-grid"))throw Error("Data profil belum tersedia. Simpan dan muat profil Dapodik terlebih dahulu.");
-   return dashboard.innerHTML;
+   const copy=dashboard.cloneNode(true);
+   copy.querySelector("#sipbdProfileDetails")?.classList.remove("hidden");
+   copy.querySelector("#toggleProfileDetails")?.remove();
+   return copy.innerHTML;
  }
  function exportProfileWord(){
    try{
@@ -995,6 +1001,7 @@ wireProgram("PROTA");wireProgram("PROMES");
  }
  function openProfile(){$("sipbdHome").classList.add("hidden");$("sipbdProfileArea").classList.remove("hidden");loadProfile();$("sipbdProfileArea").scrollIntoView({behavior:"smooth",block:"start"})}
  $("openSIPBDProfile")?.addEventListener("click",openProfile);
+ $("toggleProfileDetails")?.addEventListener("click",()=>{const details=$("sipbdProfileDetails"),button=$("toggleProfileDetails");if(!details||!button)return;const willOpen=details.classList.contains("hidden");details.classList.toggle("hidden",!willOpen);button.textContent=willOpen?"▲ Sembunyikan rincian":"▼ Lihat rincian lengkap";button.setAttribute("aria-expanded",String(willOpen));});
  $("backSIPBDHome")?.addEventListener("click",()=>{$("sipbdProfileArea").classList.add("hidden");$("sipbdHome").classList.remove("hidden")});
  $("previewDapodikButton")?.addEventListener("click",preview);
  $("printProfileWord")?.addEventListener("click",exportProfileWord);
