@@ -310,9 +310,9 @@ footer{border-color:#e4e7f1}
 <button type="button" class="sipbd-feature" id="openSIPBDRapor"><div class="feature-mark">📥</div><h4>Upload Rapor Pendidikan</h4><p>Impor workbook resmi, periksa indikator dan rekomendasi sebelum disimpan.</p></button>
 <button type="button" class="sipbd-feature sipbd-feature-analysis" id="openSIPBDAnalysis"><div class="feature-mark">🔎</div><h4>Analisis Otomatis</h4><p>Indikator, capaian, akar masalah, dan rekomendasi berdasarkan data sumber.</p><small>Buka ruang analisis →</small></button>
 <button type="button" class="sipbd-feature sipbd-feature-benahi" id="openBenahiMenu"><div class="feature-mark">🧭</div><h4>Benahi</h4><p>Pemilihan program perbaikan yang disetujui sekolah.</p><small>Buka pemilihan program →</small></button>
-<div class="sipbd-feature"><div class="feature-mark">🛤️</div><h4>RKJP 2026–2033</h4><p>Rencana kerja jangka panjang delapan tahun.</p></div>
-<div class="sipbd-feature"><div class="feature-mark">📆</div><h4>RKJM 2026–2028</h4><p>Rencana kerja jangka menengah tiga tahun.</p></div>
-<div class="sipbd-feature"><div class="feature-mark">📋</div><h4>RKT</h4><p>Rencana kerja tahunan dan prioritas pelaksanaan.</p></div>
+<button type="button" class="sipbd-feature sipbd-feature-rkjp" id="openSIPBDRkjp"><div class="feature-mark">🛤️</div><h4>RKJP 2026–2033</h4><p>Rencana kerja jangka panjang delapan tahun.</p><small>Buka ruang RKJP →</small></button>
+<button type="button" class="sipbd-feature sipbd-feature-rkjm" id="openSIPBDRkjm"><div class="feature-mark">📆</div><h4>RKJM 2026–2028</h4><p>Rencana kerja jangka menengah tiga tahun.</p><small>Buka ruang RKJM →</small></button>
+<button type="button" class="sipbd-feature sipbd-feature-rkt" id="openSIPBDRkt"><div class="feature-mark">📋</div><h4>RKT</h4><p>Rencana kerja tahunan dan prioritas pelaksanaan.</p><small>Buka ruang RKT →</small></button>
 <div class="sipbd-feature"><div class="feature-mark">💰</div><h4>ARKAS</h4><p>Penganggaran dari kegiatan RKT yang membutuhkan biaya.</p></div>
 <div class="sipbd-feature"><div class="feature-mark">📑</div><h4>Laporan dan Dokumen PBD</h4><p>Dokumen perencanaan dan laporan sekolah.</p></div>
 <div class="sipbd-feature"><div class="feature-mark">⬇️</div><h4>Ekspor Excel</h4><p>Mengisi template Rapor Pendidikan asli tanpa membuat ulang workbook.</p></div>
@@ -341,6 +341,9 @@ footer{border-color:#e4e7f1}
  <div class="sipbd-workspace-head"><div><span class="sipbd-workspace-kicker">RUANG KERJA SIPBD</span><h2>🧭 Benahi</h2><p>Pilih, rumuskan, dan siapkan program perbaikan sekolah berdasarkan rekomendasi.</p></div><button type="button" class="sipbd-workspace-back" id="backFromSIPBDBenahi">← Menu SIPBD</button></div>
  <div id="sipbdBenahiMount"></div>
 </section>
+<section class="card full hidden sipbd-workspace sipbd-rkjp-workspace" id="sipbdRkjpWorkspace"><div class="sipbd-workspace-head"><div><span class="sipbd-workspace-kicker">RUANG KERJA SIPBD</span><h2>🛤️ RKJP 2026–2033</h2><p>Rencana Kerja Jangka Panjang delapan tahun.</p></div><button type="button" class="sipbd-workspace-back" id="backFromSIPBDRkjp">← Menu SIPBD</button></div><div id="sipbdRkjpMount"></div></section>
+<section class="card full hidden sipbd-workspace sipbd-rkjm-workspace" id="sipbdRkjmWorkspace"><div class="sipbd-workspace-head"><div><span class="sipbd-workspace-kicker">RUANG KERJA SIPBD</span><h2>📆 RKJM 2026–2028</h2><p>Rencana Kerja Jangka Menengah tiga tahun.</p></div><button type="button" class="sipbd-workspace-back" id="backFromSIPBDRkjm">← Menu SIPBD</button></div><div id="sipbdRkjmMount"></div></section>
+<section class="card full hidden sipbd-workspace sipbd-rkt-workspace" id="sipbdRktWorkspace"><div class="sipbd-workspace-head"><div><span class="sipbd-workspace-kicker">RUANG KERJA SIPBD</span><h2>📋 RKT</h2><p>Rencana Kerja Tahunan dan prioritas pelaksanaan.</p></div><button type="button" class="sipbd-workspace-back" id="backFromSIPBDRkt">← Menu SIPBD</button></div><div id="sipbdRktMount"></div></section>
 <section class="card full hidden" id="sipbdProfileArea">
 <div class="sipbd-subnav"><button type="button" class="secondary" id="backSIPBDHome">← Ruang Kerja SIPBD</button></div>
 <h2>🏫 Profil Sekolah dan Rekap Dapodik</h2>
@@ -1174,30 +1177,44 @@ wireProgram("PROTA");wireProgram("PROMES");
 
  let currentRaporData=null;
  function mountSIPBDWorkspaces(){
-  const analysis=document.querySelector('[data-rppanel="analysis"]');
-  const benahi=document.querySelector('[data-rppanel="benahi"]');
-  const am=$("sipbdAnalysisMount"),bm=$("sipbdBenahiMount");
-  if(analysis&&am&&analysis.parentElement!==am)am.appendChild(analysis);
-  if(benahi&&bm&&benahi.parentElement!==bm)bm.appendChild(benahi);
+  const targets={
+   analysis:['[data-rppanel=\"analysis\"]',"sipbdAnalysisMount"],
+   benahi:['[data-rppanel=\"benahi\"]',"sipbdBenahiMount"],
+   rkjp:['[data-rppanel=\"rkjp\"]',"sipbdRkjpMount"],
+   rkjm:['[data-rppanel=\"rkjm\"]',"sipbdRkjmMount"],
+   rkt:['[data-rppanel=\"rkt\"]',"sipbdRktMount"]
+  };
+  Object.values(targets).forEach(([selector,mountId])=>{
+   const panel=document.querySelector(selector),host=$(mountId);
+   if(panel&&host&&panel.parentElement!==host)host.appendChild(panel);
+  });
  }
  function openSIPBDWorkspace(kind){
-  const target=kind==="benahi"?"sipbdBenahiWorkspace":"sipbdAnalysisWorkspace";
-  const panel=kind==="benahi"?'[data-rppanel="benahi"]':'[data-rppanel="analysis"]';
-  if(!document.querySelector(panel)){
-   alert("Silakan buka Upload Rapor Pendidikan dan baca workbook sumber terlebih dahulu. Setelah data terbaca, ruang kerja ini dapat dibuka.");
-   $("sipbdHome")?.classList.add("hidden");$("sipbdRaporArea")?.classList.remove("hidden");
+  const panels={analysis:"analysis",benahi:"benahi",rkjp:"rkjp",rkjm:"rkjm",rkt:"rkt"};
+  const ids={analysis:"sipbdAnalysisWorkspace",benahi:"sipbdBenahiWorkspace",rkjp:"sipbdRkjpWorkspace",rkjm:"sipbdRkjmWorkspace",rkt:"sipbdRktWorkspace"};
+  const panel=document.querySelector(`[data-rppanel="${panels[kind]}"]`);
+  if(!panel){
+   alert("Data Rapor Pendidikan belum dibaca. Silakan buka Upload Rapor Pendidikan dan baca workbook sumber terlebih dahulu.");
+   ["sipbdHome","sipbdAnalysisWorkspace","sipbdBenahiWorkspace","sipbdRkjpWorkspace","sipbdRkjmWorkspace","sipbdRktWorkspace"].forEach(id=>$(id)?.classList.add("hidden"));
+   $("sipbdRaporArea")?.classList.remove("hidden");
    $("sipbdRaporArea")?.scrollIntoView({behavior:"smooth",block:"start"});return;
   }
   mountSIPBDWorkspaces();
-  ["sipbdHome","sipbdRaporArea","sipbdProfileArea","sipbdAnalysisWorkspace","sipbdBenahiWorkspace"].forEach(id=>$(id)?.classList.add("hidden"));
-  $(target)?.classList.remove("hidden");
-  $(target)?.scrollIntoView({behavior:"smooth",block:"start"});
+  ["sipbdHome","sipbdRaporArea","sipbdProfileArea","sipbdAnalysisWorkspace","sipbdBenahiWorkspace","sipbdRkjpWorkspace","sipbdRkjmWorkspace","sipbdRktWorkspace"].forEach(id=>$(id)?.classList.add("hidden"));
+  $(ids[kind])?.classList.remove("hidden");
+  $(ids[kind])?.scrollIntoView({behavior:"smooth",block:"start"});
  }
  function backToSIPBDHome(){
-  ["sipbdRaporArea","sipbdProfileArea","sipbdAnalysisWorkspace","sipbdBenahiWorkspace"].forEach(id=>$(id)?.classList.add("hidden"));
+  ["sipbdRaporArea","sipbdProfileArea","sipbdAnalysisWorkspace","sipbdBenahiWorkspace","sipbdRkjpWorkspace","sipbdRkjmWorkspace","sipbdRktWorkspace"].forEach(id=>$(id)?.classList.add("hidden"));
   $("sipbdHome")?.classList.remove("hidden");
   $("sipbdHome")?.scrollIntoView({behavior:"smooth",block:"start"});
  }
+ $("openSIPBDAnalysis")?.addEventListener("click",()=>openSIPBDWorkspace("analysis"));
+ $("openBenahiMenu")?.addEventListener("click",()=>openSIPBDWorkspace("benahi"));
+ $("openSIPBDRkjp")?.addEventListener("click",()=>openSIPBDWorkspace("rkjp"));
+ $("openSIPBDRkjm")?.addEventListener("click",()=>openSIPBDWorkspace("rkjm"));
+ $("openSIPBDRkt")?.addEventListener("click",()=>openSIPBDWorkspace("rkt"));
+ ["backFromSIPBDAnalysis","backFromSIPBDBenahi","backFromSIPBDRkjp","backFromSIPBDRkjm","backFromSIPBDRkt"].forEach(id=>$(id)?.addEventListener("click",backToSIPBDHome));
 
  let savedRkjpGoals=[];
  let savedRkjmPrograms=[]; let savedRkjmPeriodLoaded="";
