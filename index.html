@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#353879">
 <title>Rumah Guru Citra (RGC)</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
 
 :root{--navy:#123b70;--blue:#1769aa;--blue2:#eaf3fc;--ink:#183252;--muted:#64748b;--line:#dce5ef;--bg:#f3f6fb;--white:#fff;--green:#16804a;--red:#b42318;--shadow:0 8px 28px #1832520d}
@@ -146,6 +147,22 @@ footer{border-color:#e4e7f1}
 .sipbd-warning{padding:12px 14px;background:#fff7e8;border:1px solid #f4dfb4;color:#805719;border-radius:12px;font-size:13px}
 @media(max-width:720px){.dashboard-grid{grid-template-columns:1fr;gap:10px}.dashboard-tile{min-height:82px;padding:13px}.dashboard-tile .tile-icon{width:43px;height:43px;flex-basis:43px}.hero{padding:24px 5%}}
 
+
+/* SIPBD Profil Sekolah */
+.sipbd-feature{cursor:pointer;transition:.18s ease}
+.sipbd-feature:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(52,42,100,.10);border-color:#b9a9e8}
+.sipbd-subnav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.sipbd-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.sipbd-stat{padding:14px;border:1px solid #e3e7ef;border-radius:13px;background:#fff}
+.sipbd-stat strong{display:block;font-size:25px;color:#49347f;margin-top:5px}
+.sipbd-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sipbd-table-wrap{overflow:auto;max-width:100%}
+.sipbd-table{border-collapse:collapse;width:100%;font-size:13px}
+.sipbd-table th,.sipbd-table td{border:1px solid #e2e6ee;padding:8px;text-align:left;vertical-align:top}
+.sipbd-table th{background:#f1effa;color:#49347f}
+.sipbd-muted{color:#697386;font-size:12px}
+@media(max-width:720px){.sipbd-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sipbd-profile-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -159,7 +176,48 @@ footer{border-color:#e4e7f1}
 
 <main id="dashboardArea" class="container hidden"><section class="card full"><h2 id="welcomeText">Selamat Datang</h2><p id="roleText" class="small-note"></p><div class="module"><h3>Menu Utama</h3><p class="small-note">Pilih layanan yang akan digunakan.</p><div class="dashboard-grid"><button id="openAssessmentButton" class="dashboard-tile tile-orange"><span class="tile-icon">📝</span><span class="tile-copy"><strong>Asesmen Pembelajaran</strong><small>Administrasi dan pengelolaan asesmen</small></span></button><button id="openCurriculumButton" class="dashboard-tile tile-blue"><span class="tile-icon">📘</span><span class="tile-copy"><strong>Perangkat Pembelajaran</strong><small>CP, TP, ATP, Modul Ajar, dan Skenario</small></span></button><button id="openProtaButton" class="dashboard-tile tile-green"><span class="tile-icon">🗓️</span><span class="tile-copy"><strong>Program Tahunan (PROTA)</strong><small>Pemetaan tujuan pembelajaran tahunan</small></span></button><button id="openPromesButton" class="dashboard-tile tile-purple"><span class="tile-icon">📅</span><span class="tile-copy"><strong>Program Semester (PROMES)</strong><small>Pemetaan pembelajaran per semester</small></span></button><button id="openSIPBDButton" class="dashboard-tile tile-purple hidden"><span class="tile-icon">📊</span><span class="tile-copy"><strong>SIPBD · Perencanaan Berbasis Data</strong><small>Rapor Pendidikan, Benahi, RKJP, RKJM, RKT, dan ARKAS</small></span></button></div><div class="actions" style="margin-top:15px"><button id="logoutButton" class="secondary">Keluar</button></div></div></section></main>
 
-<main id="sipbdArea" class="container hidden"><section class="card full sipbd-banner"><h2>SIPBD — Sistem Informasi Perencanaan Berbasis Data</h2><p>Modul perencanaan sekolah terintegrasi di Rumah Guru Citra.</p><div class="small-note" style="color:#eee8ff">Akses khusus Kepala Sekolah dan Bendahara</div></section><section class="card full"><h3>Ruang Kerja SIPBD</h3><div class="sipbd-warning"><strong>Tahap integrasi database.</strong> Tampilan modul sudah disiapkan, tetapi tabel SIPBD dan kebijakan RLS khusus belum dibuat. Karena itu, penyimpanan dan pengolahan data belum diaktifkan agar tidak terjadi kegagalan atau akses yang tidak aman.</div><div class="dashboard-grid"><div class="sipbd-feature"><div class="feature-mark">🏫</div><h4>Profil Sekolah</h4><p>Identitas dan informasi satuan pendidikan.</p></div><div class="sipbd-feature"><div class="feature-mark">📥</div><h4>Upload Rapor Pendidikan</h4><p>Impor workbook resmi sebagai sumber analisis.</p></div><div class="sipbd-feature"><div class="feature-mark">🔎</div><h4>Analisis Otomatis</h4><p>Indikator, capaian, akar masalah, dan rekomendasi berdasarkan data sumber.</p></div><div class="sipbd-feature"><div class="feature-mark">🧭</div><h4>Benahi</h4><p>Pemilihan program perbaikan yang disetujui sekolah.</p></div><div class="sipbd-feature"><div class="feature-mark">🛤️</div><h4>RKJP 2026–2033</h4><p>Rencana kerja jangka panjang delapan tahun.</p></div><div class="sipbd-feature"><div class="feature-mark">📆</div><h4>RKJM 2026–2028</h4><p>Rencana kerja jangka menengah tiga tahun.</p></div><div class="sipbd-feature"><div class="feature-mark">📋</div><h4>RKT</h4><p>Rencana kerja tahunan dan prioritas pelaksanaan.</p></div><div class="sipbd-feature"><div class="feature-mark">💰</div><h4>ARKAS</h4><p>Penganggaran dari kegiatan RKT yang membutuhkan biaya.</p></div><div class="sipbd-feature"><div class="feature-mark">📑</div><h4>Laporan dan Dokumen PBD</h4><p>Dokumen perencanaan dan laporan sekolah.</p></div><div class="sipbd-feature"><div class="feature-mark">⬇️</div><h4>Ekspor Excel</h4><p>Mengisi template Rapor Pendidikan asli tanpa membuat ulang workbook.</p></div></div><div class="actions" style="margin-top:16px"><button id="backSIPBDDashboard" class="secondary">Kembali ke Dashboard</button></div></section></main>
+<main id="sipbdArea" class="container hidden">
+<section class="card full sipbd-banner"><h2>SIPBD — Sistem Informasi Perencanaan Berbasis Data</h2><p>Modul perencanaan sekolah terintegrasi di Rumah Guru Citra.</p><div class="small-note" style="color:#eee8ff">Akses khusus Kepala Sekolah dan Bendahara</div></section>
+<section class="card full" id="sipbdHome">
+<h3>Ruang Kerja SIPBD</h3>
+<div class="sipbd-warning"><strong>Data sekolah bersumber dari Dapodik.</strong> Unggah ulang Excel Dapodik setiap kali ada pembaruan. Sistem menyimpan riwayat impor dan memperbarui ringkasan profil.</div>
+<div class="dashboard-grid">
+<button type="button" class="sipbd-feature" id="openSIPBDProfile"><div class="feature-mark">🏫</div><h4>Profil Sekolah</h4><p>Upload Dapodik, identitas, rekap dashboard, PTK, peserta didik, rombel, sarana-prasarana, dan bantuan.</p></button>
+<div class="sipbd-feature"><div class="feature-mark">📥</div><h4>Upload Rapor Pendidikan</h4><p>Impor workbook resmi sebagai sumber analisis.</p></div>
+<div class="sipbd-feature"><div class="feature-mark">🔎</div><h4>Analisis Otomatis</h4><p>Indikator, capaian, akar masalah, dan rekomendasi berdasarkan data sumber.</p></div>
+<div class="sipbd-feature"><div class="feature-mark">🧭</div><h4>Benahi</h4><p>Pemilihan program perbaikan yang disetujui sekolah.</p></div>
+<div class="sipbd-feature"><div class="feature-mark">🛤️</div><h4>RKJP 2026–2033</h4><p>Rencana kerja jangka panjang delapan tahun.</p></div>
+<div class="sipbd-feature"><div class="feature-mark">📆</div><h4>RKJM 2026–2028</h4><p>Rencana kerja jangka menengah tiga tahun.</p></div>
+<div class="sipbd-feature"><div class="feature-mark">📋</div><h4>RKT</h4><p>Rencana kerja tahunan dan prioritas pelaksanaan.</p></div>
+<div class="sipbd-feature"><div class="feature-mark">💰</div><h4>ARKAS</h4><p>Penganggaran dari kegiatan RKT yang membutuhkan biaya.</p></div>
+<div class="sipbd-feature"><div class="feature-mark">📑</div><h4>Laporan dan Dokumen PBD</h4><p>Dokumen perencanaan dan laporan sekolah.</p></div>
+<div class="sipbd-feature"><div class="feature-mark">⬇️</div><h4>Ekspor Excel</h4><p>Mengisi template Rapor Pendidikan asli tanpa membuat ulang workbook.</p></div>
+</div>
+<div class="actions" style="margin-top:16px"><button id="backSIPBDDashboard" class="secondary">Kembali ke Dashboard</button></div>
+</section>
+<section class="card full hidden" id="sipbdProfileArea">
+<div class="sipbd-subnav"><button type="button" class="secondary" id="backSIPBDHome">← Ruang Kerja SIPBD</button></div>
+<h2>🏫 Profil Sekolah dan Rekap Dapodik</h2>
+<p class="small-note">Unggah file Excel hasil unduhan Dapodik. Format yang dikenali: Profil Sekolah, PTK, Peserta Didik, Rombongan Belajar, Prasarana, Sarana, dan Blockgrant.</p>
+<div class="card" style="background:#f8f7fc">
+<h3>Upload / Perbarui Profil Dapodik</h3>
+<label for="sipbdDapodikFile">Pilih file Excel Dapodik (.xlsx)</label>
+<input type="file" id="sipbdDapodikFile" accept=".xlsx,.xls">
+<div class="actions"><button type="button" id="previewDapodikButton">Periksa dan Pratinjau</button><button type="button" id="saveDapodikButton" class="success" disabled>Simpan / Perbarui Profil</button></div>
+<div id="sipbdDapodikMessage" class="message hidden"></div>
+<div id="sipbdDapodikPreview"></div>
+</div>
+<div id="sipbdProfileDashboard">
+<h3>Dashboard Rekap Profil Sekolah</h3>
+<div id="sipbdProfileSummary" class="sipbd-muted">Memuat data profil sekolah...</div>
+<div id="sipbdProfileDetails"></div>
+</div>
+<div class="card full">
+<h3>Riwayat Pembaruan Dapodik</h3>
+<div id="sipbdImportHistory" class="sipbd-muted">Memuat riwayat...</div>
+</div>
+</section>
+</main>
 
 <main id="assessmentArea" class="container hidden"><section class="card full"><h2>Administrasi Asesmen</h2><div id="assessmentMessage" class="message hidden"></div><form id="assessmentForm"><label for="assessmentTitle">Judul Asesmen</label><input id="assessmentTitle" type="text" required><label for="assessmentSubject">Mata Pelajaran</label><input id="assessmentSubject" type="text" required><label for="assessmentClass">Kelas</label><select id="assessmentClass" required><option value="">Pilih kelas</option><option value="X">X</option><option value="XI">XI</option><option value="XII">XII</option></select><label for="assessmentSemester">Semester</label><select id="assessmentSemester" required><option value="Ganjil">Ganjil</option><option value="Genap">Genap</option></select><label for="assessmentYear">Tahun Pelajaran</label><input id="assessmentYear" type="text" value="2026/2027" required><label for="assessmentType">Jenis Asesmen</label><select id="assessmentType" required><option value="">Pilih jenis asesmen</option><option value="Formatif">Formatif</option><option value="Sumatif">Sumatif</option><option value="Proyek">Proyek</option><option value="Praktik">Praktik</option></select><button id="saveAssessmentButton" type="submit">Simpan Asesmen</button></form></section><section class="card full"><h3>Daftar Asesmen</h3><button id="refreshAssessmentButton" class="secondary">Muat Ulang</button><button id="backDashboardButton" class="secondary">Kembali ke Dashboard</button><div id="assessmentListMessage" class="message hidden"></div><div id="assessmentList"></div></section></main>
 
@@ -826,5 +884,92 @@ wireProgram("PROTA");wireProgram("PROMES");
 })();
 
 </script>
+
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const sheetNames=["Profil SMA PGRI CITRA CIKID","PTK","Peserta Didik","Rombongan Belajar","Prasarana","Sarana","Blockgrant"];
+ let pending=null;
+ const clean=v=>String(v??"").trim();
+ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const rowsOf=(wb,n)=>XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:"",raw:false});
+ const count=(rows,start,col)=>rows.slice(start).filter(r=>clean(r[col])).length;
+ function message(t,type){const x=$("sipbdDapodikMessage");x.textContent=t;x.classList.remove("hidden","error","success-message");if(type==="error")x.classList.add("error");if(type==="success")x.classList.add("success-message")}
+ function parseWorkbook(wb,file){
+   const missing=sheetNames.filter(n=>!wb.SheetNames.includes(n));
+   if(missing.length)throw Error("Sheet tidak ditemukan: "+missing.join(", "));
+   const data={};sheetNames.forEach(n=>data[n]=rowsOf(wb,n));
+   const ident=data[sheetNames[0]], cell=(r,c)=>clean(ident[r-1]?.[c-1]);
+   const profile={school_name:cell(3,4),npsn:cell(4,4),address:cell(7,4)};
+   if(!profile.school_name||!profile.npsn)throw Error("Nama sekolah/NPSN tidak ditemukan pada sheet Profil Sekolah.");
+   const pd=data["Peserta Didik"];
+   const counts={ptk:count(data.PTK,5,1),students:Number(pd[5]?.[2]||0),male:Number(pd[5]?.[0]||0),female:Number(pd[5]?.[1]||0),rombel:count(data["Rombongan Belajar"],6,1),prasarana:count(data.Prasarana,5,1),sarana:count(data.Sarana,5,1),blockgrant:count(data.Blockgrant,5,1)};
+   return {profile,data,counts,fileName:file.name};
+ }
+ function stat(label,value,sub=""){return `<div class="sipbd-stat">${label}<strong>${value}</strong>${sub?`<span class="sipbd-muted">${sub}</span>`:""}</div>`}
+ function renderPreview(p){
+   const c=p.counts;
+   $("sipbdDapodikPreview").innerHTML=`<div class="sipbd-warning" style="margin-top:12px"><b>Pratinjau berhasil.</b> ${esc(p.profile.school_name)} · NPSN ${esc(p.profile.npsn)}</div><div class="sipbd-stat-grid">${stat("PTK",c.ptk)}${stat("Peserta Didik",c.students,`L ${c.male} · P ${c.female}`)}${stat("Rombel",c.rombel)}${stat("Prasarana",c.prasarana)}${stat("Sarana",c.sarana)}${stat("Blockgrant",c.blockgrant)}</div><p class="sipbd-muted">7 sheet siap disimpan. Data aktif akan diperbarui dan riwayat impor ditambahkan.</p>`;
+ }
+ async function preview(){
+   const f=$("sipbdDapodikFile").files?.[0];if(!f)return message("Pilih file Excel Dapodik terlebih dahulu.","error");
+   if(!window.XLSX)return message("Pembaca Excel belum termuat. Muat ulang halaman dan coba lagi.","error");
+   try{message("Membaca workbook...");const wb=XLSX.read(await f.arrayBuffer(),{type:"array"});pending=parseWorkbook(wb,f);renderPreview(pending);$("saveDapodikButton").disabled=false;message("Pemeriksaan selesai. Silakan periksa ringkasan lalu simpan.","success")}
+   catch(e){pending=null;$("saveDapodikButton").disabled=true;$("sipbdDapodikPreview").innerHTML="";message("Gagal membaca file: "+e.message,"error")}
+ }
+ async function save(){
+   if(!pending||!currentUser)return message("Pratinjau belum tersedia atau sesi login berakhir.","error");
+   const btn=$("saveDapodikButton");btn.disabled=true;btn.textContent="Menyimpan...";
+   try{
+     const payload={school_name:pending.profile.school_name,npsn:pending.profile.npsn,address:pending.profile.address,dapodik_data:pending.data,source_file_name:pending.fileName,imported_at:new Date().toISOString(),imported_by:currentUser.id,updated_at:new Date().toISOString()};
+     const result=await client.from("sipbd_school_profile").upsert(payload,{onConflict:"npsn"}).select("id").single();
+     if(result.error)throw result.error;
+     const h=await client.from("sipbd_school_profile_imports").insert({profile_id:result.data.id,file_name:pending.fileName,dapodik_data:pending.data,row_counts:pending.counts,imported_by:currentUser.id});
+     if(h.error)throw h.error;
+     message("Profil Dapodik berhasil diperbarui. Dashboard dan riwayat sudah dimuat ulang.","success");await loadProfile();
+   }catch(e){message("Gagal menyimpan: "+(e.message||e),"error")}
+   finally{btn.disabled=false;btn.textContent="Simpan / Perbarui Profil"}
+ }
+ function table(headers,rows,limit=100){
+   if(!rows.length)return '<p class="sipbd-muted">Belum ada data.</p>';
+   return `<div class="sipbd-table-wrap"><table class="sipbd-table"><thead><tr>${headers.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${rows.slice(0,limit).map(r=>`<tr>${r.map(x=>`<td>${esc(clean(x)||"—")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${rows.length>limit?`<p class="sipbd-muted">Menampilkan ${limit} dari ${rows.length} baris.</p>`:""}`;
+ }
+ function card(title,body){return `<div class="card full" style="margin:12px 0"><h3>${title}</h3>${body}</div>`}
+ function render(row){
+   const d=row.dapodik_data||{},ident=d[sheetNames[0]]||[],ptk=d.PTK||[],pd=d["Peserta Didik"]||[],rom=d["Rombongan Belajar"]||[],pra=d.Prasarana||[],sar=d.Sarana||[],bg=d.Blockgrant||[];
+   const c={ptk:count(ptk,5,1),students:Number(pd[5]?.[2]||0),male:Number(pd[5]?.[0]||0),female:Number(pd[5]?.[1]||0),rom:count(rom,6,1),pra:count(pra,5,1),sar:count(sar,5,1),bg:count(bg,5,1)};
+   $("sipbdProfileSummary").innerHTML=`<p><b>${esc(row.school_name)}</b> · NPSN ${esc(row.npsn)}<br>${esc(row.address||"")}<br><span class="sipbd-muted">File: ${esc(row.source_file_name||"—")} · Impor: ${row.imported_at?new Date(row.imported_at).toLocaleString("id-ID"):"—"}</span></p><div class="sipbd-stat-grid">${stat("Peserta Didik",c.students,`L ${c.male} · P ${c.female}`)}${stat("PTK",c.ptk)}${stat("Rombel",c.rom)}${stat("Prasarana",c.pra)}${stat("Sarana",c.sar)}${stat("Blockgrant",c.bg)}</div>`;
+   const school=ident.filter(r=>clean(r[1])&&clean(r[3])).map(r=>[r[1],r[3]]);
+   const ptkRows=ptk.slice(5).filter(r=>clean(r[1])).map(r=>[r[1],r[8],r[7],r[11]]);
+   const romRows=rom.slice(6).filter(r=>clean(r[1])).map(r=>[r[1],r[2],r[5],r[6],r[7]]);
+   const praRows=pra.slice(5).filter(r=>clean(r[1])).map(r=>[r[1],r[2],r[3],r[4],r[5]]);
+   const sarRows=sar.slice(5).filter(r=>clean(r[1])).map(r=>[r[1],r[2],r[3],r[5],r[6],r[7]]);
+   const bgRows=bg.slice(5).filter(r=>clean(r[1])).map(r=>[r[1],r[2],r[3],r[4],r[6]]);
+   $("sipbdProfileDetails").innerHTML=card("Identitas Sekolah",table(["Informasi","Data"],school,50))+
+   card("Pendidik dan Tenaga Kependidikan",table(["Nama","Jenis PTK","Status","Jenjang"],ptkRows))+
+   card("Peserta Didik",table(["Kelompok","Laki-laki","Perempuan","Total"],[["Total",c.male,c.female,c.students],...pd.slice(6,16).filter(r=>clean(r[0])).map(r=>[r[0],r[1],r[2],r[3]])],30))+
+   card("Rombongan Belajar",table(["Rombel","Tingkat","Jumlah siswa","Wali kelas","Kurikulum"],romRows))+
+   card("Prasarana",table(["Nama","Keterangan","Panjang","Lebar","Status"],praRows))+
+   card("Sarana",table(["Jenis sarana","Letak","Kepemilikan","Jumlah","Laik","Tidak laik"],sarRows))+
+   card("Bantuan / Blockgrant",table(["Tahun","Jenis bantuan","Sumber","Besar bantuan","Peruntukan"],bgRows));
+ }
+ async function loadProfile(){
+   if(!currentUser)return;
+   const q=await client.from("sipbd_school_profile").select("*").order("updated_at",{ascending:false}).limit(1);
+   if(q.error){$("sipbdProfileSummary").textContent="Gagal memuat profil: "+q.error.message;return}
+   if(!q.data?.length){$("sipbdProfileSummary").textContent="Belum ada profil Dapodik. Silakan unggah file Excel Dapodik."; $("sipbdProfileDetails").innerHTML="";$("sipbdImportHistory").textContent="Belum ada riwayat impor.";return}
+   const row=q.data[0];render(row);
+   const h=await client.from("sipbd_school_profile_imports").select("file_name,imported_at").eq("profile_id",row.id).order("imported_at",{ascending:false}).limit(20);
+   $("sipbdImportHistory").innerHTML=h.error?esc(h.error.message):(!h.data?.length?"Belum ada riwayat impor.":table(["Nama file","Waktu impor"],h.data.map(x=>[x.file_name,new Date(x.imported_at).toLocaleString("id-ID")]),20));
+ }
+ function openProfile(){$("sipbdHome").classList.add("hidden");$("sipbdProfileArea").classList.remove("hidden");loadProfile();$("sipbdProfileArea").scrollIntoView({behavior:"smooth",block:"start"})}
+ $("openSIPBDProfile")?.addEventListener("click",openProfile);
+ $("backSIPBDHome")?.addEventListener("click",()=>{$("sipbdProfileArea").classList.add("hidden");$("sipbdHome").classList.remove("hidden")});
+ $("previewDapodikButton")?.addEventListener("click",preview);
+ $("saveDapodikButton")?.addEventListener("click",save);
+ $("backSIPBDDashboard")?.addEventListener("click",showDashboard);
+})();
+</script>
+
 </body>
 </html>
