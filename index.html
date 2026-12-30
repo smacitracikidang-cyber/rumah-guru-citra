@@ -256,6 +256,37 @@ footer{border-color:#e4e7f1}
   .sipbd-rp-filter{font-size:12px;padding:8px;margin:5px 0}
 }
 
+
+/* SIPBD: ruang kerja terpisah, warna fungsional, dan akses mobile */
+.sipbd-feature{border:1px solid #dce3f0!important;border-radius:16px!important;background:linear-gradient(145deg,#fff,#f7f9ff)!important;min-height:124px;text-align:left!important;padding:17px!important;box-shadow:0 5px 16px rgba(31,55,105,.06);transition:transform .16s ease,box-shadow .16s ease}
+.sipbd-feature:hover,.sipbd-feature:focus-visible{transform:translateY(-2px);box-shadow:0 9px 22px rgba(31,55,105,.12);outline:2px solid #9bbcf3;outline-offset:2px}
+.sipbd-feature h4{margin:5px 0 3px;color:#28366f;font-size:16px}.sipbd-feature p{margin:0;color:#5e6b80;font-size:13px}.sipbd-feature small{display:inline-block;margin-top:7px;font-weight:750;color:#4654a5}
+.sipbd-feature-analysis{background:linear-gradient(145deg,#f0f6ff,#fff)!important;border-left:5px solid #4285d4!important}
+.sipbd-feature-benahi{background:linear-gradient(145deg,#f3f0ff,#fff)!important;border-left:5px solid #8061c9!important}
+.sipbd-workspace{padding:clamp(12px,2.5vw,26px)!important;border-radius:18px!important}
+.sipbd-workspace-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px;border-radius:15px;margin-bottom:16px;color:#fff}
+.sipbd-analysis-workspace .sipbd-workspace-head{background:linear-gradient(120deg,#175c9f,#3988d1)}
+.sipbd-benahi-workspace .sipbd-workspace-head{background:linear-gradient(120deg,#51408f,#8a6acb)}
+.sipbd-workspace-head h2{color:#fff;margin:2px 0;font-size:clamp(20px,3vw,26px)}
+.sipbd-workspace-head p{color:#eef3ff;margin:0;font-size:13px}
+.sipbd-workspace-kicker{font-size:10px;letter-spacing:1.2px;font-weight:800;opacity:.85}
+.sipbd-workspace-back{background:#fff!important;color:#34416f!important;border:0!important;border-radius:10px!important;padding:10px 13px!important;font-weight:750;white-space:nowrap}
+.sipbd-workspace [data-rppanel]{display:block!important}
+.sipbd-workspace [data-rppanel="analysis"],.sipbd-workspace [data-rppanel="benahi"]{background:#fff;border-radius:14px;padding:clamp(10px,2vw,18px)}
+@media(max-width:640px){
+ .dashboard-grid{grid-template-columns:1fr!important;gap:10px!important}
+ .sipbd-feature{min-height:0!important;padding:14px!important}
+ .sipbd-workspace-head{align-items:flex-start;flex-direction:column;padding:14px}
+ .sipbd-workspace-back{width:100%}
+ .sipbd-workspace{padding:10px!important}
+ .sipbd-workspace [data-rppanel]{padding:10px!important}
+ .sipbd-rp-tabs{display:flex;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+ .sipbd-rp-tabs button{flex:0 0 auto}
+ .sipbd-rp-form{grid-template-columns:1fr!important}
+ .sipbd-rp-form label.wide{grid-column:auto!important}
+ .sipbd-rp-tablebox{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .sipbd-rp-tablebox table{min-width:680px}
+}
 </style>
 </head>
 <body>
@@ -277,8 +308,8 @@ footer{border-color:#e4e7f1}
 <div class="dashboard-grid">
 <button type="button" class="sipbd-feature" id="openSIPBDProfile"><div class="feature-mark">🏫</div><h4>Profil Sekolah</h4><p>Upload Dapodik, identitas, rekap dashboard, PTK, peserta didik, rombel, sarana-prasarana, dan bantuan.</p></button>
 <button type="button" class="sipbd-feature" id="openSIPBDRapor"><div class="feature-mark">📥</div><h4>Upload Rapor Pendidikan</h4><p>Impor workbook resmi, periksa indikator dan rekomendasi sebelum disimpan.</p></button>
-<div class="sipbd-feature"><div class="feature-mark">🔎</div><h4>Analisis Otomatis</h4><p>Indikator, capaian, akar masalah, dan rekomendasi berdasarkan data sumber.</p></div>
-<div class="sipbd-feature" id="openBenahiMenu" role="button" tabindex="0" style="cursor:pointer"><div class="feature-mark">🧭</div><h4>Benahi</h4><p>Pemilihan program perbaikan yang disetujui sekolah.</p><small style="color:#5942a2;font-weight:700">Buka pemilihan program →</small></div>
+<button type="button" class="sipbd-feature sipbd-feature-analysis" id="openSIPBDAnalysis"><div class="feature-mark">🔎</div><h4>Analisis Otomatis</h4><p>Indikator, capaian, akar masalah, dan rekomendasi berdasarkan data sumber.</p><small>Buka ruang analisis →</small></button>
+<button type="button" class="sipbd-feature sipbd-feature-benahi" id="openBenahiMenu"><div class="feature-mark">🧭</div><h4>Benahi</h4><p>Pemilihan program perbaikan yang disetujui sekolah.</p><small>Buka pemilihan program →</small></button>
 <div class="sipbd-feature"><div class="feature-mark">🛤️</div><h4>RKJP 2026–2033</h4><p>Rencana kerja jangka panjang delapan tahun.</p></div>
 <div class="sipbd-feature"><div class="feature-mark">📆</div><h4>RKJM 2026–2028</h4><p>Rencana kerja jangka menengah tiga tahun.</p></div>
 <div class="sipbd-feature"><div class="feature-mark">📋</div><h4>RKT</h4><p>Rencana kerja tahunan dan prioritas pelaksanaan.</p></div>
@@ -301,6 +332,14 @@ footer{border-color:#e4e7f1}
 <div id="sipbdRaporPreview"></div>
 </div>
 <div class="sipbd-warning" style="margin-top:14px"><strong>Catatan tahap pertama:</strong> data baru dibaca dan ditampilkan sebagai pratinjau. Belum disimpan ke database dan belum menghasilkan analisis buatan. Penyimpanan riwayat serta pemetaan analisis akan dibuat setelah struktur data hasil impor diverifikasi.</div>
+</section>
+<section class="card full hidden sipbd-workspace sipbd-analysis-workspace" id="sipbdAnalysisWorkspace">
+ <div class="sipbd-workspace-head"><div><span class="sipbd-workspace-kicker">RUANG KERJA SIPBD</span><h2>🔎 Analisis Otomatis</h2><p>Analisis indikator dan 12 rekomendasi prioritas dari Rapor Pendidikan.</p></div><button type="button" class="sipbd-workspace-back" id="backFromSIPBDAnalysis">← Menu SIPBD</button></div>
+ <div id="sipbdAnalysisMount"></div>
+</section>
+<section class="card full hidden sipbd-workspace sipbd-benahi-workspace" id="sipbdBenahiWorkspace">
+ <div class="sipbd-workspace-head"><div><span class="sipbd-workspace-kicker">RUANG KERJA SIPBD</span><h2>🧭 Benahi</h2><p>Pilih, rumuskan, dan siapkan program perbaikan sekolah berdasarkan rekomendasi.</p></div><button type="button" class="sipbd-workspace-back" id="backFromSIPBDBenahi">← Menu SIPBD</button></div>
+ <div id="sipbdBenahiMount"></div>
 </section>
 <section class="card full hidden" id="sipbdProfileArea">
 <div class="sipbd-subnav"><button type="button" class="secondary" id="backSIPBDHome">← Ruang Kerja SIPBD</button></div>
@@ -1132,7 +1171,34 @@ wireProgram("PROTA");wireProgram("PROMES");
   const key=reportData.filter(r=>/^A\.1$|^A\.2$|^A\.3$|^D\./.test(clean(r[0])) && !clean(r[0]).includes(".skor"));
   return {fileName:file.name,reportTitle:clean(report[0]?.[0]),updated:clean(report[4]?.[9]||overall[3]?.[9]||priority[3]?.[9]),reportHeaders,reportData,key,overall:recommendations(overall),priority:recommendations(priority)};
  }
+
  let currentRaporData=null;
+ function mountSIPBDWorkspaces(){
+  const analysis=document.querySelector('[data-rppanel="analysis"]');
+  const benahi=document.querySelector('[data-rppanel="benahi"]');
+  const am=$("sipbdAnalysisMount"),bm=$("sipbdBenahiMount");
+  if(analysis&&am&&analysis.parentElement!==am)am.appendChild(analysis);
+  if(benahi&&bm&&benahi.parentElement!==bm)bm.appendChild(benahi);
+ }
+ function openSIPBDWorkspace(kind){
+  const target=kind==="benahi"?"sipbdBenahiWorkspace":"sipbdAnalysisWorkspace";
+  const panel=kind==="benahi"?'[data-rppanel="benahi"]':'[data-rppanel="analysis"]';
+  if(!document.querySelector(panel)){
+   alert("Silakan buka Upload Rapor Pendidikan dan baca workbook sumber terlebih dahulu. Setelah data terbaca, ruang kerja ini dapat dibuka.");
+   $("sipbdHome")?.classList.add("hidden");$("sipbdRaporArea")?.classList.remove("hidden");
+   $("sipbdRaporArea")?.scrollIntoView({behavior:"smooth",block:"start"});return;
+  }
+  mountSIPBDWorkspaces();
+  ["sipbdHome","sipbdRaporArea","sipbdProfileArea","sipbdAnalysisWorkspace","sipbdBenahiWorkspace"].forEach(id=>$(id)?.classList.add("hidden"));
+  $(target)?.classList.remove("hidden");
+  $(target)?.scrollIntoView({behavior:"smooth",block:"start"});
+ }
+ function backToSIPBDHome(){
+  ["sipbdRaporArea","sipbdProfileArea","sipbdAnalysisWorkspace","sipbdBenahiWorkspace"].forEach(id=>$(id)?.classList.add("hidden"));
+  $("sipbdHome")?.classList.remove("hidden");
+  $("sipbdHome")?.scrollIntoView({behavior:"smooth",block:"start"});
+ }
+
  let savedRkjpGoals=[];
  let savedRkjmPrograms=[]; let savedRkjmPeriodLoaded="";
  function safeLink(value){const u=clean(value);return /^https?:\/\//i.test(u)?u:""}
@@ -1282,12 +1348,7 @@ wireProgram("PROTA");wireProgram("PROMES");
   $("rpLoadRkjm")?.addEventListener("click",loadRkjmFromSupabase);
   renderRktPrograms(data);
   renderBenahiPrograms(data);
-  $("openBenahiMenu")?.addEventListener("click",()=>{
-   const raporArea=$("sipbdRaporArea"),home=$("sipbdHome");
-   if(raporArea&&home){home.classList.add("hidden");raporArea.classList.remove("hidden");}
-   document.querySelector('[data-rptab="benahi"]')?.click();
-   $("sipbdRaporPreview")?.scrollIntoView({behavior:"smooth",block:"start"});
-  });
+  mountSIPBDWorkspaces();
   $("rpBuildRkt")?.addEventListener("click",buildRktDraft);
   $("rpPrintRkt")?.addEventListener("click",()=>{buildRktDraft();const draft=$("rpRktDraft");if(!draft||draft.textContent.includes("Belum ada kegiatan dipilih"))return;const w=window.open("","_blank");if(!w){alert("Izinkan pop-up untuk mencetak pratinjau RKT.");return}w.document.write(`<html><head><title>Pratinjau RKT PBD</title><style>body{font:12px Arial;padding:20px;color:#111}h2{text-align:center}table{width:100%;border-collapse:collapse}th,td{border:1px solid #777;padding:6px;vertical-align:top}th{background:#eee}small{font-size:10px}</style></head><body><h2>RANCANGAN RENCANA KERJA TAHUNAN</h2><p>Sumber: Rapor Pendidikan — Sheet 2.2 Rekomendasi Prioritas</p>${draft.innerHTML}</body></html>`);w.document.close();w.focus();w.print()});
   $("rpWordRkt")?.addEventListener("click",exportRktWord);
