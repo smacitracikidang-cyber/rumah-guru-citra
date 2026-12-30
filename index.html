@@ -162,6 +162,16 @@ footer{border-color:#e4e7f1}
 .sipbd-table th{background:#f1effa;color:#49347f}
 .sipbd-muted{color:#697386;font-size:12px}
 @media(max-width:720px){.sipbd-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sipbd-profile-grid{grid-template-columns:1fr}}
+@media print{
+  body.sipbd-print-mode *{visibility:hidden!important}
+  body.sipbd-print-mode #sipbdProfileDashboard,body.sipbd-print-mode #sipbdProfileDashboard *{visibility:visible!important}
+  body.sipbd-print-mode #sipbdProfileDashboard{position:absolute!important;left:0!important;top:0!important;width:100%!important;margin:0!important;padding:8mm!important;background:#fff!important}
+  body.sipbd-print-mode .sipbd-table-wrap{overflow:visible!important}
+  body.sipbd-print-mode .sipbd-table{font-size:9pt!important;page-break-inside:auto}
+  body.sipbd-print-mode .sipbd-table tr{page-break-inside:avoid;page-break-after:auto}
+  body.sipbd-print-mode .sipbd-stat{break-inside:avoid}
+  @page{size:A4 portrait;margin:12mm}
+}
 
 </style>
 </head>
@@ -206,6 +216,10 @@ footer{border-color:#e4e7f1}
 <div class="actions"><button type="button" id="previewDapodikButton">Periksa dan Pratinjau</button><button type="button" id="saveDapodikButton" class="success" disabled>Simpan / Perbarui Profil</button></div>
 <div id="sipbdDapodikMessage" class="message hidden"></div>
 <div id="sipbdDapodikPreview"></div>
+</div>
+<div class="actions" style="margin:14px 0;gap:8px;flex-wrap:wrap">
+<button type="button" id="printProfileWord" class="secondary">📄 Cetak / Unduh Word</button>
+<button type="button" id="printProfilePdf">🖨️ Cetak / Simpan PDF</button>
 </div>
 <div id="sipbdProfileDashboard">
 <h3>Dashboard Rekap Profil Sekolah</h3>
@@ -962,10 +976,29 @@ wireProgram("PROTA");wireProgram("PROMES");
    const h=await client.from("sipbd_school_profile_imports").select("file_name,imported_at").eq("profile_id",row.id).order("imported_at",{ascending:false}).limit(20);
    $("sipbdImportHistory").innerHTML=h.error?esc(h.error.message):(!h.data?.length?"Belum ada riwayat impor.":table(["Nama file","Waktu impor"],h.data.map(x=>[x.file_name,new Date(x.imported_at).toLocaleString("id-ID")]),20));
  }
+ function profilePrintContent(){
+   const dashboard=$("sipbdProfileDashboard");
+   if(!dashboard||!dashboard.querySelector(".sipbd-stat-grid"))throw Error("Data profil belum tersedia. Simpan dan muat profil Dapodik terlebih dahulu.");
+   return dashboard.innerHTML;
+ }
+ function exportProfileWord(){
+   try{
+     const content=profilePrintContent();
+     const title="Profil Sekolah dan Rekap Dapodik";
+     const html=`<!doctype html><html><head><meta charset="utf-8"><title>${title}</title><style>body{font-family:Arial,sans-serif;color:#222;font-size:10pt}h2,h3{color:#49347f}table{border-collapse:collapse;width:100%;font-size:9pt;margin:8px 0 16px}th,td{border:1px solid #777;padding:6px;text-align:left;vertical-align:top}th{background:#eeeaf8}.sipbd-stat-grid{display:flex;flex-wrap:wrap;gap:8px}.sipbd-stat{border:1px solid #aaa;padding:8px;min-width:110px}.sipbd-stat strong{display:block;font-size:18pt;margin-top:4px}.sipbd-table-wrap{margin-bottom:12px}.sipbd-muted{color:#555;font-size:9pt}</style></head><body><h2>${title}</h2>${content}<p style="margin-top:24px">Dicetak dari Rumah Guru Citra · SMA PGRI Citra Cikidang</p></body></html>`;
+     const blob=new Blob(["\ufeff",html],{type:"application/msword"});
+     const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Profil-Sekolah-SMA-PGRI-Citra-Cikidang.doc";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+   }catch(e){alert(e.message||"Gagal menyiapkan dokumen Word.")}
+ }
+ function printProfilePdf(){
+   try{profilePrintContent();document.body.classList.add("sipbd-print-mode");const clean=()=>{document.body.classList.remove("sipbd-print-mode");window.removeEventListener("afterprint",clean)};window.addEventListener("afterprint",clean);window.print();setTimeout(clean,1500)}catch(e){alert(e.message||"Gagal menyiapkan PDF.")}
+ }
  function openProfile(){$("sipbdHome").classList.add("hidden");$("sipbdProfileArea").classList.remove("hidden");loadProfile();$("sipbdProfileArea").scrollIntoView({behavior:"smooth",block:"start"})}
  $("openSIPBDProfile")?.addEventListener("click",openProfile);
  $("backSIPBDHome")?.addEventListener("click",()=>{$("sipbdProfileArea").classList.add("hidden");$("sipbdHome").classList.remove("hidden")});
  $("previewDapodikButton")?.addEventListener("click",preview);
+ $("printProfileWord")?.addEventListener("click",exportProfileWord);
+ $("printProfilePdf")?.addEventListener("click",printProfilePdf);
  $("saveDapodikButton")?.addEventListener("click",save);
  $("backSIPBDDashboard")?.addEventListener("click",showDashboard);
 })();
