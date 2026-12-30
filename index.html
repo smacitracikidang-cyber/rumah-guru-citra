@@ -173,6 +173,18 @@ footer{border-color:#e4e7f1}
   @page{size:A4 portrait;margin:12mm}
 }
 
+
+/* SIPBD Rapor Pendidikan */
+.sipbd-rapor-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.sipbd-rapor-kpi{border:1px solid #e3e7ef;border-radius:12px;padding:12px;background:#fff}
+.sipbd-rapor-kpi strong{display:block;font-size:22px;color:#49347f;margin-top:4px}
+.sipbd-rapor-section{margin:16px 0;padding:14px;border:1px solid #e5e1f0;border-radius:13px;background:#fff}
+.sipbd-rapor-section h3{margin:0 0 10px;color:#49347f}
+.sipbd-rapor-table td{min-width:95px;max-width:380px;white-space:normal}
+.sipbd-rapor-table td:nth-child(2){min-width:210px}
+.sipbd-rapor-priority{border-left:4px solid #7c5ac7;padding:10px 12px;margin:8px 0;background:#f8f6fd;border-radius:8px}
+@media(max-width:720px){.sipbd-rapor-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.sipbd-rapor-section{padding:10px}}
+
 </style>
 </head>
 <body>
@@ -193,7 +205,7 @@ footer{border-color:#e4e7f1}
 <div class="sipbd-warning"><strong>Data sekolah bersumber dari Dapodik.</strong> Unggah ulang Excel Dapodik setiap kali ada pembaruan. Sistem menyimpan riwayat impor dan memperbarui ringkasan profil.</div>
 <div class="dashboard-grid">
 <button type="button" class="sipbd-feature" id="openSIPBDProfile"><div class="feature-mark">🏫</div><h4>Profil Sekolah</h4><p>Upload Dapodik, identitas, rekap dashboard, PTK, peserta didik, rombel, sarana-prasarana, dan bantuan.</p></button>
-<div class="sipbd-feature"><div class="feature-mark">📥</div><h4>Upload Rapor Pendidikan</h4><p>Impor workbook resmi sebagai sumber analisis.</p></div>
+<button type="button" class="sipbd-feature" id="openSIPBDRapor"><div class="feature-mark">📥</div><h4>Upload Rapor Pendidikan</h4><p>Impor workbook resmi, periksa indikator dan rekomendasi sebelum disimpan.</p></button>
 <div class="sipbd-feature"><div class="feature-mark">🔎</div><h4>Analisis Otomatis</h4><p>Indikator, capaian, akar masalah, dan rekomendasi berdasarkan data sumber.</p></div>
 <div class="sipbd-feature"><div class="feature-mark">🧭</div><h4>Benahi</h4><p>Pemilihan program perbaikan yang disetujui sekolah.</p></div>
 <div class="sipbd-feature"><div class="feature-mark">🛤️</div><h4>RKJP 2026–2033</h4><p>Rencana kerja jangka panjang delapan tahun.</p></div>
@@ -204,6 +216,20 @@ footer{border-color:#e4e7f1}
 <div class="sipbd-feature"><div class="feature-mark">⬇️</div><h4>Ekspor Excel</h4><p>Mengisi template Rapor Pendidikan asli tanpa membuat ulang workbook.</p></div>
 </div>
 <div class="actions" style="margin-top:16px"><button id="backSIPBDDashboard" class="secondary">Kembali ke Dashboard</button></div>
+</section>
+<section class="card full hidden" id="sipbdRaporArea">
+<div class="sipbd-subnav"><button type="button" class="secondary" id="backSIPBDRaporHome">← Ruang Kerja SIPBD</button></div>
+<h2>📥 Upload dan Pratinjau Rapor Pendidikan</h2>
+<p class="small-note">Unggah workbook Rapor Pendidikan resmi (.xlsx). Sistem membaca data dari lembar asli tanpa mengubah isi sumber.</p>
+<div class="card" style="background:#f8f7fc">
+<h3>Impor Workbook Rapor Pendidikan</h3>
+<label for="sipbdRaporFile">Pilih file Excel Rapor Pendidikan (.xlsx)</label>
+<input type="file" id="sipbdRaporFile" accept=".xlsx,.xls">
+<div class="actions"><button type="button" id="previewRaporButton">Baca dan Tampilkan Pratinjau</button></div>
+<div id="sipbdRaporMessage" class="message hidden"></div>
+<div id="sipbdRaporPreview"></div>
+</div>
+<div class="sipbd-warning" style="margin-top:14px"><strong>Catatan tahap pertama:</strong> data baru dibaca dan ditampilkan sebagai pratinjau. Belum disimpan ke database dan belum menghasilkan analisis buatan. Penyimpanan riwayat serta pemetaan analisis akan dibuat setelah struktur data hasil impor diverifikasi.</div>
 </section>
 <section class="card full hidden" id="sipbdProfileArea">
 <div class="sipbd-subnav"><button type="button" class="secondary" id="backSIPBDHome">← Ruang Kerja SIPBD</button></div>
@@ -508,7 +534,56 @@ function printSchoolDocument(title,content,meta="",preview=false){
  if(inTable)flushTable();
  const isWideProgram=/\b(PROTA|PROMES)\b|PROGRAM TAHUNAN|PROGRAM SEMESTER/i.test(String(title||"")+" "+String(meta||""));
  const pageRule=isWideProgram?'@page{size:A4 landscape;margin:11mm 12mm 12mm}':'@page{size:A4 portrait;margin:14mm 15mm 16mm}';
- const documentHtml=`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>${safe(title)}</title><style>${pageRule}@page WordSection1{size:${isWideProgram?'841.9pt 595.3pt':'595.3pt 841.9pt'};margin:${isWideProgram?'31.2pt 34pt 34pt':'39.7pt 42.5pt 45.4pt'};mso-page-orientation:${isWideProgram?'landscape':'portrait'}}*{box-sizing:border-box}html,body{margin:0;padding:0}body{font:9.5pt Arial,sans-serif;color:#111;line-height:1.28}.WordSection1{page:WordSection1}.kop{display:flex;align-items:center;gap:11px;border-bottom:3px double #111;padding-bottom:6px;margin-bottom:10px;page-break-after:avoid}.kop img{width:3.7cm;height:3.44cm;max-width:4cm;object-fit:contain;display:block;flex:none}.identitas{flex:1;text-align:center}.identitas h1{font-size:12pt;margin:0;font-weight:700}.identitas h2{font-size:11pt;margin:2px 0;font-weight:700}.identitas p{font-size:8pt;margin:1px 0}h2.judul{font-size:12pt;text-align:center;margin:9px 0 4px;text-transform:uppercase;page-break-after:avoid}.meta{text-align:center;font-size:8.5pt;margin-bottom:8px}p{margin:3px 0;white-space:pre-wrap;overflow-wrap:anywhere}h3{font-size:10pt;margin:8px 0 4px;page-break-after:avoid}.gap{height:3px}.list{padding-left:12px}.numbered{padding-left:4px}table{width:100%;border-collapse:collapse;margin:5px 0 8px;table-layout:fixed;font-size:${isWideProgram?'8pt':'9pt'};page-break-inside:auto}table.program-main-table{font-size:${isWideProgram?'7.7pt':'8pt'};table-layout:fixed}table.signature-table{font-size:9pt;page-break-inside:avoid;margin-top:14px}thead{display:table-header-group}tfoot{display:table-footer-group}tr{page-break-inside:avoid;page-break-after:auto}th,td{border:0.7pt solid #333;padding:${isWideProgram?'4px 5px':'5px 6px'};vertical-align:top;overflow-wrap:anywhere;word-wrap:break-word;word-break:normal}th{background:#e9edf2;text-align:center;font-weight:700;vertical-align:middle}td:first-child{text-align:center}table.signature-table td{height:24mm}strong{font-weight:700}code{font-family:Arial,sans-serif}img{print-color-adjust:exact;-webkit-print-color-adjust:exact}@media screen{body{max-width:${isWideProgram?'297mm':'210mm'};min-height:${isWideProgram?'210mm':'297mm'};margin:16px auto;padding:12mm;background:white;box-shadow:0 1px 8px #0002}.preview-tools{max-width:none!important}}@media print{body{margin:0;padding:0}.preview-tools{display:none!important}}</style></head><body><div class="WordSection1"><div class="kop"><img src="${SCHOOL_LOGO}" alt="Logo SMA PGRI Citra Cikidang" width="140" height="130" style="width:3.7cm;height:3.44cm;max-width:4cm;object-fit:contain;display:block;flex:none;"><div class="identitas"><h1>PEMERINTAH KABUPATEN SUKABUMI</h1><h2>SMA PGRI CITRA CIKIDANG</h2><p>Jalan Lio RT 02/08, Desa Bumisari, Kecamatan Cikidang</p><p>Kabupaten Sukabumi, Jawa Barat 43367</p></div></div><h2 class="judul">${safe(title)}</h2><div class="meta">${safe(meta)}</div><main>${html}</main></div></body></html>`;
+ const documentHtml=`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>${safe(title)}</title><style>${pageRule}@page WordSection1{size:${isWideProgram?'841.9pt 595.3pt':'595.3pt 841.9pt'};margin:${isWideProgram?'31.2pt 34pt 34pt':'39.7pt 42.5pt 45.4pt'};mso-page-orientation:${isWideProgram?'landscape':'portrait'}}*{box-sizing:border-box}html,body{margin:0;padding:0}body{font:9.5pt Arial,sans-serif;color:#111;line-height:1.28}.WordSection1{page:WordSection1}.kop{display:flex;align-items:center;gap:11px;border-bottom:3px double #111;padding-bottom:6px;margin-bottom:10px;page-break-after:avoid}.kop img{width:3.7cm;height:3.44cm;max-width:4cm;object-fit:contain;display:block;flex:none}.identitas{flex:1;text-align:center}.identitas h1{font-size:12pt;margin:0;font-weight:700}.identitas h2{font-size:11pt;margin:2px 0;font-weight:700}.identitas p{font-size:8pt;margin:1px 0}h2.judul{font-size:12pt;text-align:center;margin:9px 0 4px;text-transform:uppercase;page-break-after:avoid}.meta{text-align:center;font-size:8.5pt;margin-bottom:8px}p{margin:3px 0;white-space:pre-wrap;overflow-wrap:anywhere}h3{font-size:10pt;margin:8px 0 4px;page-break-after:avoid}.gap{height:3px}.list{padding-left:12px}.numbered{padding-left:4px}table{width:100%;border-collapse:collapse;margin:5px 0 8px;table-layout:fixed;font-size:${isWideProgram?'8pt':'9pt'};page-break-inside:auto}table.program-main-table{font-size:${isWideProgram?'7.7pt':'8pt'};table-layout:fixed}table.signature-table{font-size:9pt;page-break-inside:avoid;margin-top:14px}thead{display:table-header-group}tfoot{display:table-footer-group}tr{page-break-inside:avoid;page-break-after:auto}th,td{border:0.7pt solid #333;padding:${isWideProgram?'4px 5px':'5px 6px'};vertical-align:top;overflow-wrap:anywhere;word-wrap:break-word;word-break:normal}th{background:#e9edf2;text-align:center;font-weight:700;vertical-align:middle}td:first-child{text-align:center}table.signature-table td{height:24mm}strong{font-weight:700}code{font-family:Arial,sans-serif}img{print-color-adjust:exact;-webkit-print-color-adjust:exact}@media screen{body{max-width:${isWideProgram?'297mm':'210mm'};min-height:${isWideProgram?'210mm':'297mm'};margin:16px auto;padding:12mm;background:white;box-shadow:0 1px 8px #0002}.preview-tools{max-width:none!important}}@media print{body{margin:0;padding:0}.preview-tools{display:none!important}}</style></head><body><div class="WordSection1"><div class="kop"><img src="${SCHOOL_LOGO}" alt="Logo SMA PGRI Citra Cikidang" width="140" height="130" style="width:3.7cm;height:3.44cm;max-width:4cm;object-fit:contain;display:block;flex:none;"><div class="identitas"><h1>PEMERINTAH KABUPATEN SUKABUMI</h1><h2>SMA PGRI CITRA CIKIDANG</h2><p>Jalan Lio RT 02/08, Desa Bumisari, Kecamatan Cikidang</p><p>Kabupaten Sukabumi, Jawa Barat 43367</p></div></div><h2 class="judul">${safe(title)}</h2><div class="meta">${safe(meta)}</div><main>${html}</main></div>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const clean=v=>String(v??"").trim();
+ const sheetMap={report:"2. LAPORAN RAPOR",overall:"2.1 REKOM. KESELURUHAN",priority:"2.2 REKOM. PRIORITAS"};
+ function say(t,type){const el=$("sipbdRaporMessage");el.textContent=t;el.classList.remove("hidden","error","success-message");if(type==="error")el.classList.add("error");if(type==="success")el.classList.add("success-message")}
+ function rows(wb,name){return XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,defval:"",raw:false})}
+ function htmlTable(headers,data,limit=80){
+  if(!data.length)return '<p class="sipbd-muted">Tidak ada baris data.</p>';
+  return `<div class="sipbd-table-wrap"><table class="sipbd-table sipbd-rapor-table"><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${data.slice(0,limit).map(row=>`<tr>${row.map(v=>`<td>${esc(clean(v)||"—")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${data.length>limit?`<p class="sipbd-muted">Menampilkan ${limit} dari ${data.length} baris.</p>`:""}`;
+ }
+ function extract(wb,file){
+  const missing=Object.values(sheetMap).filter(n=>!wb.SheetNames.includes(n));
+  if(missing.length)throw Error("Sheet wajib tidak ditemukan: "+missing.join(", "));
+  const report=rows(wb,sheetMap.report),overall=rows(wb,sheetMap.overall),priority=rows(wb,sheetMap.priority);
+  const reportHeaders=report[6]||[];
+  const reportData=report.slice(7).filter(r=>clean(r[0])||clean(r[1]));
+  const recHeaders=["No","Indikator Prioritas","Capaian","Skor","Akar Masalah Level 1","Akar Masalah Level 2","Penjelasan Akar Masalah","Kegiatan Benahi","Inspirasi Kegiatan Benahi","Tautan Referensi","Kegiatan ARKAS"];
+  const recommendations=(data)=>data.slice(7).filter(r=>clean(r[0])||clean(r[1])).map(r=>[r[0],r[1],r[2],r[3],r[4],r[5],r[6],r[7],r[8],r[9],r[10]]);
+  const key=reportData.filter(r=>/^A\.1$|^A\.2$|^A\.3$|^D\./.test(clean(r[0])) && !clean(r[0]).includes(".skor"));
+  return {fileName:file.name,reportTitle:clean(report[0]?.[0]),updated:clean(report[4]?.[9]||overall[3]?.[9]||priority[3]?.[9]),reportHeaders,reportData,key,overall:recommendations(overall),priority:recommendations(priority)};
+ }
+ function show(data){
+  const k=data.key;
+  const scores=k.slice(0,12).map(r=>`<div class="sipbd-rapor-kpi"><span class="sipbd-muted">${esc(r[0])} · ${esc(r[1]).split(" ").slice(0,5).join(" ")}</span><strong>${esc(r[3]||r[2]||"—")}</strong><span class="sipbd-muted">${esc(r[2]||"")}</span></div>`).join("");
+  const priorities=data.priority.map(r=>`<div class="sipbd-rapor-priority"><b>${esc(r[1])}</b><div class="sipbd-muted">Capaian: ${esc(r[2])} · Skor: ${esc(r[3])}</div><div><b>Akar masalah:</b> ${esc(r[4])} — ${esc(r[5])}</div><div><b>Kegiatan benahi:</b> ${esc(r[7])}</div></div>`).join("");
+  $("sipbdRaporPreview").innerHTML=`<div class="sipbd-rapor-section"><h3>Ringkasan Workbook</h3><p><b>${esc(data.reportTitle)}</b></p><p class="sipbd-muted">File: ${esc(data.fileName)}${data.updated?" · "+esc(data.updated):""}</p><div class="sipbd-rapor-summary"><div class="sipbd-rapor-kpi">Indikator terbaca<strong>${data.reportData.length}</strong></div><div class="sipbd-rapor-kpi">Rekomendasi keseluruhan<strong>${data.overall.length}</strong></div><div class="sipbd-rapor-kpi">Rekomendasi prioritas<strong>${data.priority.length}</strong></div></div></div>
+  <div class="sipbd-rapor-section"><h3>Indikator Utama Terpilih dari Laporan</h3><div class="sipbd-rapor-summary">${scores||'<p>Indikator utama tidak ditemukan.</p>'}</div></div>
+  <div class="sipbd-rapor-section"><h3>Rekomendasi Prioritas (sesuai workbook)</h3>${priorities||'<p class="sipbd-muted">Tidak ada rekomendasi prioritas.</p>'}</div>
+  <div class="sipbd-rapor-section"><h3>Seluruh Data Laporan Rapor</h3>${htmlTable(data.reportHeaders,data.reportData,100)}</div>
+  <div class="sipbd-rapor-section"><h3>Rekomendasi Keseluruhan</h3>${htmlTable(["No","Indikator Prioritas","Capaian","Skor","Akar Masalah 1","Akar Masalah 2","Penjelasan","Kegiatan Benahi","Inspirasi","Referensi","ARKAS"],data.overall,100)}</div>
+  <div class="sipbd-rapor-section"><h3>Rekomendasi Prioritas Lengkap</h3>${htmlTable(["No","Indikator Prioritas","Capaian","Skor","Akar Masalah 1","Akar Masalah 2","Penjelasan","Kegiatan Benahi","Inspirasi","Referensi","ARKAS"],data.priority,100)}</div>`;
+ }
+ async function preview(){
+  const file=$("sipbdRaporFile").files?.[0];if(!file){say("Pilih file Excel Rapor Pendidikan terlebih dahulu.","error");return}
+  const btn=$("previewRaporButton");btn.disabled=true;btn.textContent="Membaca workbook...";
+  try{const buffer=await file.arrayBuffer();const wb=XLSX.read(buffer,{type:"array"});const data=extract(wb,file);show(data);say("Workbook berhasil dibaca. Periksa kembali isi pratinjau dengan file sumber.","success");}
+  catch(e){$("sipbdRaporPreview").innerHTML="";say("Gagal membaca Rapor Pendidikan: "+(e.message||e),"error")}
+  finally{btn.disabled=false;btn.textContent="Baca dan Tampilkan Pratinjau"}
+ }
+ function open(){ $("sipbdHome")?.classList.add("hidden");$("sipbdProfileArea")?.classList.add("hidden");$("sipbdRaporArea")?.classList.remove("hidden");$("sipbdRaporArea")?.scrollIntoView({behavior:"smooth",block:"start"}); }
+ $("openSIPBDRapor")?.addEventListener("click",open);
+ $("backSIPBDRaporHome")?.addEventListener("click",()=>{$("sipbdRaporArea")?.classList.add("hidden");$("sipbdHome")?.classList.remove("hidden")});
+ $("previewRaporButton")?.addEventListener("click",preview);
+})();
+</script>
+
+</body></html>`;
  if(preview){
   const w=window.open("","_blank");
   if(!w){alert("Pratinjau diblokir browser. Izinkan pop-up untuk RGC, lalu coba lagi.");return}
