@@ -1192,7 +1192,7 @@ wireProgram("PROTA");wireProgram("PROMES");
    <section class="sipbd-rp-panel" data-rppanel="analysis"><h3>Analisis seluruh rekomendasi prioritas</h3><p class="sipbd-muted">Setiap kartu mewakili satu baris sumber Sheet 2.2. Ketuk kartu untuk membuka rincian.</p><input class="sipbd-rp-filter" id="rpSearch" placeholder="Cari indikator, akar masalah, atau Benahi…"> <div id="rpPriorityCards">${priorityCards}</div></section>
    <section class="sipbd-rp-panel" data-rppanel="source"><h3>Data sumber workbook</h3><details class="sipbd-rp-card"><summary>Sheet 2 — Laporan Rapor (${data.reportData.length} baris)</summary>${sourceTable(data.reportData,reportHead)}</details><details class="sipbd-rp-card"><summary>Sheet 2.1 — Rekomendasi Keseluruhan (${data.overall.length} baris)</summary>${sourceTable(data.overall,recHead)}</details><details class="sipbd-rp-card"><summary>Sheet 2.2 — Rekomendasi Prioritas (${data.priority.length} baris)</summary>${sourceTable(data.priority,recHead)}</details></section>
    <section class="sipbd-rp-panel" data-rppanel="mapping"><h3>Pemetaan ke dokumen perencanaan</h3><div class="sipbd-rp-note">Pemetaan ini adalah keputusan awal. Rekomendasi yang saling berkaitan dapat disatukan menjadi program, tetapi sumbernya tetap dicatat. RKT hanya memuat kegiatan yang dipilih untuk tahun berjalan.</div><div id="rpMappingSummary" class="sipbd-rp-grid"></div><button type="button" class="secondary" id="rpOpenAnalysis">Periksa semua rekomendasi</button></section>
-   <section class="sipbd-rp-panel" data-rppanel="rkt"><h3>Pemilihan kegiatan RKT</h3><div class="sipbd-rp-note">Centang rekomendasi yang akan ditindaklanjuti pada tahun berjalan. Nama kegiatan diambil dari kolom Kegiatan Benahi sebagai usulan awal dan dapat disunting. Target, jadwal, penanggung jawab, dan kebutuhan biaya harus ditetapkan oleh tim sekolah berdasarkan kondisi nyata.</div><div id="rpRktPrograms"></div><button type="button" class="sipbd-rp-primary" id="rpBuildRkt">Buat pratinjau RKT</button><button type="button" class="sipbd-rp-secondary" id="rpPrintRkt">Cetak / Simpan PDF</button><button type="button" class="sipbd-rp-secondary" id="rpWordRkt">Unduh Word (.doc)</button><div id="rpRktDraft" class="sipbd-rp-draft">Belum ada pratinjau. Pilih kegiatan terlebih dahulu.</div><p class="sipbd-muted">Tahap ini masih pratinjau di browser dan belum menyimpan keputusan ke Supabase.</p></section>`;
+   <section class="sipbd-rp-panel" data-rppanel="rkt"><h3>Pemilihan kegiatan RKT</h3><div class="sipbd-rp-note">Centang rekomendasi yang akan ditindaklanjuti pada tahun berjalan. Nama kegiatan diambil dari kolom Kegiatan Benahi sebagai usulan awal dan dapat disunting. Target, jadwal, penanggung jawab, dan kebutuhan biaya harus ditetapkan oleh tim sekolah berdasarkan kondisi nyata.</div><div id="rpRktPrograms"></div><div class="sipbd-rp-form" style="margin:12px 0"><label>Tahun pelajaran<input id="rpRktYear" value="2026/2027" placeholder="Contoh: 2026/2027"></label><div style="display:flex;align-items:end;gap:6px;flex-wrap:wrap"><button type="button" class="sipbd-rp-primary" id="rpSaveRkt">Simpan RKT</button><button type="button" class="sipbd-rp-secondary" id="rpLoadRkt">Muat RKT</button></div></div><div id="rpRktMessage" class="sipbd-muted" role="status">RKT belum disimpan ke Supabase.</div><button type="button" class="sipbd-rp-primary" id="rpBuildRkt">Buat pratinjau RKT</button><button type="button" class="sipbd-rp-secondary" id="rpPrintRkt">Cetak / Simpan PDF</button><button type="button" class="sipbd-rp-secondary" id="rpWordRkt">Unduh Word (.doc)</button><div id="rpRktDraft" class="sipbd-rp-draft">Belum ada pratinjau. Pilih kegiatan terlebih dahulu.</div><p class="sipbd-muted">Data RKT tersimpan di Supabase dan dapat dimuat kembali untuk diperbarui.</p></section>`;
   document.querySelectorAll("[data-rptab]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-rptab]").forEach(b=>b.classList.toggle("active",b===btn));document.querySelectorAll("[data-rppanel]").forEach(p=>p.classList.toggle("active",p.dataset.rppanel===btn.dataset.rptab));}));
   $("rpSearch")?.addEventListener("input",e=>{const q=e.target.value.toLowerCase();document.querySelectorAll("#rpPriorityCards .sipbd-rp-card").forEach(card=>card.classList.toggle("hidden",!card.dataset.search.includes(q)));});
   document.querySelectorAll("[data-plan-index]").forEach(sel=>sel.addEventListener("change",updateMapping));
@@ -1201,6 +1201,8 @@ wireProgram("PROTA");wireProgram("PROMES");
   $("rpBuildRkt")?.addEventListener("click",buildRktDraft);
   $("rpPrintRkt")?.addEventListener("click",()=>{buildRktDraft();const draft=$("rpRktDraft");if(!draft||draft.textContent.includes("Belum ada kegiatan dipilih"))return;const w=window.open("","_blank");if(!w){alert("Izinkan pop-up untuk mencetak pratinjau RKT.");return}w.document.write(`<html><head><title>Pratinjau RKT PBD</title><style>body{font:12px Arial;padding:20px;color:#111}h2{text-align:center}table{width:100%;border-collapse:collapse}th,td{border:1px solid #777;padding:6px;vertical-align:top}th{background:#eee}small{font-size:10px}</style></head><body><h2>RANCANGAN RENCANA KERJA TAHUNAN</h2><p>Sumber: Rapor Pendidikan — Sheet 2.2 Rekomendasi Prioritas</p>${draft.innerHTML}</body></html>`);w.document.close();w.focus();w.print()});
   $("rpWordRkt")?.addEventListener("click",exportRktWord);
+  $("rpSaveRkt")?.addEventListener("click",saveRktToSupabase);
+  $("rpLoadRkt")?.addEventListener("click",loadRktFromSupabase);
   updateMapping();
  }
  function exportRktWord(){
@@ -1216,6 +1218,54 @@ wireProgram("PROTA");wireProgram("PROMES");
   const blob=new Blob(["\ufeff",html],{type:"application/msword;charset=utf-8"});
   const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=safeFile+".doc";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
  }
+
+ async function getRktSchoolProfileId(){
+  const q=await client.from("sipbd_school_profile").select("id").order("updated_at",{ascending:false}).limit(1);
+  if(q.error)throw q.error;
+  if(!q.data?.length)throw new Error("Profil sekolah belum tersedia. Simpan profil Dapodik terlebih dahulu.");
+  return q.data[0].id;
+ }
+ function collectRktItems(){
+  const host=$("rpRktPrograms");if(!host)throw new Error("Daftar rekomendasi RKT belum tersedia.");
+  const selected=[...host.querySelectorAll("[data-rkt-check]:checked")];
+  return selected.map(ch=>{const i=Number(ch.dataset.rktCheck);const get=k=>host.querySelector(`[data-rkt-field="${k}"][data-rkt-index="${i}"]`)?.value?.trim()||"";const r=currentRaporData?.priority?.[i]||[];return {source_index:i,no:clean(r[0])||String(i+1),indicator:clean(r[1]),root:[clean(r[4]),clean(r[5])].filter(Boolean).join(" — "),activity:get("activity"),success:get("indicator"),target:get("target"),schedule:get("schedule"),pic:get("pic"),budget:get("budget")||"Belum ditentukan",cost:get("cost")};});
+ }
+ async function saveRktToSupabase(){
+  const msg=$("rpRktMessage");const button=$("rpSaveRkt");
+  try{
+   if(!currentUser?.id)throw new Error("Sesi login tidak ditemukan. Silakan login kembali.");
+   if(!currentRaporData)throw new Error("Unggah dan baca file Rapor Pendidikan terlebih dahulu.");
+   const year=$("rpRktYear")?.value.trim();if(!year)throw new Error("Tahun pelajaran wajib diisi.");
+   const items=collectRktItems();if(!items.length)throw new Error("Pilih minimal satu rekomendasi untuk dimasukkan ke RKT.");
+   const profileId=await getRktSchoolProfileId();
+   if(button){button.disabled=true;button.textContent="Menyimpan...";}
+   const payload={school_profile_id:profileId,planning_year:year,source_file_name:currentRaporData.fileName||null,source_updated_at:currentRaporData.updated||null,source_data:{report_title:currentRaporData.reportTitle||"",priority:currentRaporData.priority||[]},selected_items:items,created_by:currentUser.id,updated_by:currentUser.id,updated_at:new Date().toISOString()};
+   const q=await client.from("sipbd_rkt_plans").upsert(payload,{onConflict:"school_profile_id,planning_year"}).select("id,updated_at").single();
+   if(q.error)throw q.error;
+   if(msg){msg.textContent="RKT tahun pelajaran "+year+" berhasil disimpan. Terakhir diperbarui: "+new Date(q.data.updated_at).toLocaleString("id-ID");msg.className="sipbd-rp-note";}
+  }catch(e){if(msg){msg.textContent="Gagal menyimpan RKT: "+(e?.message||e);msg.className="sipbd-rp-note";}else alert("Gagal menyimpan RKT: "+(e?.message||e));}
+  finally{if(button){button.disabled=false;button.textContent="Simpan RKT";}}
+ }
+ async function loadRktFromSupabase(){
+  const msg=$("rpRktMessage");const button=$("rpLoadRkt");
+  try{
+   if(!currentUser?.id)throw new Error("Sesi login tidak ditemukan. Silakan login kembali.");
+   const year=$("rpRktYear")?.value.trim();if(!year)throw new Error("Tahun pelajaran wajib diisi.");
+   const profileId=await getRktSchoolProfileId();if(button){button.disabled=true;button.textContent="Memuat...";}
+   const q=await client.from("sipbd_rkt_plans").select("selected_items,updated_at,source_file_name").eq("school_profile_id",profileId).eq("planning_year",year).maybeSingle();
+   if(q.error)throw q.error;if(!q.data)throw new Error("Belum ada RKT tersimpan untuk tahun pelajaran "+year+".");
+   currentRaporData={fileName:q.data.source_file_name||"",updated:q.data.source_updated_at||"",reportTitle:q.data.source_data?.report_title||"",priority:q.data.source_data?.priority||[]};
+   if(!currentRaporData.priority.length)throw new Error("Data rekomendasi sumber pada RKT tersimpan tidak lengkap.");
+   renderRktPrograms(currentRaporData);
+   const host=$("rpRktPrograms");
+   host.querySelectorAll("[data-rkt-check]").forEach(ch=>{ch.checked=false;});
+   host.querySelectorAll("[data-rkt-field]").forEach(f=>{if(f.tagName==="SELECT")f.selectedIndex=0;else f.value="";});
+   (q.data.selected_items||[]).forEach(item=>{const i=Number(item.source_index);const check=host.querySelector(`[data-rkt-check="${i}"]`);if(!check)return;check.checked=true;for(const [key,val] of Object.entries({activity:item.activity,indicator:item.success,target:item.target,schedule:item.schedule,pic:item.pic,budget:item.budget,cost:item.cost})){const field=host.querySelector(`[data-rkt-field="${key}"][data-rkt-index="${i}"]`);if(field&&val!=null)field.value=val;}});
+   buildRktDraft();if(msg){msg.textContent="RKT tahun pelajaran "+year+" berhasil dimuat. Terakhir diperbarui: "+new Date(q.data.updated_at).toLocaleString("id-ID");msg.className="sipbd-rp-note";}
+  }catch(e){if(msg){msg.textContent="Gagal memuat RKT: "+(e?.message||e);msg.className="sipbd-rp-note";}else alert("Gagal memuat RKT: "+(e?.message||e));}
+  finally{if(button){button.disabled=false;button.textContent="Muat RKT";}}
+ }
+
  function updateMapping(){
   const counts={RKJP:0,RKJM:0,RKT:0,review:0,none:0};document.querySelectorAll("[data-plan-index]").forEach(s=>counts[s.value]=(counts[s.value]||0)+1);
   const box=$("rpMappingSummary");if(box)box.innerHTML=Object.entries(counts).map(([k,v])=>`<div class="sipbd-rp-stat"><span>${k==="review"?"Belum diputuskan":k==="none"?"Tidak dipilih":k}</span><b>${v}</b></div>`).join("");
