@@ -277,12 +277,14 @@ footer{border-color:#e4e7f1}
 <div class="dashboard-grid">
 <button type="button" class="sipbd-feature" id="openSIPBDProfile"><div class="feature-mark">🏫</div><h4>Profil Sekolah</h4><p>Upload Dapodik, identitas, rekap dashboard, PTK, peserta didik, rombel, sarana-prasarana, dan bantuan.</p></button>
 <button type="button" class="sipbd-feature" id="openSIPBDRapor"><div class="feature-mark">📥</div><h4>Upload Rapor Pendidikan</h4><p>Impor workbook resmi, periksa indikator dan rekomendasi sebelum disimpan.</p></button>
-<button type="button" class="sipbd-feature" id="openSIPBDAnalysis"><div class="feature-mark">🔎</div><h4>Analisis Otomatis</h4><p>Indikator, capaian, akar masalah, dan rekomendasi berdasarkan data sumber.</p></button> <button type="button" class="sipbd-feature" id="openSIPBDBenahi"><div class="feature-mark">🧭</div><h4>Benahi</h4><p>Pemilihan program perbaikan yang disetujui sekolah.</p></button>
+<div class="sipbd-feature"><div class="feature-mark">🔎</div><h4>Analisis Otomatis</h4><p>Indikator, capaian, akar masalah, dan rekomendasi berdasarkan data sumber.</p></div>
+<div class="sipbd-feature" id="openBenahiMenu" role="button" tabindex="0" style="cursor:pointer"><div class="feature-mark">🧭</div><h4>Benahi</h4><p>Pemilihan program perbaikan yang disetujui sekolah.</p><small style="color:#5942a2;font-weight:700">Buka pemilihan program →</small></div>
 <div class="sipbd-feature"><div class="feature-mark">🛤️</div><h4>RKJP 2026–2033</h4><p>Rencana kerja jangka panjang delapan tahun.</p></div>
 <div class="sipbd-feature"><div class="feature-mark">📆</div><h4>RKJM 2026–2028</h4><p>Rencana kerja jangka menengah tiga tahun.</p></div>
 <div class="sipbd-feature"><div class="feature-mark">📋</div><h4>RKT</h4><p>Rencana kerja tahunan dan prioritas pelaksanaan.</p></div>
 <div class="sipbd-feature"><div class="feature-mark">💰</div><h4>ARKAS</h4><p>Penganggaran dari kegiatan RKT yang membutuhkan biaya.</p></div>
-<button type="button" class="sipbd-feature" id="openSIPBDReport"><div class="feature-mark">📑</div><h4>Laporan dan Dokumen PBD</h4><p>Pratinjau dan cetak laporan berbasis data Rapor Pendidikan.</p></button> <button type="button" class="sipbd-feature" id="openSIPBDExcel"><div class="feature-mark">⬇️</div><h4>Ekspor Excel</h4><p>Unduh workbook sumber dengan lembar tambahan ringkasan SIPBD.</p></button>
+<div class="sipbd-feature"><div class="feature-mark">📑</div><h4>Laporan dan Dokumen PBD</h4><p>Dokumen perencanaan dan laporan sekolah.</p></div>
+<div class="sipbd-feature"><div class="feature-mark">⬇️</div><h4>Ekspor Excel</h4><p>Mengisi template Rapor Pendidikan asli tanpa membuat ulang workbook.</p></div>
 </div>
 <div class="actions" style="margin-top:16px"><button id="backSIPBDDashboard" class="secondary">Kembali ke Dashboard</button></div>
 </section>
@@ -1131,7 +1133,6 @@ wireProgram("PROTA");wireProgram("PROMES");
   return {fileName:file.name,reportTitle:clean(report[0]?.[0]),updated:clean(report[4]?.[9]||overall[3]?.[9]||priority[3]?.[9]),reportHeaders,reportData,key,overall:recommendations(overall),priority:recommendations(priority)};
  }
  let currentRaporData=null;
- let currentRaporWorkbook=null;
  let savedRkjpGoals=[];
  let savedRkjmPrograms=[]; let savedRkjmPeriodLoaded="";
  function safeLink(value){const u=clean(value);return /^https?:\/\//i.test(u)?u:""}
@@ -1181,6 +1182,60 @@ wireProgram("PROTA");wireProgram("PROMES");
   const items=selected.map(ch=>{const i=ch.dataset.rktCheck;const get=k=>host.querySelector(`[data-rkt-field="${k}"][data-rkt-index="${i}"]`)?.value?.trim()||"Belum ditetapkan";const r=currentRaporData?.priority?.[Number(i)]||[];return {no:r[0]||String(Number(i)+1),indicator:r[1]||"—",root:[r[4],r[5]].filter(Boolean).join(" — ")||"—",activity:get("activity"),rkjm_program_index:get("rkjm_program")===""?null:Number(get("rkjm_program")),rkjm_program_title:get("rkjm_program")===""?"":(savedRkjmPrograms[Number(get("rkjm_program"))]?.program||savedRkjmPrograms[Number(get("rkjm_program"))]?.goal||""),rkjm_period:get("rkjm_program")===""?"":savedRkjmPeriodLoaded,success:get("indicator"),target:get("target"),schedule:get("schedule"),pic:get("pic"),budget:get("budget"),cost:get("cost")}});
   out.innerHTML=`<h4>Pratinjau usulan RKT — ${items.length} kegiatan</h4><div class="sipbd-rp-tablebox"><table class="sipbd-table sipbd-rapor-table"><thead><tr><th>No</th><th>Indikator / akar masalah</th><th>Program induk RKJM</th><th>Kegiatan</th><th>Indikator keberhasilan & target</th><th>Waktu</th><th>Penanggung jawab</th><th>Anggaran</th></tr></thead><tbody>${items.map(x=>`<tr><td>${esc(x.no)}</td><td>${esc(x.indicator)}<br><small>${esc(x.root)}</small></td><td>${esc(x.rkjm_program_title||"Belum dipetakan")}</td><td>${esc(x.activity)}</td><td>${esc(x.success)}<br>${esc(x.target)}</td><td>${esc(x.schedule)}</td><td>${esc(x.pic)}</td><td>${esc(x.budget)}<br>${esc(x.cost)}</td></tr>`).join("")}</tbody></table></div><p><b>Catatan:</b> Ini masih rancangan awal. Periksa kesesuaian kegiatan, indikator, target, waktu, dan anggaran sebelum disahkan.</p>`;
  }
+
+ const benahiStorageKey="rgc_sipbd_benahi_v1";
+ function renderBenahiPrograms(data){
+  const host=$("rpBenahiPrograms");if(!host)return;
+  let saved={};
+  try{saved=JSON.parse(localStorage.getItem(benahiStorageKey)||"{}")||{}}catch(e){saved={}}
+  host.innerHTML=(data.priority||[]).map((r,i)=>{
+   const old=saved[String(i)]||{};
+   const activity=old.activity??clean(r[7])??clean(r[8]);
+   return `<details class="sipbd-rp-program" open>
+    <summary class="sipbd-rp-program-head">
+     <label style="display:flex;gap:9px;align-items:flex-start;cursor:pointer">
+      <input type="checkbox" data-benahi-check="${i}" ${old.selected?"checked":""} aria-label="Pilih prioritas ${i+1}">
+      <span><span class="sipbd-rp-tag">Prioritas ${esc(r[0]||i+1)}</span><span class="sipbd-rp-program-title">${esc(clean(r[1])||"Indikator tidak bernama")}</span><br><small>${esc([clean(r[4]),clean(r[5])].filter(Boolean).join(" — ")||"Akar masalah belum tercantum")}</small></span>
+     </label>
+    </summary>
+    <div class="sipbd-rp-form">
+     <label class="wide">Kegiatan Benahi yang dipilih<textarea data-benahi-field="activity" data-benahi-index="${i}" placeholder="Tulis kegiatan perbaikan">${esc(activity||"")}</textarea></label>
+     <label>Bidang perbaikan<select data-benahi-field="area" data-benahi-index="${i}"><option value="">-- Pilih bidang --</option>${["Manajemen sekolah","Pembelajaran","Penguatan guru","Kesiswaan","Sarana dan prasarana","Kemitraan dan budaya sekolah"].map(v=>`<option ${old.area===v?"selected":""}>${v}</option>`).join("")}</select></label>
+     <label>Prioritas pelaksanaan<select data-benahi-field="level" data-benahi-index="${i}"><option value="Tinggi" ${old.level==="Tinggi"?"selected":""}>Tinggi</option><option value="Sedang" ${old.level==="Sedang"?"selected":""}>Sedang</option><option value="Rendah" ${old.level==="Rendah"?"selected":""}>Rendah</option></select></label>
+     <label class="wide">Hasil / target yang diharapkan<textarea data-benahi-field="target" data-benahi-index="${i}" placeholder="Tuliskan perubahan yang ingin dicapai">${esc(old.target||"")}</textarea></label>
+     <label>Waktu pelaksanaan<input data-benahi-field="schedule" data-benahi-index="${i}" value="${esc(old.schedule||"")}" placeholder="Contoh: Semester 1"></label>
+     <label>Penanggung jawab<input data-benahi-field="pic" data-benahi-index="${i}" value="${esc(old.pic||"")}" placeholder="Tim / penanggung jawab"></label>
+    </div>
+   </details>`;
+  }).join("")||'<p class="sipbd-muted">Tidak ditemukan rekomendasi prioritas dari workbook.</p>';
+  $("rpBenahiSelectAll")?.addEventListener("click",()=>host.querySelectorAll("[data-benahi-check]").forEach(x=>x.checked=true));
+  $("rpBenahiClear")?.addEventListener("click",()=>host.querySelectorAll("[data-benahi-check]").forEach(x=>x.checked=false));
+  $("rpBenahiSave")?.addEventListener("click",saveBenahiChoices);
+  $("rpBenahiPreview")?.addEventListener("click",buildBenahiDraft);
+  if(Object.keys(saved).length) $("rpBenahiMessage").textContent="Pilihan Benahi sebelumnya ditemukan di browser. Periksa kembali sebelum disimpan.";
+ }
+ function collectBenahiChoices(){
+  const host=$("rpBenahiPrograms");if(!host)return {};
+  const result={};
+  host.querySelectorAll("[data-benahi-check]").forEach(ch=>{
+   const i=ch.dataset.benahiCheck;
+   const get=k=>host.querySelector(`[data-benahi-field="${k}"][data-benahi-index="${i}"]`)?.value?.trim()||"";
+   result[i]={selected:ch.checked,activity:get("activity"),area:get("area"),level:get("level"),target:get("target"),schedule:get("schedule"),pic:get("pic")};
+  });
+  return result;
+ }
+ function saveBenahiChoices(){
+  const result=collectBenahiChoices(),count=Object.values(result).filter(x=>x.selected).length;
+  if(!count){$("rpBenahiMessage").textContent="Belum ada rekomendasi yang dipilih. Centang minimal satu prioritas.";return}
+  try{localStorage.setItem(benahiStorageKey,JSON.stringify(result));$("rpBenahiMessage").textContent=`Berhasil menyimpan ${count} pilihan Benahi pada browser ini.`}
+  catch(e){$("rpBenahiMessage").textContent="Gagal menyimpan pilihan di browser: "+e.message}
+ }
+ function buildBenahiDraft(){
+  const selected=Object.entries(collectBenahiChoices()).filter(([i,x])=>x.selected);
+  const out=$("rpBenahiDraft");
+  if(!selected.length){out.innerHTML="Belum ada rekomendasi dipilih. Centang minimal satu prioritas.";return}
+  out.innerHTML=`<h4>Pratinjau Program Benahi — ${selected.length} pilihan</h4><div class="sipbd-rp-tablebox"><table class="sipbd-table sipbd-rapor-table"><thead><tr><th>No</th><th>Indikator prioritas</th><th>Kegiatan Benahi</th><th>Bidang</th><th>Prioritas</th><th>Target</th><th>Waktu</th><th>Penanggung jawab</th></tr></thead><tbody>${selected.map(([i,x])=>{const r=currentRaporData?.priority?.[Number(i)]||[];return `<tr><td>${esc(r[0]||Number(i)+1)}</td><td>${esc(r[1]||"—")}</td><td>${esc(x.activity||"Belum diisi")}</td><td>${esc(x.area||"Belum dipilih")}</td><td>${esc(x.level||"—")}</td><td>${esc(x.target||"Belum ditetapkan")}</td><td>${esc(x.schedule||"Belum ditetapkan")}</td><td>${esc(x.pic||"Belum ditetapkan")}</td></tr>`}).join("")}</tbody></table></div><p>Periksa dan sepakati hasil pilihan melalui rapat tim sekolah sebelum ditetapkan menjadi program resmi.</p>`;
+ }
  function renderCompact(data){
   const summary=`<div class="sipbd-rp-grid"><div class="sipbd-rp-stat"><span>Indikator laporan</span><b>${data.reportData.length}</b></div><div class="sipbd-rp-stat"><span>Rekomendasi prioritas</span><b>${data.priority.length}</b></div><div class="sipbd-rp-stat"><span>Rekomendasi keseluruhan</span><b>${data.overall.length}</b></div></div>`;
   const priorityCards=data.priority.map(makeAnalysis).join("")||'<p class="sipbd-muted">Tidak ada data prioritas.</p>';
@@ -1189,11 +1244,25 @@ wireProgram("PROTA");wireProgram("PROMES");
   const recHead=["No","Indikator Prioritas","Capaian","Skor","Akar Masalah 1","Akar Masalah 2","Penjelasan","Kegiatan Benahi","Inspirasi","Referensi","ARKAS"];
   const keyScores=data.key.map(r=>`<div class="sipbd-rp-stat"><span>${esc(r[0])} · ${esc(r[1])}</span><b>${esc(r[3]||r[2]||"—")}</b><small>${esc(r[2]||"")}</small></div>`).join("");
   $("sipbdRaporPreview").innerHTML=`<div class="sipbd-rp-note"><b>${esc(data.reportTitle||"Rapor Pendidikan")}</b><br>${esc(data.fileName)}${data.updated?" · Pembaruan: "+esc(data.updated):""}</div>
-   <nav class="sipbd-rp-tabs" aria-label="Bagian analisis Rapor Pendidikan"><button class="sipbd-rp-tab active" data-rptab="summary">Ringkasan</button><button class="sipbd-rp-tab" data-rptab="analysis">Analisis prioritas</button><button class="sipbd-rp-tab" data-rptab="source">Data sumber</button><button class="sipbd-rp-tab" data-rptab="mapping">Pemetaan program</button><button class="sipbd-rp-tab" data-rptab="rkjp">Susun RKJP</button><button class="sipbd-rp-tab" data-rptab="rkjm">Susun RKJM</button><button class="sipbd-rp-tab" data-rptab="rkt">Susun RKT</button><button class="sipbd-rp-tab" data-rptab="manage">Kelola Dokumen</button></nav>
+   <nav class="sipbd-rp-tabs" aria-label="Bagian analisis Rapor Pendidikan"><button class="sipbd-rp-tab active" data-rptab="summary">Ringkasan</button><button class="sipbd-rp-tab" data-rptab="analysis">Analisis prioritas</button><button class="sipbd-rp-tab" data-rptab="source">Data sumber</button><button class="sipbd-rp-tab" data-rptab="mapping">Pemetaan program</button><button class="sipbd-rp-tab" data-rptab="benahi">🧭 Benahi</button><button class="sipbd-rp-tab" data-rptab="rkjp">Susun RKJP</button><button class="sipbd-rp-tab" data-rptab="rkjm">Susun RKJM</button><button class="sipbd-rp-tab" data-rptab="rkt">Susun RKT</button><button class="sipbd-rp-tab" data-rptab="manage">Kelola Dokumen</button></nav>
    <section class="sipbd-rp-panel active" data-rppanel="summary"><h3>Ringkasan Rapor Pendidikan</h3>${summary}<h4>Indikator utama yang terbaca</h4><div class="sipbd-rp-grid">${keyScores||'<p>Indikator utama tidak ditemukan.</p>'}</div><p class="sipbd-muted">Buka tab Analisis Prioritas untuk memeriksa setiap baris rekomendasi dari Sheet 2.2.</p></section>
    <section class="sipbd-rp-panel" data-rppanel="analysis"><h3>Analisis seluruh rekomendasi prioritas</h3><p class="sipbd-muted">Setiap kartu mewakili satu baris sumber Sheet 2.2. Ketuk kartu untuk membuka rincian.</p><input class="sipbd-rp-filter" id="rpSearch" placeholder="Cari indikator, akar masalah, atau Benahi…"> <div id="rpPriorityCards">${priorityCards}</div></section>
    <section class="sipbd-rp-panel" data-rppanel="source"><h3>Data sumber workbook</h3><details class="sipbd-rp-card"><summary>Sheet 2 — Laporan Rapor (${data.reportData.length} baris)</summary>${sourceTable(data.reportData,reportHead)}</details><details class="sipbd-rp-card"><summary>Sheet 2.1 — Rekomendasi Keseluruhan (${data.overall.length} baris)</summary>${sourceTable(data.overall,recHead)}</details><details class="sipbd-rp-card"><summary>Sheet 2.2 — Rekomendasi Prioritas (${data.priority.length} baris)</summary>${sourceTable(data.priority,recHead)}</details></section>
    <section class="sipbd-rp-panel" data-rppanel="mapping"><h3>Pemetaan ke dokumen perencanaan</h3><div class="sipbd-rp-note">Pemetaan ini adalah keputusan awal. Rekomendasi yang saling berkaitan dapat disatukan menjadi program, tetapi sumbernya tetap dicatat. RKT hanya memuat kegiatan yang dipilih untuk tahun berjalan.</div><div id="rpMappingSummary" class="sipbd-rp-grid"></div><button type="button" class="secondary" id="rpOpenAnalysis">Periksa semua rekomendasi</button></section>
+   <section class="sipbd-rp-panel" data-rppanel="benahi">
+    <h3>🧭 Pemilihan Program Benahi</h3>
+    <div class="sipbd-rp-note">Pilih rekomendasi yang benar-benar akan ditindaklanjuti sekolah. Kegiatan, target, waktu, dan penanggung jawab merupakan rancangan untuk dibahas dan disepakati bersama warga sekolah.</div>
+    <div class="sipbd-rp-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
+      <button type="button" class="sipbd-rp-secondary" id="rpBenahiSelectAll">Pilih semua</button>
+      <button type="button" class="sipbd-rp-secondary" id="rpBenahiClear">Kosongkan pilihan</button>
+      <button type="button" class="sipbd-rp-primary" id="rpBenahiSave">💾 Simpan Pilihan</button>
+      <button type="button" class="sipbd-rp-secondary" id="rpBenahiPreview">Buat Pratinjau Benahi</button>
+    </div>
+    <div id="rpBenahiMessage" class="sipbd-muted" role="status">Belum ada pilihan Benahi yang disimpan.</div>
+    <div id="rpBenahiPrograms"></div>
+    <div id="rpBenahiDraft" class="sipbd-rp-draft">Centang rekomendasi yang akan menjadi program perbaikan sekolah.</div>
+    <p class="sipbd-muted">Penyimpanan tahap ini berada di browser/perangkat yang digunakan. Belum tersimpan ke Supabase.</p>
+   </section>
    <section class="sipbd-rp-panel" data-rppanel="rkjp"><h3>Rencana Kerja Jangka Panjang (RKJP) 2026–2033</h3><div class="sipbd-rp-note">Pilih rekomendasi yang menjadi arah strategis sekolah selama delapan tahun. RKJP menetapkan sasaran jangka panjang; tahapan dan target antara merupakan rancangan untuk ditelaah serta disepakati tim sekolah. Jangan menganggap target usulan sebagai data resmi.</div><div id="rpRkjpPrograms"></div><div class="sipbd-rp-form" style="margin:12px 0"><label>Periode RKJP<input id="rpRkjpPeriod" value="2026-2033"></label><div style="display:flex;align-items:end;gap:6px;flex-wrap:wrap"><button type="button" class="sipbd-rp-primary" id="rpSaveRkjp">Simpan RKJP</button><button type="button" class="sipbd-rp-secondary" id="rpLoadRkjp">Muat RKJP</button></div></div><div id="rpRkjpMessage" class="sipbd-muted" role="status">RKJP belum disimpan.</div><div id="rpRkjpDraft" class="sipbd-rp-draft">Pilih rekomendasi untuk menyusun sasaran strategis RKJP.</div></section>
    <section class="sipbd-rp-panel" data-rppanel="rkjm"><h3>Rencana Kerja Jangka Menengah (RKJM) 2026–2028</h3><div class="sipbd-rp-note">Pilih rekomendasi prioritas yang menjadi program strategis sekolah. Rumusan program dan target tiga tahun merupakan rancangan untuk dibahas serta disahkan oleh tim sekolah; bukan keputusan otomatis dari sistem.</div><div class="sipbd-rp-note" style="margin:10px 0"><b>Keterkaitan dengan RKJP:</b> muat sasaran strategis RKJP yang sudah tersimpan, lalu pilih sasaran induk untuk setiap program RKJM. <button type="button" class="sipbd-rp-secondary" id="rpLoadRkjpForRkjm">Muat sasaran dari RKJP</button><span id="rpRkjpLinkMessage" class="sipbd-muted"></span></div><div id="rpRkjmPrograms"></div><div class="sipbd-rp-form" style="margin:12px 0"><label>Periode RKJM<input id="rpRkjmPeriod" value="2026-2028"></label><div style="display:flex;align-items:end;gap:6px;flex-wrap:wrap"><button type="button" class="sipbd-rp-primary" id="rpSaveRkjm">Simpan RKJM</button><button type="button" class="sipbd-rp-secondary" id="rpLoadRkjm">Muat RKJM</button></div></div><div id="rpRkjmMessage" class="sipbd-muted" role="status">RKJM belum disimpan.</div><div id="rpRkjmDraft" class="sipbd-rp-draft">Pilih rekomendasi untuk menyusun program RKJM.</div></section>
    <section class="sipbd-rp-panel" data-rppanel="manage"><h3>Kelola Dokumen Perencanaan</h3><div class="sipbd-rp-note">Dokumen yang tersimpan dapat dimuat kembali untuk diedit. Penghapusan bersifat permanen dan memerlukan konfirmasi. Menyimpan kembali dokumen pada periode yang sama akan memperbarui dokumen tersebut.</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><button type="button" class="sipbd-rp-primary" id="rpRefreshPlans">Muat daftar dokumen</button><button type="button" class="sipbd-rp-secondary" id="rpShowActivePlans">Dokumen aktif</button><button type="button" class="sipbd-rp-secondary" id="rpShowArchivedPlans">Arsip</button></div><div id="rpPlanManagerList" class="sipbd-rp-draft">Klik “Muat daftar dokumen” untuk melihat RKJP, RKJM, dan RKT yang tersimpan.</div><div id="rpPlanManagerMessage" class="sipbd-muted" role="status"></div></section><section class="sipbd-rp-panel" data-rppanel="rkt"><h3>Pemilihan kegiatan RKT</h3><div class="sipbd-rp-note">Centang rekomendasi yang akan ditindaklanjuti pada tahun berjalan. Nama kegiatan diambil dari kolom Kegiatan Benahi sebagai usulan awal dan dapat disunting. Target, jadwal, penanggung jawab, dan kebutuhan biaya harus ditetapkan oleh tim sekolah berdasarkan kondisi nyata.</div><div class="sipbd-rp-form" style="margin:12px 0"><label>Periode RKJM sumber<input id="rpRktRkjmPeriod" value="2026-2028" placeholder="Contoh: 2026-2028"></label><button type="button" class="sipbd-rp-secondary" id="rpLoadRkjmForRkt">Muat program dari RKJM</button></div><div id="rpRktRkjmMessage" class="sipbd-muted" role="status">Muat program RKJM untuk menghubungkan kegiatan RKT.</div><div id="rpRktPrograms"></div><div class="sipbd-rp-form" style="margin:12px 0"><label>Tahun pelajaran<input id="rpRktYear" value="2026/2027" placeholder="Contoh: 2026/2027"></label><div style="display:flex;align-items:end;gap:6px;flex-wrap:wrap"><button type="button" class="sipbd-rp-primary" id="rpSaveRkt">Simpan RKT</button><button type="button" class="sipbd-rp-secondary" id="rpLoadRkt">Muat RKT</button></div></div><div id="rpRktMessage" class="sipbd-muted" role="status">RKT belum disimpan ke Supabase.</div><button type="button" class="sipbd-rp-primary" id="rpBuildRkt">Buat pratinjau RKT</button><button type="button" class="sipbd-rp-secondary" id="rpPrintRkt">Cetak / Simpan PDF</button><button type="button" class="sipbd-rp-secondary" id="rpWordRkt">Unduh Word (.doc)</button><div id="rpRktDraft" class="sipbd-rp-draft">Belum ada pratinjau. Pilih kegiatan terlebih dahulu.</div><p class="sipbd-muted">Data RKT tersimpan di Supabase dan dapat dimuat kembali untuk diperbarui.</p></section>`;
@@ -1212,6 +1281,13 @@ wireProgram("PROTA");wireProgram("PROMES");
   $("rpLoadRkjpForRkjm")?.addEventListener("click",loadRkjpGoalsForRkjm);
   $("rpLoadRkjm")?.addEventListener("click",loadRkjmFromSupabase);
   renderRktPrograms(data);
+  renderBenahiPrograms(data);
+  $("openBenahiMenu")?.addEventListener("click",()=>{
+   const raporArea=$("sipbdRaporArea"),home=$("sipbdHome");
+   if(raporArea&&home){home.classList.add("hidden");raporArea.classList.remove("hidden");}
+   document.querySelector('[data-rptab="benahi"]')?.click();
+   $("sipbdRaporPreview")?.scrollIntoView({behavior:"smooth",block:"start"});
+  });
   $("rpBuildRkt")?.addEventListener("click",buildRktDraft);
   $("rpPrintRkt")?.addEventListener("click",()=>{buildRktDraft();const draft=$("rpRktDraft");if(!draft||draft.textContent.includes("Belum ada kegiatan dipilih"))return;const w=window.open("","_blank");if(!w){alert("Izinkan pop-up untuk mencetak pratinjau RKT.");return}w.document.write(`<html><head><title>Pratinjau RKT PBD</title><style>body{font:12px Arial;padding:20px;color:#111}h2{text-align:center}table{width:100%;border-collapse:collapse}th,td{border:1px solid #777;padding:6px;vertical-align:top}th{background:#eee}small{font-size:10px}</style></head><body><h2>RANCANGAN RENCANA KERJA TAHUNAN</h2><p>Sumber: Rapor Pendidikan — Sheet 2.2 Rekomendasi Prioritas</p>${draft.innerHTML}</body></html>`);w.document.close();w.focus();w.print()});
   $("rpWordRkt")?.addEventListener("click",exportRktWord);
@@ -1381,7 +1457,7 @@ wireProgram("PROTA");wireProgram("PROMES");
  async function preview(){
   const file=$("sipbdRaporFile").files?.[0];if(!file){say("Pilih file Excel Rapor Pendidikan terlebih dahulu.","error");return}
   const btn=$("previewRaporButton");btn.disabled=true;btn.textContent="Membaca workbook...";
-  try{const buffer=await file.arrayBuffer();const wb=XLSX.read(buffer,{type:"array"});const data=extract(wb,file);currentRaporWorkbook=wb;show(data);say("Workbook berhasil dibaca. Periksa kembali isi pratinjau dengan file sumber.","success");}
+  try{const buffer=await file.arrayBuffer();const wb=XLSX.read(buffer,{type:"array"});const data=extract(wb,file);show(data);say("Workbook berhasil dibaca. Periksa kembali isi pratinjau dengan file sumber.","success");}
   catch(e){$("sipbdRaporPreview").innerHTML="";say("Gagal membaca Rapor Pendidikan: "+(e.message||e),"error")}
   finally{btn.disabled=false;btn.textContent="Baca dan Tampilkan Pratinjau"}
  }
@@ -1389,17 +1465,6 @@ wireProgram("PROTA");wireProgram("PROMES");
  $("openSIPBDRapor")?.addEventListener("click",open);
  $("backSIPBDRaporHome")?.addEventListener("click",()=>{$("sipbdRaporArea")?.classList.add("hidden");$("sipbdHome")?.classList.remove("hidden")});
  $("previewRaporButton")?.addEventListener("click",preview);
- function requireRapor(){if(!currentRaporData){alert("Baca file Rapor Pendidikan terlebih dahulu melalui menu Upload Rapor Pendidikan.");open();return false;}return true;}
- function showRaporPanel(panel){if(!requireRapor())return;open();document.querySelector(`[data-rptab="${panel}"]`)?.click();$("sipbdRaporPreview")?.scrollIntoView({behavior:"smooth",block:"start"});}
- $("openSIPBDAnalysis")?.addEventListener("click",()=>showRaporPanel("analysis"));
- $("openSIPBDBenahi")?.addEventListener("click",()=>showRaporPanel("mapping"));
- function reportHtml(){
-  const d=currentRaporData, school="SMA PGRI Citra Cikidang";
-  const rows=(d.priority||[]).map((r,i)=>`<tr><td>${esc(r[0]||i+1)}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc([r[4],r[5],r[6]].filter(Boolean).join(" — "))}</td><td>${esc(r[7]||r[8]||"Belum tercantum")}</td></tr>`).join("");
-  return `<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Laporan PBD</title><style>body{font:12pt Arial,sans-serif;color:#222;margin:25mm 20mm}h1,h2{text-align:center}h1{font-size:16pt}h2{font-size:13pt;margin-top:25px}p{line-height:1.5}table{width:100%;border-collapse:collapse;font-size:9pt;margin-top:12px}th,td{border:1px solid #555;padding:6px;vertical-align:top}th{background:#e9eef8}.meta{margin:22px 0}.note{font-size:10pt;color:#444}@media print{button{display:none}}</style></head><body><h1>LAPORAN PERENCANAAN BERBASIS DATA</h1><h2>${school}</h2><p class="meta"><b>Sumber:</b> ${esc(d.fileName)}<br><b>Judul laporan:</b> ${esc(d.reportTitle||"Rapor Pendidikan")}<br><b>Tanggal penyusunan:</b> ${new Date().toLocaleDateString("id-ID")}</p><h2>A. Ringkasan Data</h2><p>Workbook memuat ${d.reportData.length} baris data laporan, ${d.overall.length} rekomendasi keseluruhan, dan ${d.priority.length} rekomendasi prioritas. Ringkasan ini disusun dari data yang terbaca pada workbook sumber.</p><h2>B. Analisis dan Rekomendasi Prioritas</h2><table><thead><tr><th>No</th><th>Indikator</th><th>Capaian</th><th>Skor</th><th>Akar masalah / penjelasan sumber</th><th>Kegiatan Benahi sumber</th></tr></thead><tbody>${rows||'<tr><td colspan="6">Tidak ada rekomendasi prioritas yang terbaca.</td></tr>'}</tbody></table><h2>C. Catatan Tindak Lanjut</h2><p>Tim sekolah perlu memverifikasi akar masalah dengan kondisi nyata, menetapkan program Benahi, menyelaraskan sasaran ke RKJP dan RKJM, serta memilih kegiatan tahunan dalam RKT. Target dan anggaran ditetapkan melalui pembahasan warga sekolah.</p><p class="note">Dokumen ini merupakan laporan kerja awal berdasarkan data sumber. Dokumen belum menggantikan berita acara, pengesahan, atau dokumen resmi yang ditetapkan sekolah.</p><p style="margin-top:50px;text-align:right">Cikidang, ${new Date().toLocaleDateString("id-ID")}<br>Kepala Sekolah<br><br><br>(........................................)</p><button onclick="window.print()">Cetak / Simpan PDF</button></body></html>`;
- }
- $("openSIPBDReport")?.addEventListener("click",()=>{if(!requireRapor())return;const w=window.open("","_blank");if(!w){alert("Popup diblokir browser. Izinkan popup untuk membuka laporan.");return;}w.document.open();w.document.write(reportHtml());w.document.close();});
- $("openSIPBDExcel")?.addEventListener("click",()=>{if(!requireRapor())return;if(!currentRaporWorkbook){alert("Workbook sumber belum tersedia. Unggah dan baca ulang file Rapor Pendidikan.");open();return;}try{const d=currentRaporData;const aoa=[["RINGKASAN SIPBD — PERENCANAAN BERBASIS DATA"],["Nama Sekolah","SMA PGRI Citra Cikidang"],["Nama File Sumber",d.fileName],["Judul Laporan",d.reportTitle],["Tanggal Ekspor",new Date().toLocaleString("id-ID")],[],["No","Indikator Prioritas","Capaian","Skor","Akar Masalah Level 1","Akar Masalah Level 2","Penjelasan Akar Masalah","Kegiatan Benahi","Inspirasi Kegiatan Benahi","Tautan Referensi","Kegiatan ARKAS"],...(d.priority||[])];const ws=XLSX.utils.aoa_to_sheet(aoa);ws["!cols"]=[{wch:8},{wch:38},{wch:20},{wch:12},{wch:30},{wch:30},{wch:48},{wch:45},{wch:45},{wch:45},{wch:40}];const name="Ringkasan SIPBD";if(currentRaporWorkbook.SheetNames.includes(name))delete currentRaporWorkbook.Sheets[name];XLSX.utils.book_append_sheet(currentRaporWorkbook,ws,name);const base=(d.fileName||"Rapor_Pendidikan").replace(/\.xlsx?$/i,"");XLSX.writeFile(currentRaporWorkbook,`${base}_SIPBD.xlsx`);alert("Ekspor berhasil. Lembar asli dipertahankan dan lembar Ringkasan SIPBD ditambahkan.");}catch(e){alert("Ekspor Excel gagal: "+(e?.message||e));}});
 })();
 </script>
 </body>
