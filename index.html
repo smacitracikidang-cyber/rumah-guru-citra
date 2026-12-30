@@ -903,7 +903,7 @@ wireProgram("PROTA");wireProgram("PROMES");
    const profile={school_name:cell(4,4),npsn:cell(5,4),address:cell(8,4)};
    if(!profile.school_name||!profile.npsn)throw Error("Nama sekolah/NPSN tidak ditemukan pada sheet Profil Sekolah.");
    const pd=data["Peserta Didik"];
-   const counts={ptk:count(data.PTK,5,1),students:Number(pd[6]?.[2]||0),male:Number(pd[6]?.[0]||0),female:Number(pd[6]?.[1]||0),rombel:count(data["Rombongan Belajar"],6,1),prasarana:count(data.Prasarana,5,1),sarana:count(data.Sarana,5,1),blockgrant:count(data.Blockgrant,5,1)};
+   const counts={ptk:count(data.PTK,5,1),students:Number(pd[7]?.[2]||0),male:Number(pd[7]?.[0]||0),female:Number(pd[7]?.[1]||0),rombel:count(data["Rombongan Belajar"],6,1),prasarana:count(data.Prasarana,5,1),sarana:count(data.Sarana,5,1),blockgrant:count(data.Blockgrant,5,1)};
    return {profile,data,counts,fileName:file.name};
  }
  function stat(label,value,sub=""){return `<div class="sipbd-stat">${label}<strong>${value}</strong>${sub?`<span class="sipbd-muted">${sub}</span>`:""}</div>`}
@@ -937,7 +937,7 @@ wireProgram("PROTA");wireProgram("PROMES");
  function card(title,body){return `<div class="card full" style="margin:12px 0"><h3>${title}</h3>${body}</div>`}
  function render(row){
    const d=row.dapodik_data||{},ident=d[sheetNames[0]]||[],ptk=d.PTK||[],pd=d["Peserta Didik"]||[],rom=d["Rombongan Belajar"]||[],pra=d.Prasarana||[],sar=d.Sarana||[],bg=d.Blockgrant||[];
-   const c={ptk:count(ptk,5,1),students:Number(pd[6]?.[2]||0),male:Number(pd[6]?.[0]||0),female:Number(pd[6]?.[1]||0),rom:count(rom,6,1),pra:count(pra,5,1),sar:count(sar,5,1),bg:count(bg,5,1)};
+   const c={ptk:count(ptk,5,1),students:Number(pd[7]?.[2]||0),male:Number(pd[7]?.[0]||0),female:Number(pd[7]?.[1]||0),rom:count(rom,6,1),pra:count(pra,5,1),sar:count(sar,5,1),bg:count(bg,5,1)};
    $("sipbdProfileSummary").innerHTML=`<p><b>${esc(row.school_name)}</b> · NPSN ${esc(row.npsn)}<br>${esc(row.address||"")}<br><span class="sipbd-muted">File: ${esc(row.source_file_name||"—")} · Impor: ${row.imported_at?new Date(row.imported_at).toLocaleString("id-ID"):"—"}</span></p><div class="sipbd-stat-grid">${stat("Peserta Didik",c.students,`L ${c.male} · P ${c.female}`)}${stat("PTK",c.ptk)}${stat("Rombel",c.rom)}${stat("Prasarana",c.pra)}${stat("Sarana",c.sar)}${stat("Blockgrant",c.bg)}</div>`;
    const school=ident.filter(r=>clean(r[1])&&clean(r[3])).map(r=>[r[1],r[3]]);
    const ptkRows=ptk.slice(5).filter(r=>clean(r[1])).map(r=>[r[1],r[8],r[7],r[11]]);
