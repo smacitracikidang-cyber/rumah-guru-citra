@@ -185,6 +185,27 @@ footer{border-color:#e4e7f1}
 .sipbd-rapor-priority{border-left:4px solid #7c5ac7;padding:10px 12px;margin:8px 0;background:#f8f6fd;border-radius:8px}
 @media(max-width:720px){.sipbd-rapor-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.sipbd-rapor-section{padding:10px}}
 
+
+/* SIPBD Rapor: compact mobile workspace */
+.sipbd-rp-tabs{display:flex;gap:7px;overflow-x:auto;position:sticky;top:0;z-index:4;background:#fff;padding:8px 0;margin:10px 0;border-bottom:1px solid #e5e7eb;scrollbar-width:thin}
+.sipbd-rp-tab{flex:0 0 auto;border:1px solid #d8dbea;background:#f6f7fb;color:#334155;border-radius:10px;padding:9px 12px;font-weight:700;font-size:13px}
+.sipbd-rp-tab.active{background:#4f46a5;color:#fff;border-color:#4f46a5}
+.sipbd-rp-panel{display:none}.sipbd-rp-panel.active{display:block}
+.sipbd-rp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.sipbd-rp-stat{background:#f4f6fb;border:1px solid #e2e7f0;border-radius:12px;padding:10px;min-width:0}
+.sipbd-rp-stat b{display:block;font-size:20px;color:#332b78;margin-top:3px}
+.sipbd-rp-card{border:1px solid #e0e4ed;border-radius:12px;padding:11px;margin:9px 0;background:#fff}
+.sipbd-rp-card summary{cursor:pointer;font-weight:700;line-height:1.35;list-style:none;display:flex;gap:8px;align-items:flex-start}
+.sipbd-rp-card summary::-webkit-details-marker{display:none}.sipbd-rp-card summary:before{content:'＋';color:#5146a5;font-size:16px;flex:none}.sipbd-rp-card[open] summary:before{content:'−'}
+.sipbd-rp-tag{display:inline-block;font-size:11px;padding:3px 7px;border-radius:20px;background:#eef2ff;color:#3730a3;margin:3px 3px 3px 0}
+.sipbd-rp-field{font-size:13px;line-height:1.45;margin:9px 0;overflow-wrap:anywhere}.sipbd-rp-field strong{display:block;color:#475569;font-size:11px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px}
+.sipbd-rp-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.sipbd-rp-actions select{max-width:100%;min-width:160px;padding:8px;border:1px solid #cbd5e1;border-radius:8px}
+.sipbd-rp-filter{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:9px;margin:7px 0 10px;font-size:14px}
+.sipbd-rp-note{background:#fff8e8;border-left:4px solid #d69a24;padding:10px;border-radius:8px;font-size:12px;line-height:1.45}
+.sipbd-rp-tablebox{overflow:auto;max-height:62vh;border:1px solid #e5e7eb;border-radius:9px}
+.sipbd-rp-tablebox table{min-width:760px}
+@media(max-width:600px){#sipbdRaporArea{padding:12px!important}#sipbdRaporArea h2{font-size:19px}.sipbd-rp-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.sipbd-rp-stat{padding:8px 6px}.sipbd-rp-stat span{font-size:10px;line-height:1.2;display:block}.sipbd-rp-stat b{font-size:17px}.sipbd-rp-card{padding:9px}.sipbd-rp-field{font-size:12px}.sipbd-rp-tab{font-size:12px;padding:8px 10px}.sipbd-rp-tablebox{max-height:55vh}}
+
 </style>
 </head>
 <body>
@@ -1061,17 +1082,52 @@ wireProgram("PROTA");wireProgram("PROMES");
   const key=reportData.filter(r=>/^A\.1$|^A\.2$|^A\.3$|^D\./.test(clean(r[0])) && !clean(r[0]).includes(".skor"));
   return {fileName:file.name,reportTitle:clean(report[0]?.[0]),updated:clean(report[4]?.[9]||overall[3]?.[9]||priority[3]?.[9]),reportHeaders,reportData,key,overall:recommendations(overall),priority:recommendations(priority)};
  }
- function show(data){
-  const k=data.key;
-  const scores=k.slice(0,12).map(r=>`<div class="sipbd-rapor-kpi"><span class="sipbd-muted">${esc(r[0])} · ${esc(r[1]).split(" ").slice(0,5).join(" ")}</span><strong>${esc(r[3]||r[2]||"—")}</strong><span class="sipbd-muted">${esc(r[2]||"")}</span></div>`).join("");
-  const priorities=data.priority.map(r=>`<div class="sipbd-rapor-priority"><b>${esc(r[1])}</b><div class="sipbd-muted">Capaian: ${esc(r[2])} · Skor: ${esc(r[3])}</div><div><b>Akar masalah:</b> ${esc(r[4])} — ${esc(r[5])}</div><div><b>Kegiatan benahi:</b> ${esc(r[7])}</div></div>`).join("");
-  $("sipbdRaporPreview").innerHTML=`<div class="sipbd-rapor-section"><h3>Ringkasan Workbook</h3><p><b>${esc(data.reportTitle)}</b></p><p class="sipbd-muted">File: ${esc(data.fileName)}${data.updated?" · "+esc(data.updated):""}</p><div class="sipbd-rapor-summary"><div class="sipbd-rapor-kpi">Indikator terbaca<strong>${data.reportData.length}</strong></div><div class="sipbd-rapor-kpi">Rekomendasi keseluruhan<strong>${data.overall.length}</strong></div><div class="sipbd-rapor-kpi">Rekomendasi prioritas<strong>${data.priority.length}</strong></div></div></div>
-  <div class="sipbd-rapor-section"><h3>Indikator Utama Terpilih dari Laporan</h3><div class="sipbd-rapor-summary">${scores||'<p>Indikator utama tidak ditemukan.</p>'}</div></div>
-  <div class="sipbd-rapor-section"><h3>Rekomendasi Prioritas (sesuai workbook)</h3>${priorities||'<p class="sipbd-muted">Tidak ada rekomendasi prioritas.</p>'}</div>
-  <div class="sipbd-rapor-section"><h3>Seluruh Data Laporan Rapor</h3>${htmlTable(data.reportHeaders,data.reportData,100)}</div>
-  <div class="sipbd-rapor-section"><h3>Rekomendasi Keseluruhan</h3>${htmlTable(["No","Indikator Prioritas","Capaian","Skor","Akar Masalah 1","Akar Masalah 2","Penjelasan","Kegiatan Benahi","Inspirasi","Referensi","ARKAS"],data.overall,100)}</div>
-  <div class="sipbd-rapor-section"><h3>Rekomendasi Prioritas Lengkap</h3>${htmlTable(["No","Indikator Prioritas","Capaian","Skor","Akar Masalah 1","Akar Masalah 2","Penjelasan","Kegiatan Benahi","Inspirasi","Referensi","ARKAS"],data.priority,100)}</div>`;
+ let currentRaporData=null;
+ function safeLink(value){const u=clean(value);return /^https?:\/\//i.test(u)?u:""}
+ function sourceField(label,value){return `<div class="sipbd-rp-field"><strong>${esc(label)}</strong>${esc(clean(value)||"Belum tercantum pada sumber")}</div>`}
+ function makeAnalysis(r,i){
+  const root=[r[4],r[5]].filter(x=>clean(x)).join(" — ");
+  const explanation=clean(r[6]);
+  const benahi=clean(r[7]);
+  const inspiration=clean(r[8]);
+  // This first analysis layer organizes source evidence; it deliberately does not invent causes or numeric targets.
+  const need=explanation||root||"Perlu ditelaah bersama tim berdasarkan indikator dan bukti kondisi sekolah.";
+  const direction=benahi||inspiration||"Tentukan kegiatan perbaikan setelah memeriksa akar masalah.";
+  return `<details class="sipbd-rp-card" data-search="${esc([r[1],root,explanation,benahi,inspiration].join(" ").toLowerCase())}">
+   <summary><span><span class="sipbd-rp-tag">Prioritas ${esc(r[0]||i+1)}</span><br>${esc(r[1]||"Indikator tidak bernama")}</span></summary>
+   <div class="sipbd-rp-grid"><div class="sipbd-rp-stat"><span>Capaian</span><b style="font-size:15px">${esc(r[2]||"—")}</b></div><div class="sipbd-rp-stat"><span>Skor</span><b style="font-size:15px">${esc(r[3]||"—")}</b></div><div class="sipbd-rp-stat"><span>Nomor</span><b style="font-size:15px">${esc(r[0]||i+1)}</b></div></div>
+   ${sourceField("Akar masalah level 1",r[4])}${sourceField("Akar masalah level 2",r[5])}${sourceField("Penjelasan akar masalah (sumber)",r[6])}
+   <div class="sipbd-rp-note"><b>Analisis kebutuhan perbaikan</b><br>${esc(need)}<br><br><b>Arah kegiatan perbaikan</b><br>${esc(direction)}<br><small>Disusun dengan menata informasi dari sumber Rapor Pendidikan; perlu verifikasi kondisi nyata sekolah.</small></div>
+   ${sourceField("Kegiatan Benahi (sumber)",r[7])}${sourceField("Inspirasi kegiatan Benahi (sumber)",r[8])}
+   <div class="sipbd-rp-field"><strong>Referensi Benahi</strong>${safeLink(r[9])?`<a href="${esc(safeLink(r[9]))}" target="_blank" rel="noopener">Buka tautan referensi</a>`:"Tautan tidak tersedia atau format tidak dikenali"}</div>
+   ${sourceField("Kegiatan ARKAS (sumber)",r[10])}
+   <div class="sipbd-rp-actions"><label style="font-size:12px;font-weight:700" for="rp-plan-${i}">Pemetaan perencanaan</label><select id="rp-plan-${i}" data-plan-index="${i}"><option value="review">Belum diputuskan</option><option value="RKJP">Arah RKJP</option><option value="RKJM">Sasaran RKJM</option><option value="RKT">Usulan RKT</option><option value="none">Tidak dipilih saat ini</option></select></div>
+  </details>`;
  }
+ function renderCompact(data){
+  const summary=`<div class="sipbd-rp-grid"><div class="sipbd-rp-stat"><span>Indikator laporan</span><b>${data.reportData.length}</b></div><div class="sipbd-rp-stat"><span>Rekomendasi prioritas</span><b>${data.priority.length}</b></div><div class="sipbd-rp-stat"><span>Rekomendasi keseluruhan</span><b>${data.overall.length}</b></div></div>`;
+  const priorityCards=data.priority.map(makeAnalysis).join("")||'<p class="sipbd-muted">Tidak ada data prioritas.</p>';
+  const sourceTable=(rows,headers)=>`<div class="sipbd-rp-tablebox">${htmlTable(headers,rows,500)}</div>`;
+  const reportHead=data.reportHeaders;
+  const recHead=["No","Indikator Prioritas","Capaian","Skor","Akar Masalah 1","Akar Masalah 2","Penjelasan","Kegiatan Benahi","Inspirasi","Referensi","ARKAS"];
+  const keyScores=data.key.map(r=>`<div class="sipbd-rp-stat"><span>${esc(r[0])} · ${esc(r[1])}</span><b>${esc(r[3]||r[2]||"—")}</b><small>${esc(r[2]||"")}</small></div>`).join("");
+  $("sipbdRaporPreview").innerHTML=`<div class="sipbd-rp-note"><b>${esc(data.reportTitle||"Rapor Pendidikan")}</b><br>${esc(data.fileName)}${data.updated?" · Pembaruan: "+esc(data.updated):""}</div>
+   <nav class="sipbd-rp-tabs" aria-label="Bagian analisis Rapor Pendidikan"><button class="sipbd-rp-tab active" data-rptab="summary">Ringkasan</button><button class="sipbd-rp-tab" data-rptab="analysis">Analisis prioritas</button><button class="sipbd-rp-tab" data-rptab="source">Data sumber</button><button class="sipbd-rp-tab" data-rptab="mapping">Pemetaan program</button></nav>
+   <section class="sipbd-rp-panel active" data-rppanel="summary"><h3>Ringkasan Rapor Pendidikan</h3>${summary}<h4>Indikator utama yang terbaca</h4><div class="sipbd-rp-grid">${keyScores||'<p>Indikator utama tidak ditemukan.</p>'}</div><p class="sipbd-muted">Buka tab Analisis Prioritas untuk memeriksa setiap baris rekomendasi dari Sheet 2.2.</p></section>
+   <section class="sipbd-rp-panel" data-rppanel="analysis"><h3>Analisis seluruh rekomendasi prioritas</h3><p class="sipbd-muted">Setiap kartu mewakili satu baris sumber Sheet 2.2. Ketuk kartu untuk membuka rincian.</p><input class="sipbd-rp-filter" id="rpSearch" placeholder="Cari indikator, akar masalah, atau Benahi…"> <div id="rpPriorityCards">${priorityCards}</div></section>
+   <section class="sipbd-rp-panel" data-rppanel="source"><h3>Data sumber workbook</h3><details class="sipbd-rp-card"><summary>Sheet 2 — Laporan Rapor (${data.reportData.length} baris)</summary>${sourceTable(data.reportData,reportHead)}</details><details class="sipbd-rp-card"><summary>Sheet 2.1 — Rekomendasi Keseluruhan (${data.overall.length} baris)</summary>${sourceTable(data.overall,recHead)}</details><details class="sipbd-rp-card"><summary>Sheet 2.2 — Rekomendasi Prioritas (${data.priority.length} baris)</summary>${sourceTable(data.priority,recHead)}</details></section>
+   <section class="sipbd-rp-panel" data-rppanel="mapping"><h3>Pemetaan ke dokumen perencanaan</h3><div class="sipbd-rp-note">Pemetaan ini masih berupa keputusan awal di perangkat yang sedang digunakan. Belum disimpan ke database. RKT hanya memuat kegiatan yang dipilih untuk tahun berjalan; ARKAS mengikuti kebutuhan biaya kegiatan RKT.</div><div id="rpMappingSummary" class="sipbd-rp-grid"></div><button type="button" class="secondary" id="rpOpenAnalysis">Periksa semua rekomendasi</button></section>`;
+  document.querySelectorAll("[data-rptab]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-rptab]").forEach(b=>b.classList.toggle("active",b===btn));document.querySelectorAll("[data-rppanel]").forEach(p=>p.classList.toggle("active",p.dataset.rppanel===btn.dataset.rptab));}));
+  $("rpSearch")?.addEventListener("input",e=>{const q=e.target.value.toLowerCase();document.querySelectorAll("#rpPriorityCards .sipbd-rp-card").forEach(card=>card.classList.toggle("hidden",!card.dataset.search.includes(q)));});
+  document.querySelectorAll("[data-plan-index]").forEach(sel=>sel.addEventListener("change",updateMapping));
+  $("rpOpenAnalysis")?.addEventListener("click",()=>document.querySelector('[data-rptab="analysis"]')?.click());
+  updateMapping();
+ }
+ function updateMapping(){
+  const counts={RKJP:0,RKJM:0,RKT:0,review:0,none:0};document.querySelectorAll("[data-plan-index]").forEach(s=>counts[s.value]=(counts[s.value]||0)+1);
+  const box=$("rpMappingSummary");if(box)box.innerHTML=Object.entries(counts).map(([k,v])=>`<div class="sipbd-rp-stat"><span>${k==="review"?"Belum diputuskan":k==="none"?"Tidak dipilih":k}</span><b>${v}</b></div>`).join("");
+ }
+ function show(data){currentRaporData=data;renderCompact(data)}
  async function preview(){
   const file=$("sipbdRaporFile").files?.[0];if(!file){say("Pilih file Excel Rapor Pendidikan terlebih dahulu.","error");return}
   const btn=$("previewRaporButton");btn.disabled=true;btn.textContent="Membaca workbook...";
