@@ -236,8 +236,8 @@ function showMessage(id,message,type="info"){const box=el(id);if(!box)return;box
 function hideMessage(id){const box=el(id);if(box)box.classList.add("hidden")}
 function hideAllAreas(){["authArea","dashboardArea","assessmentArea","curriculumArea","protaArea","promesArea","sipbdArea"].forEach(id=>el(id)?.classList.add("hidden"))}
 function showAuth(){hideAllAreas();el("authArea").classList.remove("hidden")}
-function normalizedRole(){return String(currentProfile?.role||"").trim().toLocaleLowerCase("id-ID")}
-function canAccessSIPBD(){return ["kepala sekolah","bendahara"].includes(normalizedRole())}
+function normalizedRole(){return String(currentProfile?.role||"").trim().toLocaleLowerCase("id-ID").replace(/\s+/g,"_")}
+function canAccessSIPBD(){return ["kepala_sekolah","bendahara"].includes(normalizedRole())}
 function showDashboard(){hideAllAreas();el("dashboardArea").classList.remove("hidden");el("welcomeText").textContent="Selamat Datang, "+(currentProfile?.full_name||currentUser?.email||"Pengguna");el("roleText").textContent="Hak akses: "+(currentProfile?.role||"-");el("openSIPBDButton")?.classList.toggle("hidden",!canAccessSIPBD())}
 function showSIPBDArea(){if(!canAccessSIPBD()){alert("Modul SIPBD hanya dapat diakses Kepala Sekolah dan Bendahara.");showDashboard();return}hideAllAreas();el("sipbdArea").classList.remove("hidden");el("sipbdArea").scrollIntoView({behavior:"smooth",block:"start"})}
 function showAssessmentArea(){hideAllAreas();el("assessmentArea").classList.remove("hidden");loadAssessments()}
