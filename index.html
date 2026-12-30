@@ -277,14 +277,12 @@ footer{border-color:#e4e7f1}
 <div class="dashboard-grid">
 <button type="button" class="sipbd-feature" id="openSIPBDProfile"><div class="feature-mark">🏫</div><h4>Profil Sekolah</h4><p>Upload Dapodik, identitas, rekap dashboard, PTK, peserta didik, rombel, sarana-prasarana, dan bantuan.</p></button>
 <button type="button" class="sipbd-feature" id="openSIPBDRapor"><div class="feature-mark">📥</div><h4>Upload Rapor Pendidikan</h4><p>Impor workbook resmi, periksa indikator dan rekomendasi sebelum disimpan.</p></button>
-<div class="sipbd-feature"><div class="feature-mark">🔎</div><h4>Analisis Otomatis</h4><p>Indikator, capaian, akar masalah, dan rekomendasi berdasarkan data sumber.</p></div>
-<div class="sipbd-feature"><div class="feature-mark">🧭</div><h4>Benahi</h4><p>Pemilihan program perbaikan yang disetujui sekolah.</p></div>
+<button type="button" class="sipbd-feature" id="openSIPBDAnalysis"><div class="feature-mark">🔎</div><h4>Analisis Otomatis</h4><p>Indikator, capaian, akar masalah, dan rekomendasi berdasarkan data sumber.</p></button> <button type="button" class="sipbd-feature" id="openSIPBDBenahi"><div class="feature-mark">🧭</div><h4>Benahi</h4><p>Pemilihan program perbaikan yang disetujui sekolah.</p></button>
 <div class="sipbd-feature"><div class="feature-mark">🛤️</div><h4>RKJP 2026–2033</h4><p>Rencana kerja jangka panjang delapan tahun.</p></div>
 <div class="sipbd-feature"><div class="feature-mark">📆</div><h4>RKJM 2026–2028</h4><p>Rencana kerja jangka menengah tiga tahun.</p></div>
 <div class="sipbd-feature"><div class="feature-mark">📋</div><h4>RKT</h4><p>Rencana kerja tahunan dan prioritas pelaksanaan.</p></div>
 <div class="sipbd-feature"><div class="feature-mark">💰</div><h4>ARKAS</h4><p>Penganggaran dari kegiatan RKT yang membutuhkan biaya.</p></div>
-<div class="sipbd-feature"><div class="feature-mark">📑</div><h4>Laporan dan Dokumen PBD</h4><p>Dokumen perencanaan dan laporan sekolah.</p></div>
-<div class="sipbd-feature"><div class="feature-mark">⬇️</div><h4>Ekspor Excel</h4><p>Mengisi template Rapor Pendidikan asli tanpa membuat ulang workbook.</p></div>
+<button type="button" class="sipbd-feature" id="openSIPBDReport"><div class="feature-mark">📑</div><h4>Laporan dan Dokumen PBD</h4><p>Pratinjau dan cetak laporan berbasis data Rapor Pendidikan.</p></button> <button type="button" class="sipbd-feature" id="openSIPBDExcel"><div class="feature-mark">⬇️</div><h4>Ekspor Excel</h4><p>Unduh workbook sumber dengan lembar tambahan ringkasan SIPBD.</p></button>
 </div>
 <div class="actions" style="margin-top:16px"><button id="backSIPBDDashboard" class="secondary">Kembali ke Dashboard</button></div>
 </section>
@@ -1133,6 +1131,7 @@ wireProgram("PROTA");wireProgram("PROMES");
   return {fileName:file.name,reportTitle:clean(report[0]?.[0]),updated:clean(report[4]?.[9]||overall[3]?.[9]||priority[3]?.[9]),reportHeaders,reportData,key,overall:recommendations(overall),priority:recommendations(priority)};
  }
  let currentRaporData=null;
+ let currentRaporWorkbook=null;
  let savedRkjpGoals=[];
  let savedRkjmPrograms=[]; let savedRkjmPeriodLoaded="";
  function safeLink(value){const u=clean(value);return /^https?:\/\//i.test(u)?u:""}
@@ -1382,7 +1381,7 @@ wireProgram("PROTA");wireProgram("PROMES");
  async function preview(){
   const file=$("sipbdRaporFile").files?.[0];if(!file){say("Pilih file Excel Rapor Pendidikan terlebih dahulu.","error");return}
   const btn=$("previewRaporButton");btn.disabled=true;btn.textContent="Membaca workbook...";
-  try{const buffer=await file.arrayBuffer();const wb=XLSX.read(buffer,{type:"array"});const data=extract(wb,file);show(data);say("Workbook berhasil dibaca. Periksa kembali isi pratinjau dengan file sumber.","success");}
+  try{const buffer=await file.arrayBuffer();const wb=XLSX.read(buffer,{type:"array"});const data=extract(wb,file);currentRaporWorkbook=wb;show(data);say("Workbook berhasil dibaca. Periksa kembali isi pratinjau dengan file sumber.","success");}
   catch(e){$("sipbdRaporPreview").innerHTML="";say("Gagal membaca Rapor Pendidikan: "+(e.message||e),"error")}
   finally{btn.disabled=false;btn.textContent="Baca dan Tampilkan Pratinjau"}
  }
@@ -1390,6 +1389,17 @@ wireProgram("PROTA");wireProgram("PROMES");
  $("openSIPBDRapor")?.addEventListener("click",open);
  $("backSIPBDRaporHome")?.addEventListener("click",()=>{$("sipbdRaporArea")?.classList.add("hidden");$("sipbdHome")?.classList.remove("hidden")});
  $("previewRaporButton")?.addEventListener("click",preview);
+ function requireRapor(){if(!currentRaporData){alert("Baca file Rapor Pendidikan terlebih dahulu melalui menu Upload Rapor Pendidikan.");open();return false;}return true;}
+ function showRaporPanel(panel){if(!requireRapor())return;open();document.querySelector(`[data-rptab="${panel}"]`)?.click();$("sipbdRaporPreview")?.scrollIntoView({behavior:"smooth",block:"start"});}
+ $("openSIPBDAnalysis")?.addEventListener("click",()=>showRaporPanel("analysis"));
+ $("openSIPBDBenahi")?.addEventListener("click",()=>showRaporPanel("mapping"));
+ function reportHtml(){
+  const d=currentRaporData, school="SMA PGRI Citra Cikidang";
+  const rows=(d.priority||[]).map((r,i)=>`<tr><td>${esc(r[0]||i+1)}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc([r[4],r[5],r[6]].filter(Boolean).join(" — "))}</td><td>${esc(r[7]||r[8]||"Belum tercantum")}</td></tr>`).join("");
+  return `<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Laporan PBD</title><style>body{font:12pt Arial,sans-serif;color:#222;margin:25mm 20mm}h1,h2{text-align:center}h1{font-size:16pt}h2{font-size:13pt;margin-top:25px}p{line-height:1.5}table{width:100%;border-collapse:collapse;font-size:9pt;margin-top:12px}th,td{border:1px solid #555;padding:6px;vertical-align:top}th{background:#e9eef8}.meta{margin:22px 0}.note{font-size:10pt;color:#444}@media print{button{display:none}}</style></head><body><h1>LAPORAN PERENCANAAN BERBASIS DATA</h1><h2>${school}</h2><p class="meta"><b>Sumber:</b> ${esc(d.fileName)}<br><b>Judul laporan:</b> ${esc(d.reportTitle||"Rapor Pendidikan")}<br><b>Tanggal penyusunan:</b> ${new Date().toLocaleDateString("id-ID")}</p><h2>A. Ringkasan Data</h2><p>Workbook memuat ${d.reportData.length} baris data laporan, ${d.overall.length} rekomendasi keseluruhan, dan ${d.priority.length} rekomendasi prioritas. Ringkasan ini disusun dari data yang terbaca pada workbook sumber.</p><h2>B. Analisis dan Rekomendasi Prioritas</h2><table><thead><tr><th>No</th><th>Indikator</th><th>Capaian</th><th>Skor</th><th>Akar masalah / penjelasan sumber</th><th>Kegiatan Benahi sumber</th></tr></thead><tbody>${rows||'<tr><td colspan="6">Tidak ada rekomendasi prioritas yang terbaca.</td></tr>'}</tbody></table><h2>C. Catatan Tindak Lanjut</h2><p>Tim sekolah perlu memverifikasi akar masalah dengan kondisi nyata, menetapkan program Benahi, menyelaraskan sasaran ke RKJP dan RKJM, serta memilih kegiatan tahunan dalam RKT. Target dan anggaran ditetapkan melalui pembahasan warga sekolah.</p><p class="note">Dokumen ini merupakan laporan kerja awal berdasarkan data sumber. Dokumen belum menggantikan berita acara, pengesahan, atau dokumen resmi yang ditetapkan sekolah.</p><p style="margin-top:50px;text-align:right">Cikidang, ${new Date().toLocaleDateString("id-ID")}<br>Kepala Sekolah<br><br><br>(........................................)</p><button onclick="window.print()">Cetak / Simpan PDF</button></body></html>`;
+ }
+ $("openSIPBDReport")?.addEventListener("click",()=>{if(!requireRapor())return;const w=window.open("","_blank");if(!w){alert("Popup diblokir browser. Izinkan popup untuk membuka laporan.");return;}w.document.open();w.document.write(reportHtml());w.document.close();});
+ $("openSIPBDExcel")?.addEventListener("click",()=>{if(!requireRapor())return;if(!currentRaporWorkbook){alert("Workbook sumber belum tersedia. Unggah dan baca ulang file Rapor Pendidikan.");open();return;}try{const d=currentRaporData;const aoa=[["RINGKASAN SIPBD — PERENCANAAN BERBASIS DATA"],["Nama Sekolah","SMA PGRI Citra Cikidang"],["Nama File Sumber",d.fileName],["Judul Laporan",d.reportTitle],["Tanggal Ekspor",new Date().toLocaleString("id-ID")],[],["No","Indikator Prioritas","Capaian","Skor","Akar Masalah Level 1","Akar Masalah Level 2","Penjelasan Akar Masalah","Kegiatan Benahi","Inspirasi Kegiatan Benahi","Tautan Referensi","Kegiatan ARKAS"],...(d.priority||[])];const ws=XLSX.utils.aoa_to_sheet(aoa);ws["!cols"]=[{wch:8},{wch:38},{wch:20},{wch:12},{wch:30},{wch:30},{wch:48},{wch:45},{wch:45},{wch:45},{wch:40}];const name="Ringkasan SIPBD";if(currentRaporWorkbook.SheetNames.includes(name))delete currentRaporWorkbook.Sheets[name];XLSX.utils.book_append_sheet(currentRaporWorkbook,ws,name);const base=(d.fileName||"Rapor_Pendidikan").replace(/\.xlsx?$/i,"");XLSX.writeFile(currentRaporWorkbook,`${base}_SIPBD.xlsx`);alert("Ekspor berhasil. Lembar asli dipertahankan dan lembar Ringkasan SIPBD ditambahkan.");}catch(e){alert("Ekspor Excel gagal: "+(e?.message||e));}});
 })();
 </script>
 </body>
