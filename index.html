@@ -206,6 +206,19 @@ footer{border-color:#e4e7f1}
 .sipbd-rp-tablebox table{min-width:760px}
 @media(max-width:600px){#sipbdRaporArea{padding:12px!important}#sipbdRaporArea h2{font-size:19px}.sipbd-rp-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.sipbd-rp-stat{padding:8px 6px}.sipbd-rp-stat span{font-size:10px;line-height:1.2;display:block}.sipbd-rp-stat b{font-size:17px}.sipbd-rp-card{padding:9px}.sipbd-rp-field{font-size:12px}.sipbd-rp-tab{font-size:12px;padding:8px 10px}.sipbd-rp-tablebox{max-height:55vh}}
 
+
+/* Tahap 2: pemilihan program dan rancangan RKT yang ringkas */
+.sipbd-rp-program{border:1px solid #dfe4ee;border-radius:12px;padding:10px;margin:9px 0;background:#fff}
+.sipbd-rp-program-head{display:flex;gap:9px;align-items:flex-start}.sipbd-rp-program-head input{width:20px;height:20px;flex:none;margin-top:2px}
+.sipbd-rp-program-title{font-weight:750;font-size:13px;line-height:1.35}.sipbd-rp-program small{color:#64748b}
+.sipbd-rp-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.sipbd-rp-form label{display:block;font-size:11px;font-weight:700;color:#475569}.sipbd-rp-form input,.sipbd-rp-form select,.sipbd-rp-form textarea{width:100%;box-sizing:border-box;margin-top:4px;border:1px solid #cbd5e1;border-radius:8px;padding:8px;font:inherit;font-size:13px;background:#fff;color:#1f2937}
+.sipbd-rp-form .wide{grid-column:1/-1}.sipbd-rp-form textarea{min-height:58px;resize:vertical}
+.sipbd-rp-primary{border:0;border-radius:9px;background:#4338a5;color:white;font-weight:700;padding:10px 13px;margin:5px 5px 5px 0}
+.sipbd-rp-secondary{border:1px solid #cbd5e1;border-radius:9px;background:#f8fafc;color:#334155;font-weight:700;padding:10px 13px;margin:5px 5px 5px 0}
+.sipbd-rp-draft{border:1px solid #d7dce7;border-radius:10px;padding:10px;margin-top:12px;background:#f8fafc;font-size:13px}
+@media(max-width:600px){.sipbd-rp-form{grid-template-columns:1fr}.sipbd-rp-form .wide{grid-column:auto}.sipbd-rp-program{padding:9px}.sipbd-rp-program-title{font-size:12px}}
+
 </style>
 </head>
 <body>
@@ -1104,6 +1117,31 @@ wireProgram("PROTA");wireProgram("PROMES");
    <div class="sipbd-rp-actions"><label style="font-size:12px;font-weight:700" for="rp-plan-${i}">Pemetaan perencanaan</label><select id="rp-plan-${i}" data-plan-index="${i}"><option value="review">Belum diputuskan</option><option value="RKJP">Arah RKJP</option><option value="RKJM">Sasaran RKJM</option><option value="RKT">Usulan RKT</option><option value="none">Tidak dipilih saat ini</option></select></div>
   </details>`;
  }
+ function renderRktPrograms(data){
+  const host=$("rpRktPrograms");if(!host)return;
+  host.innerHTML=data.priority.map((r,i)=>{
+   const title=clean(r[1])||"Indikator prioritas tanpa nama";
+   const activity=clean(r[7])||clean(r[8])||"";
+   const root=[clean(r[4]),clean(r[5])].filter(Boolean).join(" — ");
+   return `<details class="sipbd-rp-program"><summary class="sipbd-rp-program-head"><input type="checkbox" data-rkt-check="${i}" aria-label="Pilih rekomendasi ${i+1}"><span><span class="sipbd-rp-tag">Prioritas ${esc(r[0]||i+1)}</span><span class="sipbd-rp-program-title">${esc(title)}</span><br><small>${esc(root||"Akar masalah belum diisi")}</small></span></summary>
+    <div class="sipbd-rp-form">
+     <label class="wide">Usulan kegiatan<textarea data-rkt-field="activity" data-rkt-index="${i}">${esc(activity)}</textarea></label>
+     <label>Indikator keberhasilan<input data-rkt-field="indicator" data-rkt-index="${i}" placeholder="Isi indikator yang dapat diukur"></label>
+     <label>Target capaian<input data-rkt-field="target" data-rkt-index="${i}" placeholder="Isi target realistis"></label>
+     <label>Waktu pelaksanaan<input data-rkt-field="schedule" data-rkt-index="${i}" placeholder="Contoh: Juli–September"></label>
+     <label>Penanggung jawab<input data-rkt-field="pic" data-rkt-index="${i}" placeholder="Tim / penanggung jawab"></label>
+     <label>Kebutuhan anggaran<select data-rkt-field="budget" data-rkt-index="${i}"><option value="Belum ditentukan">Belum ditentukan</option><option value="Ya">Ya</option><option value="Tidak">Tidak</option></select></label>
+     <label>Estimasi biaya (Rp)<input data-rkt-field="cost" data-rkt-index="${i}" inputmode="numeric" placeholder="Isi jika diperlukan"></label>
+    </div></details>`;
+  }).join("")||'<p class="sipbd-muted">Tidak ada rekomendasi prioritas.</p>';
+ }
+ function buildRktDraft(){
+  const host=$("rpRktPrograms"),out=$("rpRktDraft");if(!host||!out)return;
+  const selected=[...host.querySelectorAll("[data-rkt-check]:checked")];
+  if(!selected.length){out.innerHTML="Belum ada kegiatan dipilih. Centang minimal satu rekomendasi.";return}
+  const items=selected.map(ch=>{const i=ch.dataset.rktCheck;const get=k=>host.querySelector(`[data-rkt-field="${k}"][data-rkt-index="${i}"]`)?.value?.trim()||"Belum ditetapkan";const r=currentRaporData?.priority?.[Number(i)]||[];return {no:r[0]||String(Number(i)+1),indicator:r[1]||"—",root:[r[4],r[5]].filter(Boolean).join(" — ")||"—",activity:get("activity"),success:get("indicator"),target:get("target"),schedule:get("schedule"),pic:get("pic"),budget:get("budget"),cost:get("cost")}});
+  out.innerHTML=`<h4>Pratinjau usulan RKT — ${items.length} kegiatan</h4><div class="sipbd-rp-tablebox"><table class="sipbd-table sipbd-rapor-table"><thead><tr><th>No</th><th>Indikator / akar masalah</th><th>Kegiatan</th><th>Indikator keberhasilan & target</th><th>Waktu</th><th>Penanggung jawab</th><th>Anggaran</th></tr></thead><tbody>${items.map(x=>`<tr><td>${esc(x.no)}</td><td>${esc(x.indicator)}<br><small>${esc(x.root)}</small></td><td>${esc(x.activity)}</td><td>${esc(x.success)}<br>${esc(x.target)}</td><td>${esc(x.schedule)}</td><td>${esc(x.pic)}</td><td>${esc(x.budget)}<br>${esc(x.cost)}</td></tr>`).join("")}</tbody></table></div><p><b>Catatan:</b> Ini masih rancangan awal. Periksa kesesuaian kegiatan, indikator, target, waktu, dan anggaran sebelum disahkan.</p>`;
+ }
  function renderCompact(data){
   const summary=`<div class="sipbd-rp-grid"><div class="sipbd-rp-stat"><span>Indikator laporan</span><b>${data.reportData.length}</b></div><div class="sipbd-rp-stat"><span>Rekomendasi prioritas</span><b>${data.priority.length}</b></div><div class="sipbd-rp-stat"><span>Rekomendasi keseluruhan</span><b>${data.overall.length}</b></div></div>`;
   const priorityCards=data.priority.map(makeAnalysis).join("")||'<p class="sipbd-muted">Tidak ada data prioritas.</p>';
@@ -1112,15 +1150,19 @@ wireProgram("PROTA");wireProgram("PROMES");
   const recHead=["No","Indikator Prioritas","Capaian","Skor","Akar Masalah 1","Akar Masalah 2","Penjelasan","Kegiatan Benahi","Inspirasi","Referensi","ARKAS"];
   const keyScores=data.key.map(r=>`<div class="sipbd-rp-stat"><span>${esc(r[0])} · ${esc(r[1])}</span><b>${esc(r[3]||r[2]||"—")}</b><small>${esc(r[2]||"")}</small></div>`).join("");
   $("sipbdRaporPreview").innerHTML=`<div class="sipbd-rp-note"><b>${esc(data.reportTitle||"Rapor Pendidikan")}</b><br>${esc(data.fileName)}${data.updated?" · Pembaruan: "+esc(data.updated):""}</div>
-   <nav class="sipbd-rp-tabs" aria-label="Bagian analisis Rapor Pendidikan"><button class="sipbd-rp-tab active" data-rptab="summary">Ringkasan</button><button class="sipbd-rp-tab" data-rptab="analysis">Analisis prioritas</button><button class="sipbd-rp-tab" data-rptab="source">Data sumber</button><button class="sipbd-rp-tab" data-rptab="mapping">Pemetaan program</button></nav>
+   <nav class="sipbd-rp-tabs" aria-label="Bagian analisis Rapor Pendidikan"><button class="sipbd-rp-tab active" data-rptab="summary">Ringkasan</button><button class="sipbd-rp-tab" data-rptab="analysis">Analisis prioritas</button><button class="sipbd-rp-tab" data-rptab="source">Data sumber</button><button class="sipbd-rp-tab" data-rptab="mapping">Pemetaan program</button><button class="sipbd-rp-tab" data-rptab="rkt">Susun RKT</button></nav>
    <section class="sipbd-rp-panel active" data-rppanel="summary"><h3>Ringkasan Rapor Pendidikan</h3>${summary}<h4>Indikator utama yang terbaca</h4><div class="sipbd-rp-grid">${keyScores||'<p>Indikator utama tidak ditemukan.</p>'}</div><p class="sipbd-muted">Buka tab Analisis Prioritas untuk memeriksa setiap baris rekomendasi dari Sheet 2.2.</p></section>
    <section class="sipbd-rp-panel" data-rppanel="analysis"><h3>Analisis seluruh rekomendasi prioritas</h3><p class="sipbd-muted">Setiap kartu mewakili satu baris sumber Sheet 2.2. Ketuk kartu untuk membuka rincian.</p><input class="sipbd-rp-filter" id="rpSearch" placeholder="Cari indikator, akar masalah, atau Benahi…"> <div id="rpPriorityCards">${priorityCards}</div></section>
    <section class="sipbd-rp-panel" data-rppanel="source"><h3>Data sumber workbook</h3><details class="sipbd-rp-card"><summary>Sheet 2 — Laporan Rapor (${data.reportData.length} baris)</summary>${sourceTable(data.reportData,reportHead)}</details><details class="sipbd-rp-card"><summary>Sheet 2.1 — Rekomendasi Keseluruhan (${data.overall.length} baris)</summary>${sourceTable(data.overall,recHead)}</details><details class="sipbd-rp-card"><summary>Sheet 2.2 — Rekomendasi Prioritas (${data.priority.length} baris)</summary>${sourceTable(data.priority,recHead)}</details></section>
-   <section class="sipbd-rp-panel" data-rppanel="mapping"><h3>Pemetaan ke dokumen perencanaan</h3><div class="sipbd-rp-note">Pemetaan ini masih berupa keputusan awal di perangkat yang sedang digunakan. Belum disimpan ke database. RKT hanya memuat kegiatan yang dipilih untuk tahun berjalan; ARKAS mengikuti kebutuhan biaya kegiatan RKT.</div><div id="rpMappingSummary" class="sipbd-rp-grid"></div><button type="button" class="secondary" id="rpOpenAnalysis">Periksa semua rekomendasi</button></section>`;
+   <section class="sipbd-rp-panel" data-rppanel="mapping"><h3>Pemetaan ke dokumen perencanaan</h3><div class="sipbd-rp-note">Pemetaan ini adalah keputusan awal. Rekomendasi yang saling berkaitan dapat disatukan menjadi program, tetapi sumbernya tetap dicatat. RKT hanya memuat kegiatan yang dipilih untuk tahun berjalan.</div><div id="rpMappingSummary" class="sipbd-rp-grid"></div><button type="button" class="secondary" id="rpOpenAnalysis">Periksa semua rekomendasi</button></section>
+   <section class="sipbd-rp-panel" data-rppanel="rkt"><h3>Pemilihan kegiatan RKT</h3><div class="sipbd-rp-note">Centang rekomendasi yang akan ditindaklanjuti pada tahun berjalan. Nama kegiatan diambil dari kolom Kegiatan Benahi sebagai usulan awal dan dapat disunting. Target, jadwal, penanggung jawab, dan kebutuhan biaya harus ditetapkan oleh tim sekolah berdasarkan kondisi nyata.</div><div id="rpRktPrograms"></div><button type="button" class="sipbd-rp-primary" id="rpBuildRkt">Buat pratinjau RKT</button><button type="button" class="sipbd-rp-secondary" id="rpPrintRkt">Cetak / Simpan PDF</button><div id="rpRktDraft" class="sipbd-rp-draft">Belum ada pratinjau. Pilih kegiatan terlebih dahulu.</div><p class="sipbd-muted">Tahap ini masih pratinjau di browser dan belum menyimpan keputusan ke Supabase.</p></section>`;
   document.querySelectorAll("[data-rptab]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-rptab]").forEach(b=>b.classList.toggle("active",b===btn));document.querySelectorAll("[data-rppanel]").forEach(p=>p.classList.toggle("active",p.dataset.rppanel===btn.dataset.rptab));}));
   $("rpSearch")?.addEventListener("input",e=>{const q=e.target.value.toLowerCase();document.querySelectorAll("#rpPriorityCards .sipbd-rp-card").forEach(card=>card.classList.toggle("hidden",!card.dataset.search.includes(q)));});
   document.querySelectorAll("[data-plan-index]").forEach(sel=>sel.addEventListener("change",updateMapping));
   $("rpOpenAnalysis")?.addEventListener("click",()=>document.querySelector('[data-rptab="analysis"]')?.click());
+  renderRktPrograms(data);
+  $("rpBuildRkt")?.addEventListener("click",buildRktDraft);
+  $("rpPrintRkt")?.addEventListener("click",()=>{buildRktDraft();const draft=$("rpRktDraft");if(!draft||draft.textContent.includes("Belum ada kegiatan dipilih"))return;const w=window.open("","_blank");if(!w){alert("Izinkan pop-up untuk mencetak pratinjau RKT.");return}w.document.write(`<html><head><title>Pratinjau RKT PBD</title><style>body{font:12px Arial;padding:20px;color:#111}h2{text-align:center}table{width:100%;border-collapse:collapse}th,td{border:1px solid #777;padding:6px;vertical-align:top}th{background:#eee}small{font-size:10px}</style></head><body><h2>RANCANGAN RENCANA KERJA TAHUNAN</h2><p>Sumber: Rapor Pendidikan — Sheet 2.2 Rekomendasi Prioritas</p>${draft.innerHTML}</body></html>`);w.document.close();w.focus();w.print()});
   updateMapping();
  }
  function updateMapping(){
