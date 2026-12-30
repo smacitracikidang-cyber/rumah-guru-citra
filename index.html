@@ -1252,9 +1252,10 @@ wireProgram("PROTA");wireProgram("PROMES");
    if(!currentUser?.id)throw new Error("Sesi login tidak ditemukan. Silakan login kembali.");
    const year=$("rpRktYear")?.value.trim();if(!year)throw new Error("Tahun pelajaran wajib diisi.");
    const profileId=await getRktSchoolProfileId();if(button){button.disabled=true;button.textContent="Memuat...";}
-   const q=await client.from("sipbd_rkt_plans").select("selected_items,updated_at,source_file_name").eq("school_profile_id",profileId).eq("planning_year",year).maybeSingle();
+   const q=await client.from("sipbd_rkt_plans").select("selected_items,updated_at,source_file_name,source_updated_at,source_data").eq("school_profile_id",profileId).eq("planning_year",year).maybeSingle();
    if(q.error)throw q.error;if(!q.data)throw new Error("Belum ada RKT tersimpan untuk tahun pelajaran "+year+".");
-   currentRaporData={fileName:q.data.source_file_name||"",updated:q.data.source_updated_at||"",reportTitle:q.data.source_data?.report_title||"",priority:q.data.source_data?.priority||[]};
+   const savedSource=typeof q.data.source_data==="string"?(()=>{try{return JSON.parse(q.data.source_data)}catch(_){return {}}})():(q.data.source_data||{});
+   currentRaporData={fileName:q.data.source_file_name||"",updated:q.data.source_updated_at||"",reportTitle:savedSource.report_title||"",priority:Array.isArray(savedSource.priority)?savedSource.priority:[]};
    if(!currentRaporData.priority.length)throw new Error("Data rekomendasi sumber pada RKT tersimpan tidak lengkap.");
    renderRktPrograms(currentRaporData);
    const host=$("rpRktPrograms");
