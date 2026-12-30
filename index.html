@@ -1280,28 +1280,32 @@ wireProgram("PROTA");wireProgram("PROMES");
  }
  function renderRktPrograms(data){
   const host=$("rpRktPrograms");if(!host)return;
+  const defaultActivity=(r)=>clean(r[7])||clean(r[8])||`Pelaksanaan program tindak lanjut untuk meningkatkan capaian indikator ${clean(r[1])||"prioritas sekolah"} melalui perencanaan, pelaksanaan, pendampingan, dan evaluasi.`;
+  const defaultIndicator=(r)=>`Persentase keterlaksanaan kegiatan dan peningkatan capaian pada indikator ${clean(r[1])||"prioritas sekolah"}.`;
+  const defaultTarget=()=>`Kegiatan terlaksana 100%; hasil evaluasi menunjukkan peningkatan dibandingkan kondisi awal.`;
   host.innerHTML=data.priority.map((r,i)=>{
    const title=clean(r[1])||"Indikator prioritas tanpa nama";
-   const activity=clean(r[7])||clean(r[8])||"";
+   const activity=defaultActivity(r);
    const root=[clean(r[4]),clean(r[5])].filter(Boolean).join(" — ");
    return `<details class="sipbd-rp-program"><summary class="sipbd-rp-program-head"><input type="checkbox" data-rkt-check="${i}" aria-label="Pilih rekomendasi ${i+1}"><span><span class="sipbd-rp-tag">Prioritas ${esc(r[0]||i+1)}</span><span class="sipbd-rp-program-title">${esc(title)}</span><br><small>${esc(root||"Akar masalah belum diisi")}</small></span></summary>
     <div class="sipbd-rp-form">
      <label class="wide">Usulan kegiatan<textarea data-rkt-field="activity" data-rkt-index="${i}">${esc(activity)}</textarea></label>
      <label class="wide">Program induk dari RKJM<select data-rkt-field="rkjm_program" data-rkt-index="${i}"><option value="">-- Pilih program RKJM (opsional) --</option>${savedRkjmPrograms.map((g,j)=>`<option value="${j}">${esc(g.program||g.goal||("Program "+(j+1)))}</option>`).join("")}</select></label>
-     <label>Indikator keberhasilan<input data-rkt-field="indicator" data-rkt-index="${i}" placeholder="Isi indikator yang dapat diukur"></label>
-     <label>Target capaian<input data-rkt-field="target" data-rkt-index="${i}" placeholder="Isi target realistis"></label>
-     <label>Waktu pelaksanaan<input data-rkt-field="schedule" data-rkt-index="${i}" placeholder="Contoh: Juli–September"></label>
-     <label>Penanggung jawab<input data-rkt-field="pic" data-rkt-index="${i}" placeholder="Tim / penanggung jawab"></label>
-     <label>Kebutuhan anggaran<select data-rkt-field="budget" data-rkt-index="${i}"><option value="Belum ditentukan">Belum ditentukan</option><option value="Ya">Ya</option><option value="Tidak">Tidak</option></select></label>
-     <label>Volume<input type="number" min="0" step="0.01" data-rkt-field="volume" data-rkt-index="${i}" placeholder="Contoh: 2"></label>
-     <label>Satuan<input data-rkt-field="unit" data-rkt-index="${i}" placeholder="paket, unit, orang"></label>
-     <label>Harga satuan (Rp)<input type="number" min="0" step="1" inputmode="numeric" data-rkt-field="unit_price" data-rkt-index="${i}" placeholder="Isi estimasi harga"></label>
-     <label>Sumber dana<select data-rkt-field="fund" data-rkt-index="${i}"><option value="Belum ditentukan">Belum ditentukan</option><option value="BOSP Reguler">BOSP Reguler</option><option value="BOSP Kinerja">BOSP Kinerja</option><option value="Bantuan lain">Bantuan lain</option><option value="Komite / partisipasi sah">Komite / partisipasi sah</option></select></label>
-     <label>Estimasi biaya total (Rp)<input data-rkt-field="cost" data-rkt-index="${i}" inputmode="numeric" placeholder="Terhitung otomatis atau isi perkiraan"></label>
+     <label>Indikator keberhasilan<input data-rkt-field="indicator" data-rkt-index="${i}" value="${esc(defaultIndicator(r))}"></label>
+     <label>Target capaian<input data-rkt-field="target" data-rkt-index="${i}" value="${esc(defaultTarget())}"></label>
+     <label>Waktu pelaksanaan<input data-rkt-field="schedule" data-rkt-index="${i}" value="Juli ${new Date().getFullYear()} – Juni ${new Date().getFullYear()+1}"></label>
+     <label>Penanggung jawab<input data-rkt-field="pic" data-rkt-index="${i}" value="Kepala sekolah dan tim terkait"></label>
+     <label>Kebutuhan anggaran<select data-rkt-field="budget" data-rkt-index="${i}"><option value="Ya" selected>Ya — perlu dihitung</option><option value="Tidak">Tidak</option></select></label>
+     <label>Volume<input type="number" min="0" step="0.01" data-rkt-field="volume" data-rkt-index="${i}" value="1"></label>
+     <label>Satuan<input data-rkt-field="unit" data-rkt-index="${i}" value="paket"></label>
+     <label>Harga satuan (Rp)<input type="number" min="0" step="1" inputmode="numeric" data-rkt-field="unit_price" data-rkt-index="${i}" value="0"><small>Nilai 0 adalah penanda harga belum diverifikasi; isi berdasarkan survei/standar harga.</small></label>
+     <label>Sumber dana<select data-rkt-field="fund" data-rkt-index="${i}"><option value="BOSP Reguler" selected>BOSP Reguler (usulan)</option><option value="BOSP Kinerja">BOSP Kinerja (jika memenuhi syarat)</option><option value="Bantuan lain">Bantuan lain</option><option value="Komite / partisipasi sah">Komite / partisipasi sah</option></select></label>
+     <label>Estimasi biaya total (Rp)<input type="number" min="0" data-rkt-field="cost" data-rkt-index="${i}" value="0" readonly></label>
     </div></details>`;
   }).join("")||'<p class="sipbd-muted">Tidak ada rekomendasi prioritas.</p>';
-  host.querySelectorAll('[data-rkt-field="volume"],[data-rkt-field="unit_price"]').forEach(el=>el.addEventListener("input",()=>{const i=el.dataset.rktIndex;const v=Number(host.querySelector(`[data-rkt-field="volume"][data-rkt-index="${i}"]`)?.value||0),p=Number(host.querySelector(`[data-rkt-field="unit_price"][data-rkt-index="${i}"]`)?.value||0),cost=host.querySelector(`[data-rkt-field="cost"][data-rkt-index="${i}"]`);if(cost&&v>0&&p>0)cost.value=String(v*p);}));
+  host.querySelectorAll('[data-rkt-field="volume"],[data-rkt-field="unit_price"]').forEach(el=>el.addEventListener("input",()=>{const i=el.dataset.rktIndex;const v=Number(host.querySelector(`[data-rkt-field="volume"][data-rkt-index="${i}"]`)?.value||0),p=Number(host.querySelector(`[data-rkt-field="unit_price"][data-rkt-index="${i}"]`)?.value||0),cost=host.querySelector(`[data-rkt-field="cost"][data-rkt-index="${i}"]`);if(cost)cost.value=String(v*p);}));
  }
+
  function buildRktDraft(){
   const host=$("rpRktPrograms"),out=$("rpRktDraft");if(!host||!out)return;
   const selected=[...host.querySelectorAll("[data-rkt-check]:checked")];
@@ -1612,7 +1616,7 @@ wireProgram("PROTA");wireProgram("PROMES");
    const linked=(q.data.selected_items||[]).find(x=>x.rkjm_period);if(linked){$("rpRktRkjmPeriod").value=linked.rkjm_period;await loadRkjmProgramsForRkt();}
    host.querySelectorAll("[data-rkt-check]").forEach(ch=>{ch.checked=false;});
    host.querySelectorAll("[data-rkt-field]").forEach(f=>{if(f.tagName==="SELECT")f.selectedIndex=0;else f.value="";});
-   (q.data.selected_items||[]).forEach(item=>{const i=Number(item.source_index);const check=host.querySelector(`[data-rkt-check="${i}"]`);if(!check)return;check.checked=true;for(const [key,val] of Object.entries({activity:item.activity,rkjm_program:item.rkjm_program_index==null?"":String(item.rkjm_program_index),indicator:item.success,target:item.target,schedule:item.schedule,pic:item.pic,budget:item.budget,cost:item.cost,volume:item.volume,unit:item.unit,unit_price:item.unit_price,fund:item.fund})){const field=host.querySelector(`[data-rkt-field="${key}"][data-rkt-index="${i}"]`);if(field&&val!=null)field.value=val;}});
+   (q.data.selected_items||[]).forEach(item=>{const i=Number(item.source_index);const check=host.querySelector(`[data-rkt-check="${i}"]`);if(!check)return;check.checked=true;for(const [key,val] of Object.entries({activity:item.activity,rkjm_program:item.rkjm_program_index==null?"":String(item.rkjm_program_index),indicator:item.success,target:item.target,schedule:item.schedule,pic:item.pic,budget:item.budget,cost:item.cost,volume:item.volume,unit:item.unit,unit_price:item.unit_price,fund:item.fund})){const field=host.querySelector(`[data-rkt-field="${key}"][data-rkt-index="${i}"]`);if(field&&val!=null&&String(val)!=="")field.value=val;}});
    buildRktDraft();if(msg){msg.textContent="RKT tahun pelajaran "+year+" berhasil dimuat. Terakhir diperbarui: "+new Date(q.data.updated_at).toLocaleString("id-ID");msg.className="sipbd-rp-note";}
   }catch(e){if(msg){msg.textContent="Gagal memuat RKT: "+(e?.message||e);msg.className="sipbd-rp-note";}else alert("Gagal memuat RKT: "+(e?.message||e));}
   finally{if(button){button.disabled=false;button.textContent="Muat RKT";}}
