@@ -408,7 +408,7 @@ footer{border-color:#e4e7f1}
 <button type="button" class="sipbd-feature sipbd-feature-rkt" id="openSIPBDRkt"><div class="feature-mark">📋</div><h4>RKT</h4><p>Rencana kerja tahunan dan prioritas pelaksanaan.</p><small>Buka ruang RKT →</small></button>
 <button type="button" class="sipbd-feature sipbd-feature-arkas" id="openSIPBDArkas"><div class="feature-mark">💰</div><h4>ARKAS</h4><p>Penganggaran dari kegiatan RKT yang membutuhkan biaya.</p><small>Buka ruang anggaran →</small></button>
 <button type="button" class="sipbd-feature sipbd-feature-report" id="openSIPBDReport"><div class="feature-mark">📑</div><h4>Laporan dan Dokumen PBD</h4><p>Rekap dokumen perencanaan, pelaksanaan, dan anggaran sekolah.</p><small>Buka laporan PBD →</small></button>
-<div class="sipbd-feature"><div class="feature-mark">⬇️</div><h4>Ekspor Excel</h4><p>Mengisi template Rapor Pendidikan asli tanpa membuat ulang workbook.</p></div>
+<button type="button" class="sipbd-feature sipbd-feature-export" id="openSIPBDExport"><div class="feature-mark">⬇️</div><h4>Ekspor Excel</h4><p>Isi otomatis Lembar Kerja RKT dan Lembar Kerja ARKAS dari data tersimpan.</p><small>Buka ekspor Excel →</small></button>
 </div>
 <div class="actions" style="margin-top:16px"><button id="backSIPBDDashboard" class="secondary">Kembali ke Dashboard</button></div>
 </section>
@@ -444,6 +444,13 @@ footer{border-color:#e4e7f1}
   <div id="sipbdReportPreview" class="sipbd-rp-draft">Belum ada data laporan.</div>
   <p class="sipbd-muted">Catatan: laporan ini merupakan rekap dari dokumen yang sudah tersimpan. Rancangan ARKAS pada tahap ini dibaca dari browser/perangkat tempat rancangan disimpan. Periksa dan sahkan isi dokumen melalui rapat sekolah sebelum digunakan sebagai dokumen resmi.</p>
  </section>
+<section class="card full hidden sipbd-workspace sipbd-export-workspace" id="sipbdExportWorkspace">
+ <div class="sipbd-workspace-head"><div><span class="sipbd-workspace-kicker">RUANG KERJA SIPBD</span><h2>⬇️ Ekspor Excel RKT dan ARKAS</h2><p>Data diambil otomatis dari RKT tersimpan dan rancangan ARKAS.</p></div><button type="button" class="sipbd-workspace-back" id="backFromSIPBDExport">← Menu SIPBD</button></div>
+ <div class="sipbd-arkas-toolbar"><label>Tahun pelajaran<input id="sipbdExportYear" value="2026/2027" placeholder="2026/2027"></label><button type="button" class="sipbd-rp-primary" id="sipbdExportLoad">↻ Muat data RKT dan ARKAS</button><button type="button" class="sipbd-rp-secondary" id="sipbdExportDownload" disabled>⬇️ Unduh Excel (.xlsx)</button></div>
+ <div id="sipbdExportMessage" class="sipbd-rp-note">Muat data terlebih dahulu. Sistem akan mengisi dua lembar kerja secara otomatis.</div>
+ <div id="sipbdExportPreview" class="sipbd-rp-draft">Belum ada data yang dimuat.</div>
+ <p class="sipbd-muted">File Excel berisi dua sheet: Lembar Kerja RKT dan Lembar Kerja ARKAS. Periksa kembali data dan angka sebelum digunakan sebagai dokumen perencanaan resmi.</p>
+</section>
 <section class="card full hidden sipbd-workspace sipbd-arkas-workspace" id="sipbdArkasWorkspace">
  <div class="sipbd-workspace-head"><div><span class="sipbd-workspace-kicker">RUANG KERJA SIPBD</span><h2>💰 ARKAS — Rancangan Anggaran</h2><p>Susun kebutuhan anggaran berdasarkan kegiatan RKT yang telah dipilih.</p></div><button type="button" class="sipbd-workspace-back" id="backFromSIPBDArkas">← Menu SIPBD</button></div>
  <div class="sipbd-arkas-toolbar">
@@ -1308,21 +1315,21 @@ wireProgram("PROTA");wireProgram("PROMES");
  }
  function openSIPBDWorkspace(kind){
   const panels={analysis:"analysis",benahi:"benahi",rkjp:"rkjp",rkjm:"rkjm",rkt:"rkt",arkas:"arkas",report:"report"};
-  const ids={analysis:"sipbdAnalysisWorkspace",benahi:"sipbdBenahiWorkspace",rkjp:"sipbdRkjpWorkspace",rkjm:"sipbdRkjmWorkspace",rkt:"sipbdRktWorkspace",arkas:"sipbdArkasWorkspace",report:"sipbdReportWorkspace"};
-  const panel=(kind==="arkas"||kind==="report")?$(ids[kind]):document.querySelector(`[data-rppanel="${panels[kind]}"]`);
+  const ids={analysis:"sipbdAnalysisWorkspace",benahi:"sipbdBenahiWorkspace",rkjp:"sipbdRkjpWorkspace",rkjm:"sipbdRkjmWorkspace",rkt:"sipbdRktWorkspace",arkas:"sipbdArkasWorkspace",report:"sipbdReportWorkspace",export:"sipbdExportWorkspace"};
+  const panel=(kind==="arkas"||kind==="report"||kind==="export")?$(ids[kind]):document.querySelector(`[data-rppanel="${panels[kind]}"]`);
   if(!panel){
    alert("Data Rapor Pendidikan belum dibaca. Silakan buka Upload Rapor Pendidikan dan baca workbook sumber terlebih dahulu.");
-   ["sipbdHome","sipbdAnalysisWorkspace","sipbdBenahiWorkspace","sipbdRkjpWorkspace","sipbdRkjmWorkspace","sipbdRktWorkspace","sipbdArkasWorkspace","sipbdReportWorkspace"].forEach(id=>$(id)?.classList.add("hidden"));
+   ["sipbdHome","sipbdAnalysisWorkspace","sipbdBenahiWorkspace","sipbdRkjpWorkspace","sipbdRkjmWorkspace","sipbdRktWorkspace","sipbdArkasWorkspace","sipbdReportWorkspace","sipbdExportWorkspace"].forEach(id=>$(id)?.classList.add("hidden"));
    $("sipbdRaporArea")?.classList.remove("hidden");
    $("sipbdRaporArea")?.scrollIntoView({behavior:"smooth",block:"start"});return;
   }
   mountSIPBDWorkspaces();
-  ["sipbdHome","sipbdRaporArea","sipbdProfileArea","sipbdAnalysisWorkspace","sipbdBenahiWorkspace","sipbdRkjpWorkspace","sipbdRkjmWorkspace","sipbdRktWorkspace","sipbdArkasWorkspace","sipbdReportWorkspace"].forEach(id=>$(id)?.classList.add("hidden"));
+  ["sipbdHome","sipbdRaporArea","sipbdProfileArea","sipbdAnalysisWorkspace","sipbdBenahiWorkspace","sipbdRkjpWorkspace","sipbdRkjmWorkspace","sipbdRktWorkspace","sipbdArkasWorkspace","sipbdReportWorkspace","sipbdExportWorkspace"].forEach(id=>$(id)?.classList.add("hidden"));
   $(ids[kind])?.classList.remove("hidden");
   $(ids[kind])?.scrollIntoView({behavior:"smooth",block:"start"});
  }
  function backToSIPBDHome(){
-  ["sipbdRaporArea","sipbdProfileArea","sipbdAnalysisWorkspace","sipbdBenahiWorkspace","sipbdRkjpWorkspace","sipbdRkjmWorkspace","sipbdRktWorkspace","sipbdArkasWorkspace","sipbdReportWorkspace"].forEach(id=>$(id)?.classList.add("hidden"));
+  ["sipbdRaporArea","sipbdProfileArea","sipbdAnalysisWorkspace","sipbdBenahiWorkspace","sipbdRkjpWorkspace","sipbdRkjmWorkspace","sipbdRktWorkspace","sipbdArkasWorkspace","sipbdReportWorkspace","sipbdExportWorkspace"].forEach(id=>$(id)?.classList.add("hidden"));
   $("sipbdHome")?.classList.remove("hidden");
   $("sipbdHome")?.scrollIntoView({behavior:"smooth",block:"start"});
  }
@@ -1331,6 +1338,63 @@ wireProgram("PROTA");wireProgram("PROMES");
  $("openSIPBDRkjp")?.addEventListener("click",()=>openSIPBDWorkspace("rkjp"));
  $("openSIPBDRkjm")?.addEventListener("click",()=>openSIPBDWorkspace("rkjm"));
  $("openSIPBDRkt")?.addEventListener("click",()=>openSIPBDWorkspace("rkt"));
+
+ let sipbdExportPayload=null;
+ async function loadSIPBDExportData(){
+  const msg=$("sipbdExportMessage"),box=$("sipbdExportPreview"),btn=$("sipbdExportLoad"),dl=$("sipbdExportDownload");
+  try{
+   if(!currentUser?.id)throw new Error("Sesi login tidak ditemukan. Silakan login kembali.");
+   const year=$("sipbdExportYear")?.value.trim()||"2026/2027";
+   if(!/^\d{4}\/\d{4}$/.test(year))throw new Error("Format tahun pelajaran harus YYYY/YYYY.");
+   btn.disabled=true;btn.textContent="Memuat...";
+   const pid=await getRktSchoolProfileId();
+   const q=await client.from("sipbd_rkt_plans").select("planning_year,selected_items,updated_at").eq("school_profile_id",pid).eq("planning_year",year).maybeSingle();
+   if(q.error)throw q.error;
+   if(!q.data)throw new Error("RKT "+year+" belum tersimpan. Simpan RKT terlebih dahulu.");
+   const rkt=Array.isArray(q.data.selected_items)?q.data.selected_items:[];
+   if(!rkt.length)throw new Error("RKT tersimpan belum memiliki kegiatan.");
+   let draft=null;try{const raw=localStorage.getItem(arkasKeyPrefix+year.replace(/[^0-9A-Za-z_-]/g,"_"));if(raw)draft=JSON.parse(raw);}catch(_){}
+   let arkas=Array.isArray(draft?.items)?draft.items:[];
+   if(!arkas.length)arkas=rkt.map(x=>({...x,description:x.activity||"",volume:Number(x.volume||0),unit:x.unit||"",price:Number(x.unit_price||0),fund:x.fund||"Belum ditentukan",total:Number(x.volume||0)*Number(x.unit_price||0)}));
+   sipbdExportPayload={year,rkt,arkas,updated_at:q.data.updated_at};
+   const escx=v=>esc(v==null?"":String(v));
+   box.innerHTML=`<h3>Pratinjau Lembar Kerja RKT (${rkt.length} kegiatan)</h3><div class="sipbd-rp-tablebox"><table class="sipbd-table"><thead><tr><th>No</th><th>Indikator prioritas</th><th>Kegiatan</th><th>Indikator keberhasilan</th><th>Target</th><th>Volume</th><th>Satuan</th><th>Harga satuan</th><th>Jumlah</th><th>Sumber dana</th><th>Waktu</th><th>Penanggung jawab</th></tr></thead><tbody>${rkt.map((x,i)=>`<tr><td>${i+1}</td><td>${escx(x.indicator)}</td><td>${escx(x.activity)}</td><td>${escx(x.success)}</td><td>${escx(x.target)}</td><td>${escx(x.volume)}</td><td>${escx(x.unit)}</td><td>${formatRupiah(x.unit_price||0)}</td><td>${formatRupiah(x.cost||Number(x.volume||0)*Number(x.unit_price||0))}</td><td>${escx(x.fund)}</td><td>${escx(x.schedule)}</td><td>${escx(x.pic)}</td></tr>`).join("")}</tbody></table></div><h3>Lembar Kerja ARKAS (${arkas.length} rincian)</h3><div class="sipbd-rp-tablebox"><table class="sipbd-table"><thead><tr><th>No</th><th>Kegiatan</th><th>Uraian kebutuhan</th><th>Volume</th><th>Satuan</th><th>Harga satuan</th><th>Jumlah</th><th>Sumber dana</th><th>Waktu</th><th>Catatan</th></tr></thead><tbody>${arkas.map((x,i)=>`<tr><td>${i+1}</td><td>${escx(x.activity||x.indicator)}</td><td>${escx(x.description)}</td><td>${escx(x.volume)}</td><td>${escx(x.unit)}</td><td>${formatRupiah(x.price||0)}</td><td>${formatRupiah(x.total||Number(x.volume||0)*Number(x.price||0))}</td><td>${escx(x.fund)}</td><td>${escx(x.schedule)}</td><td>${escx(x.note)}</td></tr>`).join("")}</tbody></table></div>`;
+   msg.textContent="Berhasil memuat "+rkt.length+" kegiatan RKT dan "+arkas.length+" rincian ARKAS. Data siap diekspor.";
+   dl.disabled=false;
+  }catch(e){sipbdExportPayload=null;dl.disabled=true;box.innerHTML="";msg.textContent="Gagal memuat data: "+(e?.message||e);}
+  finally{btn.disabled=false;btn.textContent="↻ Muat data RKT dan ARKAS";}
+ }
+ function downloadSIPBDExcel(){
+  if(!sipbdExportPayload){alert("Muat data RKT dan ARKAS terlebih dahulu.");return;}
+  if(!window.XLSX){alert("Modul Excel belum termuat. Muat ulang halaman dan coba kembali.");return;}
+  const {year,rkt,arkas}=sipbdExportPayload;
+  const wb=XLSX.utils.book_new();
+  const rktRows=[
+   ["LEMBAR KERJA RENCANA KERJA TAHUNAN (RKT)"],
+   ["SMA PGRI CITRA CIKIDANG","Tahun Pelajaran",year],
+   [],
+   ["No","Indikator Prioritas Rapor Pendidikan","Akar Masalah","Kegiatan Benahi / Rencana Kegiatan","Indikator Keberhasilan","Target Capaian","Volume","Satuan","Harga Satuan (Rp)","Jumlah (Rp)","Sumber Dana","Waktu Pelaksanaan","Penanggung Jawab"],
+   ...rkt.map((x,i)=>[i+1,x.indicator||"",x.root||"",x.activity||"",x.success||"",x.target||"",Number(x.volume||0),x.unit||"",Number(x.unit_price||0),Number(x.cost||Number(x.volume||0)*Number(x.unit_price||0)),x.fund||"",x.schedule||"",x.pic||""])
+  ];
+  const arkRows=[
+   ["LEMBAR KERJA RANCANGAN ANGGARAN (ARKAS)"],
+   ["SMA PGRI CITRA CIKIDANG","Tahun Pelajaran",year],
+   [],
+   ["No","Kegiatan RKT","Uraian Kebutuhan Barang/Jasa","Volume","Satuan","Harga Satuan (Rp)","Jumlah (Rp)","Sumber Dana","Waktu Pelaksanaan","Catatan"],
+   ...arkas.map((x,i)=>[i+1,x.activity||x.indicator||"",x.description||"",Number(x.volume||0),x.unit||"",Number(x.price||0),Number(x.total||Number(x.volume||0)*Number(x.price||0)),x.fund||"",x.schedule||"",x.note||""])
+  ];
+  const ws1=XLSX.utils.aoa_to_sheet(rktRows),ws2=XLSX.utils.aoa_to_sheet(arkRows);
+  ws1["!cols"]=[{wch:6},{wch:34},{wch:38},{wch:42},{wch:34},{wch:24},{wch:10},{wch:12},{wch:18},{wch:18},{wch:24},{wch:20},{wch:24}];
+  ws2["!cols"]=[{wch:6},{wch:42},{wch:38},{wch:10},{wch:12},{wch:18},{wch:18},{wch:24},{wch:20},{wch:32}];
+  ws1["!freeze"]={xSplit:0,ySplit:4};ws2["!freeze"]={xSplit:0,ySplit:4};
+  ws1["!autofilter"]={ref:`A4:M${Math.max(4,rktRows.length)}`};ws2["!autofilter"]={ref:`A4:J${Math.max(4,arkRows.length)}`};
+  XLSX.utils.book_append_sheet(wb,ws1,"Lembar Kerja RKT");
+  XLSX.utils.book_append_sheet(wb,ws2,"Lembar Kerja ARKAS");
+  XLSX.writeFile(wb,`SIPBD_RKT_ARKAS_${year.replace("/","-")}.xlsx`);
+ }
+ $("sipbdExportLoad")?.addEventListener("click",loadSIPBDExportData);
+ $("sipbdExportDownload")?.addEventListener("click",downloadSIPBDExcel);
+
  async function loadSIPBDReport(){
   const box=$("sipbdReportPreview"),msg=$("sipbdReportMessage"),btn=$("sipbdReportLoad");if(!box)return;
   try{
@@ -1363,6 +1427,8 @@ wireProgram("PROTA");wireProgram("PROMES");
 
  $("openSIPBDArkas")?.addEventListener("click",()=>openSIPBDWorkspace("arkas"));
  $("openSIPBDReport")?.addEventListener("click",()=>openSIPBDWorkspace("report"));
+ $("openSIPBDExport")?.addEventListener("click",()=>openSIPBDWorkspace("export"));
+ $("backFromSIPBDExport")?.addEventListener("click",backToSIPBDHome);
  $("backFromSIPBDReport")?.addEventListener("click",backToSIPBDHome);
  $("sipbdReportLoad")?.addEventListener("click",loadSIPBDReport);
  $("sipbdReportPrint")?.addEventListener("click",printSIPBDReport);
