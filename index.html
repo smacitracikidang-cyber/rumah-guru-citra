@@ -301,6 +301,85 @@ footer{border-color:#e4e7f1}
 .sipbd-arkas-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .sipbd-arkas-total{background:#fff4df;border:1px solid #eacb91;border-radius:12px;padding:12px;margin:12px 0;font-weight:800;color:#784b16}
 @media(max-width:640px){.sipbd-arkas-form{grid-template-columns:1fr 1fr}.sipbd-arkas-form label.wide{grid-column:1/-1}.sipbd-arkas-toolbar>*{width:100%}.sipbd-arkas-actions button{width:100%}}
+
+/* SIPBD PROFESSIONAL UI — visual-only refinement; existing data logic preserved */
+#sipbdArea{display:block;max-width:1320px;width:min(96%,1320px);margin:22px auto 42px;gap:16px}
+#sipbdArea>.card{border-radius:18px;border:1px solid #e3e8f1;box-shadow:0 10px 30px rgba(24,42,82,.055)}
+#sipbdArea .sipbd-banner{padding:clamp(20px,3vw,32px);background:linear-gradient(118deg,#172b55 0%,#354b91 58%,#4c66ae 100%);position:relative;overflow:hidden}
+#sipbdArea .sipbd-banner:after{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:-55px;top:-105px;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025);pointer-events:none}
+#sipbdArea .sipbd-banner h2{font-size:clamp(21px,2.5vw,29px);letter-spacing:-.35px;margin:0 0 7px}
+#sipbdArea .sipbd-banner p{font-size:14px;max-width:760px}
+#sipbdHome{padding:clamp(16px,2.2vw,26px)}
+#sipbdHome>h3{font-size:clamp(19px,2vw,23px);margin:0 0 12px}
+#sipbdHome>.sipbd-warning{margin-bottom:18px}
+#sipbdHome .dashboard-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:16px}
+#sipbdHome .sipbd-feature{min-height:150px!important;padding:17px!important;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;box-shadow:0 4px 15px rgba(35,48,90,.045)}
+#sipbdHome .sipbd-feature .feature-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.78);font-size:22px;margin:0 0 5px}
+#sipbdHome .sipbd-feature h4{font-size:15px;line-height:1.3;margin:0}
+#sipbdHome .sipbd-feature p{font-size:12px;line-height:1.45}
+#sipbdHome .sipbd-feature small{font-size:11px;margin-top:auto;padding-top:5px}
+#sipbdHome .sipbd-feature-analysis{border-left-color:#3578c8!important}
+#sipbdHome .sipbd-feature-benahi{border-left-color:#7659bd!important}
+#sipbdHome .sipbd-feature-rkjp{border-left-color:#238b79!important}
+#sipbdHome .sipbd-feature-rkjm{border-left-color:#4772c5!important}
+#sipbdHome .sipbd-feature-rkt{border-left-color:#d18b2d!important}
+#sipbdHome .sipbd-feature-arkas{border-left-color:#bc7b26!important}
+#sipbdRaporArea{padding:clamp(14px,2.5vw,26px)}
+#sipbdRaporArea>h2{font-size:clamp(20px,2.3vw,25px)}
+#sipbdRaporArea>.card{border:1px solid #e3e8f1;border-radius:14px;box-shadow:none;padding:clamp(14px,2vw,22px)}
+.sipbd-rp-workflow-note{padding:10px 12px;margin:0 0 12px;border:1px solid #dce7f5;border-radius:10px;background:#f4f8fd;color:#405574;font-size:12px;line-height:1.5}
+.sipbd-rp-tabs{gap:8px;padding:9px 0 12px;margin:12px 0 15px}
+.sipbd-rp-tab{padding:9px 13px;border-radius:10px;background:#f1f4fa;border-color:#dce3ee;color:#43516a}
+.sipbd-rp-tab.active{background:#344b91;border-color:#344b91}
+.sipbd-rp-panel h3{font-size:clamp(17px,2vw,20px)}
+.sipbd-rp-stat,.sipbd-rp-card,.sipbd-rp-program{box-shadow:0 2px 8px rgba(30,50,90,.025)}
+.sipbd-rp-form input,.sipbd-rp-form select,.sipbd-rp-form textarea{min-height:40px}
+.sipbd-rp-primary{background:#354b91}
+.sipbd-rp-primary:hover,.sipbd-rp-secondary:hover{filter:brightness(.96)}
+.sipbd-workspace{max-width:1320px;width:min(96%,1320px);margin:22px auto 42px}
+.sipbd-workspace-head{box-shadow:0 8px 20px rgba(24,42,82,.09)}
+.sipbd-workspace [data-rppanel]{min-width:0}
+.sipbd-workspace [data-rppanel] h3{font-size:clamp(18px,2vw,21px)}
+.sipbd-workspace .sipbd-rp-tablebox{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sipbd-workspace .sipbd-rp-tablebox table{font-size:12px}
+.sipbd-workspace input,.sipbd-workspace select,.sipbd-workspace textarea{max-width:100%}
+@media(min-width:1100px){
+ #sipbdHome .dashboard-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #sipbdHome .sipbd-feature{min-height:158px!important}
+}
+@media(min-width:721px) and (max-width:1099px){
+ #sipbdHome .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+ #sipbdArea{width:100%;margin:8px auto 24px;padding:0 9px;gap:10px}
+ #sipbdArea>.card{border-radius:14px}
+ #sipbdArea .sipbd-banner{padding:19px 16px}
+ #sipbdHome{padding:14px}
+ #sipbdHome .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #sipbdHome .sipbd-feature{min-height:142px!important;padding:12px!important;border-radius:13px!important}
+ #sipbdHome .sipbd-feature .feature-mark{width:36px;height:36px;font-size:19px;border-radius:10px}
+ #sipbdHome .sipbd-feature h4{font-size:13px}
+ #sipbdHome .sipbd-feature p{font-size:11px;line-height:1.35}
+ #sipbdHome .sipbd-feature small{font-size:10px}
+ #sipbdHome .sipbd-warning{font-size:12px}
+ #sipbdRaporArea{padding:12px}
+ #sipbdRaporArea>.card{padding:12px}
+ .sipbd-rp-tabs{position:sticky;top:0;z-index:8;background:#fff}
+ .sipbd-rp-tab{font-size:12px;padding:8px 10px}
+ .sipbd-workspace{width:100%;margin:8px auto 24px;padding:0 9px!important}
+ .sipbd-workspace .sipbd-workspace-head{border-radius:13px}
+ .sipbd-workspace [data-rppanel]{padding:10px!important}
+ .sipbd-workspace .sipbd-rp-form{grid-template-columns:1fr!important}
+ .sipbd-workspace .sipbd-rp-form .wide{grid-column:auto!important}
+ .sipbd-workspace .sipbd-rp-actions{display:grid;grid-template-columns:1fr}
+ .sipbd-workspace .sipbd-rp-actions select{width:100%;min-width:0}
+}
+@media(max-width:390px){
+ #sipbdHome .dashboard-grid{grid-template-columns:1fr}
+ #sipbdHome .sipbd-feature{min-height:0!important}
+ #sipbdHome .sipbd-feature small{margin-top:2px}
+}
+
 </style>
 </head>
 <body>
@@ -1387,7 +1466,7 @@ wireProgram("PROTA");wireProgram("PROMES");
   const recHead=["No","Indikator Prioritas","Capaian","Skor","Akar Masalah 1","Akar Masalah 2","Penjelasan","Kegiatan Benahi","Inspirasi","Referensi","ARKAS"];
   const keyScores=data.key.map(r=>`<div class="sipbd-rp-stat"><span>${esc(r[0])} · ${esc(r[1])}</span><b>${esc(r[3]||r[2]||"—")}</b><small>${esc(r[2]||"")}</small></div>`).join("");
   $("sipbdRaporPreview").innerHTML=`<div class="sipbd-rp-note"><b>${esc(data.reportTitle||"Rapor Pendidikan")}</b><br>${esc(data.fileName)}${data.updated?" · Pembaruan: "+esc(data.updated):""}</div>
-   <nav class="sipbd-rp-tabs" aria-label="Bagian analisis Rapor Pendidikan"><button class="sipbd-rp-tab active" data-rptab="summary">Ringkasan</button><button class="sipbd-rp-tab" data-rptab="analysis">Analisis prioritas</button><button class="sipbd-rp-tab" data-rptab="source">Data sumber</button><button class="sipbd-rp-tab" data-rptab="mapping">Pemetaan program</button><button class="sipbd-rp-tab" data-rptab="benahi">🧭 Benahi</button><button class="sipbd-rp-tab" data-rptab="rkjp">Susun RKJP</button><button class="sipbd-rp-tab" data-rptab="rkjm">Susun RKJM</button><button class="sipbd-rp-tab" data-rptab="rkt">Susun RKT</button><button class="sipbd-rp-tab" data-rptab="manage">Kelola Dokumen</button></nav>
+   <nav class="sipbd-rp-tabs" aria-label="Bagian Rapor Pendidikan"><button class="sipbd-rp-tab active" data-rptab="summary">Ringkasan</button><button class="sipbd-rp-tab" data-rptab="analysis">Analisis prioritas</button><button class="sipbd-rp-tab" data-rptab="source">Data sumber</button><button class="sipbd-rp-tab" data-rptab="mapping">Pemetaan program</button><button class="sipbd-rp-tab" data-rptab="manage">Kelola dokumen</button><button class="sipbd-rp-tab" data-rptab="benahi" aria-hidden="true" tabindex="-1" style="display:none">Benahi</button><button class="sipbd-rp-tab" data-rptab="rkjp" aria-hidden="true" tabindex="-1" style="display:none">RKJP</button><button class="sipbd-rp-tab" data-rptab="rkjm" aria-hidden="true" tabindex="-1" style="display:none">RKJM</button><button class="sipbd-rp-tab" data-rptab="rkt" aria-hidden="true" tabindex="-1" style="display:none">RKT</button></nav><div class="sipbd-rp-workflow-note">Untuk menyusun Benahi, RKJP, RKJM, dan RKT, gunakan kartu menu masing-masing pada Ruang Kerja SIPBD.</div>
    <section class="sipbd-rp-panel active" data-rppanel="summary"><h3>Ringkasan Rapor Pendidikan</h3>${summary}<h4>Indikator utama yang terbaca</h4><div class="sipbd-rp-grid">${keyScores||'<p>Indikator utama tidak ditemukan.</p>'}</div><p class="sipbd-muted">Buka tab Analisis Prioritas untuk memeriksa setiap baris rekomendasi dari Sheet 2.2.</p></section>
    <section class="sipbd-rp-panel" data-rppanel="analysis"><h3>Analisis seluruh rekomendasi prioritas</h3><p class="sipbd-muted">Setiap kartu mewakili satu baris sumber Sheet 2.2. Ketuk kartu untuk membuka rincian.</p><input class="sipbd-rp-filter" id="rpSearch" placeholder="Cari indikator, akar masalah, atau Benahi…"> <div id="rpPriorityCards">${priorityCards}</div></section>
    <section class="sipbd-rp-panel" data-rppanel="source"><h3>Data sumber workbook</h3><details class="sipbd-rp-card"><summary>Sheet 2 — Laporan Rapor (${data.reportData.length} baris)</summary>${sourceTable(data.reportData,reportHead)}</details><details class="sipbd-rp-card"><summary>Sheet 2.1 — Rekomendasi Keseluruhan (${data.overall.length} baris)</summary>${sourceTable(data.overall,recHead)}</details><details class="sipbd-rp-card"><summary>Sheet 2.2 — Rekomendasi Prioritas (${data.priority.length} baris)</summary>${sourceTable(data.priority,recHead)}</details></section>
