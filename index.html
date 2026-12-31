@@ -1281,8 +1281,20 @@ wireProgram("PROTA");wireProgram("PROMES");
  function renderRktPrograms(data){
   const host=$("rpRktPrograms");if(!host)return;
   const defaultActivity=(r)=>clean(r[7])||clean(r[8])||`Pelaksanaan program tindak lanjut untuk meningkatkan capaian indikator ${clean(r[1])||"prioritas sekolah"} melalui perencanaan, pelaksanaan, pendampingan, dan evaluasi.`;
-  const defaultIndicator=(r)=>`Persentase keterlaksanaan kegiatan dan peningkatan capaian pada indikator ${clean(r[1])||"prioritas sekolah"}.`;
-  const defaultTarget=()=>`Kegiatan terlaksana 100%; hasil evaluasi menunjukkan peningkatan dibandingkan kondisi awal.`;
+  const classifyRkt=(r)=>{
+   const t=[r[1],r[4],r[5],r[6],r[7],r[8],r[10]].map(clean).join(" ").toLowerCase();
+   if(/numerasi|matematika|aljabar|geometri|data dan ketidakpastian/.test(t))return {indicator:"Persentase peserta didik sasaran yang mencapai kompetensi numerasi sesuai asesmen sekolah.",target:"Minimal 80% peserta didik sasaran mencapai kriteria ketercapaian numerasi; hasil asesmen akhir meningkat dibandingkan asesmen awal.",unit:"siswa",volume:1};
+   if(/literasi|membaca|memahami teks|kemampuan membaca/.test(t))return {indicator:"Persentase peserta didik sasaran yang mencapai kompetensi literasi membaca berdasarkan asesmen.",target:"Minimal 80% peserta didik sasaran mencapai kriteria ketercapaian literasi; hasil asesmen akhir meningkat dibandingkan asesmen awal.",unit:"siswa",volume:1};
+   if(/kompetensi guru|kapasitas guru|pelatihan|komunitas belajar|pendidik|tenaga kependidikan/.test(t))return {indicator:"Persentase guru sasaran yang mengikuti pengembangan kompetensi dan menerapkan hasilnya dalam pembelajaran.",target:"100% guru sasaran mengikuti kegiatan; minimal 80% menunjukkan bukti penerapan melalui perangkat atau observasi pembelajaran.",unit:"guru",volume:1};
+   if(/karakter|disiplin|perundungan|aman|iklim sekolah|kebinekaan|gotong royong/.test(t))return {indicator:"Persentase peserta didik sasaran yang menunjukkan perilaku/karakter sesuai indikator hasil observasi dan rekap pembinaan.",target:"Minimal 90% peserta didik sasaran mengikuti program; terjadi perbaikan hasil observasi dibandingkan kondisi awal.",unit:"siswa",volume:1};
+   if(/perpustakaan|buku|bacaan|pojok baca|literasi sekolah/.test(t))return {indicator:"Jumlah bahan bacaan atau layanan literasi yang tersedia dan dimanfaatkan peserta didik.",target:"Seluruh bahan/layanan yang direncanakan tersedia dan dimanfaatkan; penggunaan dicatat setiap bulan.",unit:"paket",volume:1};
+   if(/sarana|prasarana|ruang kelas|toilet|laboratorium|perangkat|komputer|internet|alat/.test(t))return {indicator:"Persentase sarana/prasarana yang direncanakan tersedia, layak, dan berfungsi.",target:"100% sarana/prasarana dalam rencana tersedia atau diperbaiki dan dapat digunakan sesuai kebutuhan.",unit:"unit",volume:1};
+   if(/asesmen|evaluasi|diagnostik|penilaian/.test(t))return {indicator:"Persentase peserta didik sasaran yang mengikuti asesmen dan memiliki hasil analisis tindak lanjut.",target:"100% peserta didik sasaran mengikuti asesmen; hasil dianalisis dan ditindaklanjuti oleh guru.",unit:"siswa",volume:1};
+   if(/pembelajaran|modul ajar|metode|strategi|kurikulum|proses belajar/.test(t))return {indicator:"Persentase guru sasaran yang melaksanakan pembelajaran sesuai rencana dan melakukan refleksi/asesmen.",target:"100% guru sasaran memiliki rencana pembelajaran; minimal 80% pelaksanaan terpantau melalui supervisi atau observasi.",unit:"guru",volume:1};
+   return {indicator:`Persentase keterlaksanaan kegiatan ${clean(r[7])||clean(r[8])||"tindak lanjut"} sesuai rencana dan bukti hasilnya pada indikator ${clean(r[1])||"prioritas sekolah"}.`,target:"Kegiatan terlaksana 100%; bukti pelaksanaan dan hasil evaluasi terdokumentasi serta dibandingkan dengan kondisi awal.",unit:"paket",volume:1};
+  };
+  const defaultIndicator=(r)=>classifyRkt(r).indicator;
+  const defaultTarget=(r)=>classifyRkt(r).target;
   host.innerHTML=data.priority.map((r,i)=>{
    const title=clean(r[1])||"Indikator prioritas tanpa nama";
    const activity=defaultActivity(r);
@@ -1292,7 +1304,7 @@ wireProgram("PROTA");wireProgram("PROMES");
      <label class="wide">Usulan kegiatan<textarea data-rkt-field="activity" data-rkt-index="${i}">${esc(activity)}</textarea></label>
      <label class="wide">Program induk dari RKJM<select data-rkt-field="rkjm_program" data-rkt-index="${i}"><option value="">-- Pilih program RKJM (opsional) --</option>${savedRkjmPrograms.map((g,j)=>`<option value="${j}">${esc(g.program||g.goal||("Program "+(j+1)))}</option>`).join("")}</select></label>
      <label>Indikator keberhasilan<input data-rkt-field="indicator" data-rkt-index="${i}" value="${esc(defaultIndicator(r))}"></label>
-     <label>Target capaian<input data-rkt-field="target" data-rkt-index="${i}" value="${esc(defaultTarget())}"></label>
+     <label>Target capaian<input data-rkt-field="target" data-rkt-index="${i}" value="${esc(defaultTarget(r))}"></label>
      <label>Waktu pelaksanaan<input data-rkt-field="schedule" data-rkt-index="${i}" value="Juli ${new Date().getFullYear()} – Juni ${new Date().getFullYear()+1}"></label>
      <label>Penanggung jawab<input data-rkt-field="pic" data-rkt-index="${i}" value="Kepala sekolah dan tim terkait"></label>
      <label>Kebutuhan anggaran<select data-rkt-field="budget" data-rkt-index="${i}"><option value="Ya" selected>Ya — perlu dihitung</option><option value="Tidak">Tidak</option></select></label>
