@@ -8,6 +8,7 @@
 <title>Rumah Guru Citra (RGC)</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
 <style>
 
 :root{--navy:#123b70;--blue:#1769aa;--blue2:#eaf3fc;--ink:#183252;--muted:#64748b;--line:#dce5ef;--bg:#f3f6fb;--white:#fff;--green:#16804a;--red:#b42318;--shadow:0 8px 28px #1832520d}
@@ -590,7 +591,8 @@ footer{background:#f8fafc;border-top:1px solid #e1e8f0}
 <div class="tp-step" style="border-color:#b9d6ef;background:#f4f9ff;margin-top:14px"><h4>✨ Bantuan AI untuk menyusun Program Layanan Khusus</h4><p class="small-note">Gunakan alur yang sama dengan AI Pembelajaran: buat prompt, salin ke ChatGPT gratis, lalu tempelkan hasilnya untuk ditelaah. Prompt wajib merujuk regulasi dan panduan resmi BK, bukan hanya pengetahuan umum AI.</p><div class="source-preview" style="margin:10px 0"><b>📚 Rujukan resmi yang menjadi dasar prompt:</b><ul><li><a href="https://jdih.kemendikdasmen.go.id/sjdih/siperpu/dokumen/salinan/Permendikbud%20Nomor%20111%20Tahun%202014.pdf" target="_blank" rel="noopener">Permendikbud Nomor 111 Tahun 2014 tentang Bimbingan dan Konseling</a></li><li><a href="https://kurikulum.kemendikdasmen.go.id/wp-content/uploads/2022/09/V6.-Panduan-BK.pdf" target="_blank" rel="noopener">Panduan Implementasi Bimbingan dan Konseling untuk Jenjang Pendidikan Dasar dan Menengah</a></li><li><a href="https://guru.kemendikdasmen.go.id/" target="_blank" rel="noopener">Ruang GTK (terintegrasi dalam Rumah Pendidikan)</a></li><li><a href="https://cerdasberkarakter.kemendikdasmen.go.id/gerakan7kebiasaan/" target="_blank" rel="noopener">Gerakan 7 Kebiasaan Anak Indonesia Hebat (7 KAIH) – Cerdas Berkarakter Kemendikdasmen</a></li><li><a href="https://uks.kemendikdasmen.go.id/program/7kaih" target="_blank" rel="noopener">Informasi resmi 7 KAIH dan dasar pelaksanaannya</a></li><li><a href="https://sipalawa.jabarprov.go.id/" target="_blank" rel="noopener">Gapura Panca Waluya – Pemerintah Provinsi Jawa Barat</a></li></ul><small>Gunakan regulasi dan panduan resmi tersebut sebagai rujukan; periksa kembali status keberlakuan aturan dan pembaruan pedoman sebelum dokumen ditetapkan.</small></div>
 <div class="actions"><button type="button" id="makeBKProgramPrompt">Buat Prompt Program</button><button type="button" class="secondary" id="copyBKProgramPrompt">Salin Prompt</button></div>
 <label for="bkProgramPrompt">Prompt AI<textarea id="bkProgramPrompt" class="ai-prompt" rows="8" readonly placeholder="Prompt program akan disusun berdasarkan isian di atas."></textarea></label>
-<label for="bkProgramResult">Hasil rancangan program dari AI<textarea id="bkProgramResult" class="ai-result" rows="10" placeholder="Tempel hasil rancangan program dari ChatGPT di sini."></textarea></label>
+<label for="bkProgramResult">Hasil rancangan program dari AI<textarea id="bkProgramResult" class="ai-result" rows="10" placeholder="Tempel hasil rancangan program dari ChatGPT di sini, atau unggah dokumen Word (.docx)."></textarea></label>
+<div class="actions" style="align-items:center;gap:10px;flex-wrap:wrap"><label for="bkProgramWordUpload" class="secondary" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #cbd8e6;border-radius:9px;cursor:pointer;font-weight:700">📄 Unggah Dokumen Word (.docx)</label><input type="file" id="bkProgramWordUpload" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="display:none"><span id="bkProgramWordStatus" class="small-note" aria-live="polite">Format Word akan dibaca dan dirapikan sebelum disimpan.</span></div>
 <div class="actions"><button type="button" class="success" id="copyBKProgramResult">Salin Rancangan Program</button><button type="button" class="secondary" id="clearBKProgram">Bersihkan</button></div><div class="small-note" id="bkProgramMessage" aria-live="polite"></div>
 <p class="small-note"><b>Catatan:</b> Jangan memasukkan nama, alamat, nomor kontak, atau catatan konseling individual. Program yang dihasilkan AI adalah draf, bukan keputusan resmi sekolah. Guru BK wajib memeriksa tujuan, kegiatan, jadwal, indikator, dan kesesuaiannya sebelum digunakan.</p></div></section>
 </section></main>
@@ -1963,6 +1965,7 @@ function initBKProgramWorkspace(){
   el("newBKProgram").addEventListener("click",resetBKProgramEditor);
   el("reloadBKPrograms").addEventListener("click",loadBKPrograms);
  }
+ bindBKWordUpload();
  const isBK=normalizedRole()==="guru_bk";
  ["bkProgramFocus","bkProgramTarget","bkProgramPeriod","bkProgramNeed","bkProgramContext","bkProgramResult"].forEach(id=>{if(el(id))el(id).disabled=!isBK});
  ["makeBKProgramPrompt","copyBKProgramPrompt","copyBKProgramResult","clearBKProgram"].forEach(id=>{if(el(id))el(id).disabled=!isBK});
@@ -1970,6 +1973,22 @@ function initBKProgramWorkspace(){
  el("bkProgramReviewPanel").classList.toggle("hidden",normalizedRole()!=="kepala_sekolah");
  loadBKPrograms();
 }
+function bkWordHtmlToMarkdown(html){
+ const doc=new DOMParser().parseFromString(String(html||''),'text/html');
+ const inline=n=>{if(n.nodeType===3)return n.nodeValue.replace(/\|/g,'\\|');if(n.nodeType!==1)return '';const tag=n.tagName.toLowerCase(),inside=Array.from(n.childNodes).map(inline).join('');if(tag==='strong'||tag==='b')return '**'+inside+'**';if(tag==='em'||tag==='i')return '*'+inside+'*';if(tag==='br')return '  \n';if(tag==='a')return inside;return inside};
+ const blocks=(root)=>Array.from(root.childNodes).map(n=>{
+  if(n.nodeType===3)return n.nodeValue.trim();if(n.nodeType!==1)return '';const tag=n.tagName.toLowerCase();
+  if(/^h[1-4]$/.test(tag))return '#'.repeat(Math.min(Number(tag[1]),4))+' '+inline(n).trim();
+  if(tag==='p')return inline(n).trim();
+  if(tag==='ul'||tag==='ol'){let ix=0;return Array.from(n.children).filter(x=>x.tagName.toLowerCase()==='li').map(li=>{ix++;return tag==='ol'?ix+'. '+inline(li).trim():'- '+inline(li).trim()}).join('\n')}
+  if(tag==='table'){const rows=Array.from(n.querySelectorAll('tr'));if(!rows.length)return '';const matrix=rows.map(tr=>Array.from(tr.children).map(c=>inline(c).trim().replace(/\n/g,' ')));const width=Math.max(...matrix.map(r=>r.length));const norm=r=>Array.from({length:width},(_,i)=>(r[i]||'').replace(/\|/g,'\\|'));const header=norm(matrix[0]);return '| '+header.join(' | ')+' |\n| '+header.map(()=> '---').join(' | ')+' |'+(matrix.slice(1).map(r=>'\n| '+norm(r).join(' | ')+' |').join(''))}
+  if(tag==='blockquote')return '> '+blocks(n).join('\n> ');
+  if(tag==='hr')return '---';
+  return blocks(n).join('\n\n');
+ }).filter(Boolean).join('\n\n');
+ return blocks(doc.body).replace(/\n{3,}/g,'\n\n').trim();
+}
+function bindBKWordUpload(){const input=el('bkProgramWordUpload');if(!input||input.dataset.bound==='1')return;input.dataset.bound='1';input.addEventListener('change',async()=>{const file=input.files&&input.files[0];if(!file)return;const status=el('bkProgramWordStatus');try{if(!canAccessBK())throw Error('Hanya Guru BK yang dapat mengunggah rancangan.');if(!/\.docx$/i.test(file.name))throw Error('Gunakan dokumen Word berformat .docx.');if(!window.mammoth)throw Error('Pembaca Word belum termuat. Periksa koneksi internet lalu muat ulang aplikasi.');if(status)status.textContent='Membaca dan merapikan dokumen Word...';const buffer=await file.arrayBuffer();const result=await mammoth.convertToHtml({arrayBuffer:buffer});const markdown=bkWordHtmlToMarkdown(result.value);if(!markdown)throw Error('Dokumen Word tidak berisi teks atau tabel yang dapat dibaca.');el('bkProgramResult').value=markdown;el('bkProgramResult').dispatchEvent(new Event('input',{bubbles:true}));if(status)status.textContent='Berhasil membaca '+file.name+'. Isi sudah masuk ke kolom dan siap disimpan.';bkProgramMessage('Dokumen Word berhasil diimpor. Periksa hasilnya, kemudian klik Simpan Draf.');}catch(e){if(status)status.textContent='Gagal membaca dokumen: '+(e.message||e);bkProgramMessage('Unggah Word gagal: '+(e.message||e),true)}finally{input.value=''}})}
 function bkProgramFormData(){return {title:el("bkProgramFocus").value.trim(),focus:el("bkProgramFocus").value.trim(),target_audience:el("bkProgramTarget").value,implementation_period:el("bkProgramPeriod").value.trim(),needs_background:el("bkProgramNeed").value.trim(),school_context:el("bkProgramContext").value.trim(),program_content:el("bkProgramResult").value.trim()}}
 function bkProgramMessage(message,isError=false){const x=el("bkProgramWorkflowMessage");if(x){x.textContent=message;x.style.color=isError?"#b42318":"#17623a"}}
 async function saveBKProgramDraft(){
