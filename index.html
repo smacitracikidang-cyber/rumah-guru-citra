@@ -431,7 +431,7 @@ footer{background:#f8fafc;border-top:1px solid #e1e8f0}
 
 <main id="userManagementArea" class="container hidden">
 <section class="card full">
- <div class="workspace-head"><h2>👥 Manajemen Seluruh Pengguna</h2><p class="small-note">Khusus Admin / Operator Sekolah. Daftar mencakup Guru, Kepala Sekolah, Bendahara, dan Admin. Pada tahap ini perubahan nama dan status mandiri tetap dibatasi untuk akun Guru; akun dengan peran khusus ditampilkan sebagai informasi agar tidak terjadi perubahan hak akses yang tidak disengaja.</p></div>
+ <div class="workspace-head"><h2>👥 Manajemen Seluruh Pengguna</h2><p class="small-note">Khusus Admin / Operator Sekolah. Daftar mencakup seluruh akun. Kategori kepegawaian: Guru untuk role Guru; Tendik untuk role Admin, Kepala Sekolah, dan Bendahara. Hak akses akun tetap dibedakan berdasarkan role.</p></div>
  <div class="actions"><button type="button" id="reloadUsersButton" class="secondary">Muat Ulang Daftar Pengguna</button><button type="button" id="backUserManagementButton" class="secondary">Kembali ke Dashboard</button></div>
  <div id="userManagementMessage" class="message hidden"></div>
  <div id="managedUsersList" class="module">Memuat daftar pengguna...</div>
@@ -708,9 +708,11 @@ async function loadManagedUsers(){
  host.innerHTML="";
  const users=Array.isArray(data)?data:[];
  const pending=users.filter(u=>u.is_active!==true).length;
- const active=users.length-pending;
+ const active=users.filter(u=>u.is_active===true);
+ const guruAktif=active.filter(u=>String(u.role||"").trim().toLowerCase()==="guru").length;
+ const tendikAktif=active.filter(u=>["admin","kepala_sekolah","bendahara"].includes(String(u.role||"").trim().toLowerCase())).length;
  const summary=document.createElement("div");summary.className="admin-user-summary";
- [["Total Pengguna",users.length,"blue"],["Menunggu Aktivasi",pending,"amber"],["Aktif",active,"green"]].forEach(([label,value,tone])=>{const box=document.createElement("div");box.className="admin-user-stat "+tone;const n=document.createElement("strong");n.textContent=value;const t=document.createElement("span");t.textContent=label;box.append(n,t);summary.append(box)});
+ [["Total Akun",users.length,"blue"],["Guru Aktif",guruAktif,"green"],["Tendik Aktif",tendikAktif,"green"],["Menunggu Aktivasi",pending,"amber"]].forEach(([label,value,tone])=>{const box=document.createElement("div");box.className="admin-user-stat "+tone;const n=document.createElement("strong");n.textContent=value;const t=document.createElement("span");t.textContent=label;box.append(n,t);summary.append(box)});
  host.append(summary);
  if(!users.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Belum ada akun pengguna yang terdaftar.";host.append(empty);return}
  users.forEach(u=>{
@@ -724,6 +726,7 @@ async function loadManagedUsers(){
   const avatar=document.createElement("div");avatar.className="admin-user-avatar";avatar.textContent=(u.full_name||u.email||"G").trim().slice(0,1).toUpperCase();
   const details=document.createElement("div");const heading=document.createElement("h3");heading.textContent=u.full_name||"Tanpa nama";const email=document.createElement("p");email.textContent=u.email||"Email tidak tersedia";details.append(heading,email);identity.append(avatar,details);
   const badge=document.createElement("span");badge.className="admin-status "+(isActive?"active":"pending");badge.textContent=isActive?"AKTIF":"NONAKTIF / MENUNGGU";top.append(identity,badge);const roleTag=document.createElement("span");roleTag.className="admin-status active";roleTag.textContent=roleLabel;top.append(roleTag);card.append(top);
+  const category=document.createElement("p");category.className="small-note";category.textContent="Kategori kepegawaian: "+(isGuru?"Guru":"Tenaga Kependidikan (Tendik)");card.append(category);
   if(!isGuru){const info=document.createElement("p");info.className="small-note";info.textContent="Akun dengan peran "+roleLabel+" ditampilkan untuk pemantauan. Pengubahan nama, status, dan hak akses peran khusus akan dibuka melalui pengaturan Admin terpisah.";card.append(info);host.append(card);return;}
   const form=document.createElement("div");form.className="admin-user-form";
   const nameWrap=document.createElement("label");nameWrap.textContent="Nama lengkap";const name=document.createElement("input");name.type="text";name.value=u.full_name||"";name.maxLength=120;nameWrap.append(name);
