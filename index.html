@@ -452,8 +452,8 @@ footer{background:#f8fafc;border-top:1px solid #e1e8f0}
 <h3>🧾 Panduan Pendaftaran Akun dan Aktivasi Pengguna RGC</h3>
 <p class="help-warning"><b>Penting:</b> pendaftaran RGC menggunakan email yang lebih dahulu diizinkan dan ditetapkan perannya oleh pengelola sekolah. Formulir pendaftaran tidak memberi pengguna hak untuk memilih atau menaikkan perannya sendiri.</p>
 <details open><summary>A. Persiapan sebelum mendaftar (semua calon pengguna)</summary><ol>
-<li>Pastikan sudah menerima konfirmasi dari Admin/Operator Sekolah bahwa alamat email pribadi/kerja yang akan digunakan telah didaftarkan sebagai email yang diizinkan.</li>
-<li>Pastikan peran yang diminta sudah benar: Guru, Admin, Kepala Sekolah, atau Bendahara. Peran ditetapkan oleh pengelola, bukan dipilih sendiri pada formulir pendaftaran.</li>
+<li>Hubungi Admin/Operator untuk meminta undangan pendaftaran. Admin akan memasukkan nama, email, dan menetapkan peran melalui menu Manajemen Pengguna → Undangan/Pendaftaran Pengguna.</li>
+<li>Pastikan nama dan email yang akan digunakan sudah diberikan kepada Admin. Peran (Guru, Kepala Sekolah, Bendahara, atau Admin) ditetapkan oleh Admin, bukan dipilih sendiri pada formulir pendaftaran.</li>
 <li>Siapkan akses ke email tersebut untuk menerima pesan verifikasi dari Supabase/RGC.</li>
 <li>Siapkan kata sandi minimal 6 karakter sesuai ketentuan formulir. Jangan membagikan kata sandi kepada siapa pun.</li></ol></details>
 <details><summary>B. Langkah calon pengguna membuat akun</summary><ol>
@@ -467,13 +467,13 @@ footer{background:#f8fafc;border-top:1px solid #e1e8f0}
 <details><summary>C. Proses Admin/Operator memeriksa dan mengaktifkan akun</summary><ol>
 <li>Admin masuk menggunakan akun Admin/Operator Sekolah yang aktif.</li>
 <li>Buka menu <b>Manajemen Pengguna</b> pada Dashboard.</li>
-<li>Periksa nama, email, dan peran akun baru. Cocokkan dengan permohonan/konfirmasi dari calon pengguna sekolah.</li>
-<li>Pastikan akun yang akan diaktifkan memang milik personel yang berhak. Jangan mengaktifkan akun yang tidak dikenal atau salah peran.</li>
+<li>Pada bagian Undangan/Pendaftaran Pengguna, isi nama calon pengguna, email, dan peran. Klik Simpan Undangan. Periksa daftar undangan dan pastikan statusnya Belum Mendaftar.</li>
+<li>Setelah calon pengguna mendaftar, muat ulang daftar undangan. Status berubah menjadi Sudah Mendaftar setelah undangan digunakan.</li><li>Periksa akun pada daftar pengguna. Pastikan identitas dan peran sesuai undangan sebelum melakukan persetujuan/aktivasi yang tersedia.</li>
 <li>Untuk akun Guru yang menunggu aktivasi, gunakan tombol aktivasi/persetujuan yang tersedia pada daftar pengguna. Periksa kembali statusnya setelah tindakan.</li>
 <li>Akun Admin, Kepala Sekolah, dan Bendahara tetap memiliki peran terpisah. Jika ada kesalahan peran atau akun non-Guru yang belum aktif, jangan mengubahnya menjadi Guru; koordinasikan koreksi melalui pengelola sistem yang berwenang.</li>
-<li>Beritahu pengguna bahwa akun sudah aktif. Minta pengguna login dan memastikan nama serta peran yang tampil sudah benar.</li></ol><p class="help-warning">Pada versi aplikasi ini, daftar email yang diizinkan merupakan prasyarat pendaftaran. Jika email belum diizinkan, Admin perlu meminta pengelola teknis memperbarui daftar izin melalui mekanisme administrasi Supabase yang berwenang; jangan meminta calon pengguna mencoba email lain atau membuat akun berulang.</p></details>
+<li>Beritahu pengguna bahwa akun sudah aktif. Minta pengguna login dan memastikan nama serta peran yang tampil sudah benar.</li></ol><p class="help-warning">Undangan hanya dapat dibuat oleh Admin aktif. Jangan mengundang email yang tidak dikenal. Jangan membagikan kata sandi calon pengguna. Status “Sudah Mendaftar” menunjukkan undangan telah digunakan, bukan otomatis berarti akun sudah disetujui/aktif.</p></details>
 <details><summary>D. Perbedaan status akun</summary><ul>
-<li><b>Email belum diizinkan:</b> pendaftaran ditolak oleh sistem. Hubungi Admin/Operator untuk memeriksa email dan peran yang didaftarkan.</li>
+<li><b>Email belum diizinkan:</b> pendaftaran ditolak oleh sistem. Minta Admin membuat undangan untuk email dan peran yang benar.</li>
 <li><b>Pendaftaran berhasil, tetapi belum verifikasi email:</b> periksa kotak masuk/Spam dan selesaikan verifikasi jika diminta.</li>
 <li><b>Akun menunggu aktivasi:</b> Admin perlu memeriksa dan mengaktifkan akun sesuai kewenangan.</li>
 <li><b>Akun tidak aktif atau login ditolak:</b> minta Admin memeriksa status akun; jangan membuat akun duplikat.</li>
@@ -683,6 +683,17 @@ footer{background:#f8fafc;border-top:1px solid #e1e8f0}
 <div class="workspace-head"><h2>👥 Manajemen Seluruh Pengguna</h2><p class="small-note">Khusus Admin / Operator Sekolah. Daftar mencakup seluruh akun. Kategori kepegawaian: Guru untuk role Guru; Tendik untuk role Admin, Kepala Sekolah, dan Bendahara. Hak akses akun tetap dibedakan berdasarkan role.</p></div>
 <div class="actions"><button class="secondary" id="reloadUsersButton" type="button">Muat Ulang Daftar Pengguna</button><button class="secondary" id="backUserManagementButton" type="button">Kembali ke Dashboard</button></div>
 <div class="message hidden" id="userManagementMessage"></div>
+<section class="module" id="invitationModule" style="border:1px solid #d9e5f2;border-radius:14px;margin:16px 0;background:#f8fbff">
+ <div class="workspace-head"><h3>✉️ Undangan / Pendaftaran Pengguna</h3><p class="small-note">Admin menetapkan email dan peran sebelum calon pengguna membuat akun RGC. Pengguna tidak memilih perannya sendiri.</p></div>
+ <div class="admin-user-form">
+  <label>Nama calon pengguna<input id="invitationName" type="text" maxlength="120" placeholder="Nama lengkap" autocomplete="name"></label>
+  <label>Email calon pengguna<input id="invitationEmail" type="email" maxlength="254" placeholder="nama@email.com" autocomplete="email"></label>
+  <label>Peran yang diberikan<select id="invitationRole"><option value="guru">Guru</option><option value="kepala_sekolah">Kepala Sekolah</option><option value="bendahara">Bendahara</option><option value="admin">Admin / Operator</option></select></label>
+ </div>
+ <div class="admin-user-actions"><button id="saveInvitationButton" type="button">＋ Simpan Undangan</button><button class="secondary" id="reloadInvitationsButton" type="button">Muat Ulang Undangan</button></div>
+ <div class="message hidden" id="invitationMessage" aria-live="polite"></div>
+ <div class="module" id="invitationsList" style="margin-top:12px">Memuat daftar undangan...</div>
+</section>
 <div class="module" id="managedUsersList">Memuat daftar pengguna...</div>
 <hr style="margin:24px 0;border:0;border-top:1px solid #e2e8f0"/>
 <div class="workspace-head"><h2>📚 Penugasan Guru</h2><p class="small-note">Atur mata pelajaran, kelas/rombel, jumlah JP per minggu, dan tahun pelajaran. Pengaturan wali kelas belum termasuk tahap ini.</p></div>
@@ -960,12 +971,44 @@ el("signupForm").addEventListener("submit",async e=>{e.preventDefault();hideMess
 async function loadDashboard(user){const {data:profile,error}=await client.from("profiles").select("full_name,email,role,is_active,avatar_url").eq("id",user.id).single();if(error||!profile){await client.auth.signOut();currentUser=null;currentProfile=null;showAuth();showMessage("loginMessage","Profil pengguna belum ditemukan atau belum dapat diakses. Hubungi administrator. "+(error?.message||""),"error");return}if(profile.is_active===false){await client.auth.signOut();currentUser=null;currentProfile=null;showAuth();showMessage("loginMessage","Akun RGC sedang nonaktif. Silakan hubungi Kepala Sekolah/Admin.","error");return}currentUser=user;currentProfile=profile;showDashboard()}
 
 // NAVIGASI
-el("openAssessmentButton").addEventListener("click",()=>normalizedRole()==="kepala_sekolah"?showSupervisionArea("ASESMEN"):showAssessmentArea());el("openUserManagementButton")?.addEventListener("click",showUserManagementArea);el("reloadUsersButton")?.addEventListener("click",loadManagedUsers);el("backUserManagementButton")?.addEventListener("click",showDashboard);el("saveAssignmentButton")?.addEventListener("click",saveAssignment);el("cancelAssignmentEditButton")?.addEventListener("click",resetAssignmentForm);el("reloadAssignmentsButton")?.addEventListener("click",loadAssignments);el("assignmentReportYear")?.addEventListener("change",loadAssignments);el("printAssignmentReportButton")?.addEventListener("click",printAssignmentReport);el("previewAssignmentReportButton")?.addEventListener("click",previewAssignmentReport);el("downloadAssignmentReportWordButton")?.addEventListener("click",downloadAssignmentReportWord);el("previewTeacherDecreeButton")?.addEventListener("click",()=>printTeacherDecree("preview"));el("printTeacherDecreeButton")?.addEventListener("click",()=>printTeacherDecree("pdf"));el("downloadTeacherDecreeWordButton")?.addEventListener("click",()=>printTeacherDecree("word"));el("openSIPBDButton")?.addEventListener("click",showSIPBDArea);el("backSIPBDDashboard")?.addEventListener("click",showDashboard);el("openCurriculumButton").addEventListener("click",()=>normalizedRole()==="kepala_sekolah"?showSupervisionArea("PERANGKAT"):showCurriculumArea());el("openProtaButton").addEventListener("click",()=>normalizedRole()==="kepala_sekolah"?showSupervisionArea("PROTA"):showProgramArea("PROTA"));el("openPromesButton").addEventListener("click",()=>normalizedRole()==="kepala_sekolah"?showSupervisionArea("PROMES"):showProgramArea("PROMES"));el("backDashboardButton").addEventListener("click",showDashboard);el("backCurriculumButton").addEventListener("click",showDashboard);
+el("openAssessmentButton").addEventListener("click",()=>normalizedRole()==="kepala_sekolah"?showSupervisionArea("ASESMEN"):showAssessmentArea());el("openUserManagementButton")?.addEventListener("click",showUserManagementArea);el("reloadUsersButton")?.addEventListener("click",loadManagedUsers);el("saveInvitationButton")?.addEventListener("click",saveInvitation);el("reloadInvitationsButton")?.addEventListener("click",loadInvitations);el("backUserManagementButton")?.addEventListener("click",showDashboard);el("saveAssignmentButton")?.addEventListener("click",saveAssignment);el("cancelAssignmentEditButton")?.addEventListener("click",resetAssignmentForm);el("reloadAssignmentsButton")?.addEventListener("click",loadAssignments);el("assignmentReportYear")?.addEventListener("change",loadAssignments);el("printAssignmentReportButton")?.addEventListener("click",printAssignmentReport);el("previewAssignmentReportButton")?.addEventListener("click",previewAssignmentReport);el("downloadAssignmentReportWordButton")?.addEventListener("click",downloadAssignmentReportWord);el("previewTeacherDecreeButton")?.addEventListener("click",()=>printTeacherDecree("preview"));el("printTeacherDecreeButton")?.addEventListener("click",()=>printTeacherDecree("pdf"));el("downloadTeacherDecreeWordButton")?.addEventListener("click",()=>printTeacherDecree("word"));el("openSIPBDButton")?.addEventListener("click",showSIPBDArea);el("backSIPBDDashboard")?.addEventListener("click",showDashboard);el("openCurriculumButton").addEventListener("click",()=>normalizedRole()==="kepala_sekolah"?showSupervisionArea("PERANGKAT"):showCurriculumArea());el("openProtaButton").addEventListener("click",()=>normalizedRole()==="kepala_sekolah"?showSupervisionArea("PROTA"):showProgramArea("PROTA"));el("openPromesButton").addEventListener("click",()=>normalizedRole()==="kepala_sekolah"?showSupervisionArea("PROMES"):showProgramArea("PROMES"));el("backDashboardButton").addEventListener("click",showDashboard);el("backCurriculumButton").addEventListener("click",showDashboard);
 
-// MANAJEMEN PENGGUNA — hanya Kepala Sekolah
+// UNDANGAN PENGGUNA — Admin aktif melalui RPC Supabase
+async function loadInvitations(){
+ if(normalizedRole()!=="admin")return;
+ const host=el("invitationsList");if(!host)return;host.innerHTML='<div class="empty">Memuat daftar undangan...</div>';
+ const {data,error}=await client.rpc("rgc_admin_list_invitations");
+ if(error){host.innerHTML='<div class="message error">Daftar undangan gagal dimuat: '+safeText(error.message)+'</div>';return}
+ const rows=Array.isArray(data)?data:[];host.innerHTML="";
+ if(!rows.length){host.innerHTML='<div class="empty">Belum ada undangan. Isi form di atas untuk mengundang pengguna.</div>';return}
+ rows.forEach(item=>{
+  const card=document.createElement("article");card.className="admin-user-card";
+  const top=document.createElement("div");top.className="admin-user-top";
+  const identity=document.createElement("div");identity.className="admin-user-identity";
+  const avatar=document.createElement("div");avatar.className="admin-user-avatar";avatar.textContent=(item.invitee_name||item.email||"U").trim().slice(0,1).toUpperCase();
+  const detail=document.createElement("div");const name=document.createElement("h3");name.textContent=item.invitee_name||"Nama belum diisi";const email=document.createElement("p");email.textContent=item.email;detail.append(name,email);identity.append(avatar,detail);
+  const status=document.createElement("span");const used=!!item.used_at;status.className="admin-status "+(used?"active":"pending");status.textContent=used?"SUDAH MENDAFTAR":"BELUM MENDAFTAR";top.append(identity,status);card.append(top);
+  const role=document.createElement("p");role.className="small-note";role.textContent="Peran: "+({guru:"Guru",kepala_sekolah:"Kepala Sekolah",bendahara:"Bendahara",admin:"Admin / Operator"}[item.role]||item.role)+" · Dibuat: "+(item.created_at?new Date(item.created_at).toLocaleString("id-ID"):"-");card.append(role);
+  if(!used){const edit=document.createElement("button");edit.type="button";edit.className="secondary";edit.textContent="Gunakan data ini untuk memperbarui undangan";edit.addEventListener("click",()=>{el("invitationName").value=item.invitee_name||"";el("invitationEmail").value=item.email||"";el("invitationRole").value=item.role||"guru";el("invitationName").focus()});card.append(edit)}
+  host.append(card);
+ });
+}
+async function saveInvitation(){
+ const name=el("invitationName").value.trim(),email=el("invitationEmail").value.trim().toLowerCase(),role=el("invitationRole").value,button=el("saveInvitationButton");
+ if(!name||!email){showMessage("invitationMessage","Nama dan email calon pengguna wajib diisi.","error");return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showMessage("invitationMessage","Format email belum benar.","error");return}
+ button.disabled=true;button.textContent="Menyimpan...";
+ const {data,error}=await client.rpc("rgc_admin_create_invitation",{p_name:name,p_email:email,p_role:role});
+ button.disabled=false;button.textContent="＋ Simpan Undangan";
+ if(error){showMessage("invitationMessage","Undangan gagal disimpan: "+error.message,"error");return}
+ showMessage("invitationMessage","Undangan berhasil disimpan untuk "+email+". Calon pengguna sekarang dapat mendaftar dengan email tersebut.","success");
+ el("invitationName").value="";el("invitationEmail").value="";el("invitationRole").value="guru";await loadInvitations();
+}
+
+// MANAJEMEN PENGGUNA — hanya Admin / Operator Sekolah
 async function showUserManagementArea(){
  if(normalizedRole()!=="admin"){alert("Menu Manajemen Pengguna hanya dapat diakses Admin / Operator Sekolah.");showDashboard();return}
- hideAllAreas();el("userManagementArea").classList.remove("hidden");await loadManagedUsers();await initAssignmentForm();
+ hideAllAreas();el("userManagementArea").classList.remove("hidden");await loadInvitations();await loadManagedUsers();await initAssignmentForm();
 }
 async function loadManagedUsers(){
  if(normalizedRole()!=="admin")return;
