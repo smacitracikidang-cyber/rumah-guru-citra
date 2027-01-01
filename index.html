@@ -448,6 +448,43 @@ footer{background:#f8fafc;border-top:1px solid #e1e8f0}
 <details open=""><summary>1. Masuk dan mengenali dashboard</summary><ol><li>Buka alamat aplikasi SIPBD–RGC dan masuk menggunakan email serta kata sandi yang telah didaftarkan.</li><li>Periksa nama dan peran akun pada dashboard. Menu yang tampil mengikuti hak akses akun.</li><li>Pilih menu pekerjaan. Gunakan tombol <b>Kembali ke Dashboard</b> setelah menyelesaikan satu bagian.</li><li>Simpan pekerjaan secara berkala dan periksa pesan berhasil atau gagal sebelum berpindah menu.</li></ol><p><b>Jika tidak dapat masuk:</b> periksa email dan kata sandi, pastikan akun telah disetujui dan aktif, lalu hubungi Admin/Operator sekolah.</p></details>
 <details><summary>2. Cara menggunakan panduan ini</summary><ol><li>Gunakan kolom pencarian untuk menemukan istilah atau menu.</li><li>Buka judul panduan untuk membaca langkah-langkahnya.</li><li>Ikuti urutan dari atas ke bawah dan cocokkan dengan tampilan aplikasi.</li><li>Gunakan tautan referensi resmi untuk membaca ketentuan atau melihat contoh tambahan.</li></ol></details>
 </section>
+<section class="help-section" data-roles="guru admin kepala_sekolah bendahara">
+<h3>🧾 Panduan Pendaftaran Akun dan Aktivasi Pengguna RGC</h3>
+<p class="help-warning"><b>Penting:</b> pendaftaran RGC menggunakan email yang lebih dahulu diizinkan dan ditetapkan perannya oleh pengelola sekolah. Formulir pendaftaran tidak memberi pengguna hak untuk memilih atau menaikkan perannya sendiri.</p>
+<details open><summary>A. Persiapan sebelum mendaftar (semua calon pengguna)</summary><ol>
+<li>Pastikan sudah menerima konfirmasi dari Admin/Operator Sekolah bahwa alamat email pribadi/kerja yang akan digunakan telah didaftarkan sebagai email yang diizinkan.</li>
+<li>Pastikan peran yang diminta sudah benar: Guru, Admin, Kepala Sekolah, atau Bendahara. Peran ditetapkan oleh pengelola, bukan dipilih sendiri pada formulir pendaftaran.</li>
+<li>Siapkan akses ke email tersebut untuk menerima pesan verifikasi dari Supabase/RGC.</li>
+<li>Siapkan kata sandi minimal 6 karakter sesuai ketentuan formulir. Jangan membagikan kata sandi kepada siapa pun.</li></ol></details>
+<details><summary>B. Langkah calon pengguna membuat akun</summary><ol>
+<li>Buka alamat aplikasi RGC melalui browser.</li>
+<li>Pada halaman masuk, buka bagian/formulir <b>Pendaftaran Guru</b> (formulir pendaftaran akun RGC).</li>
+<li>Isi <b>Nama Lengkap</b> sesuai identitas pengguna.</li>
+<li>Isi <b>Email</b> persis sama dengan alamat email yang sudah diizinkan oleh Admin/Operator. Perhatikan ejaan dan domain email.</li>
+<li>Isi <b>Kata Sandi</b> minimal 6 karakter, lalu klik <b>Daftar</b> satu kali.</li>
+<li>Baca pesan hasil pendaftaran. Jika berhasil, buka kotak masuk email dan ikuti tautan verifikasi apabila sistem mengirimkannya. Periksa folder Spam/Junk bila pesan tidak terlihat.</li>
+<li>Setelah verifikasi, kembali ke RGC dan coba masuk menggunakan email serta kata sandi yang didaftarkan. Akun mungkin belum dapat masuk sampai Admin mengaktifkannya.</li></ol></details>
+<details><summary>C. Proses Admin/Operator memeriksa dan mengaktifkan akun</summary><ol>
+<li>Admin masuk menggunakan akun Admin/Operator Sekolah yang aktif.</li>
+<li>Buka menu <b>Manajemen Pengguna</b> pada Dashboard.</li>
+<li>Periksa nama, email, dan peran akun baru. Cocokkan dengan permohonan/konfirmasi dari calon pengguna sekolah.</li>
+<li>Pastikan akun yang akan diaktifkan memang milik personel yang berhak. Jangan mengaktifkan akun yang tidak dikenal atau salah peran.</li>
+<li>Untuk akun Guru yang menunggu aktivasi, gunakan tombol aktivasi/persetujuan yang tersedia pada daftar pengguna. Periksa kembali statusnya setelah tindakan.</li>
+<li>Akun Admin, Kepala Sekolah, dan Bendahara tetap memiliki peran terpisah. Jika ada kesalahan peran atau akun non-Guru yang belum aktif, jangan mengubahnya menjadi Guru; koordinasikan koreksi melalui pengelola sistem yang berwenang.</li>
+<li>Beritahu pengguna bahwa akun sudah aktif. Minta pengguna login dan memastikan nama serta peran yang tampil sudah benar.</li></ol><p class="help-warning">Pada versi aplikasi ini, daftar email yang diizinkan merupakan prasyarat pendaftaran. Jika email belum diizinkan, Admin perlu meminta pengelola teknis memperbarui daftar izin melalui mekanisme administrasi Supabase yang berwenang; jangan meminta calon pengguna mencoba email lain atau membuat akun berulang.</p></details>
+<details><summary>D. Perbedaan status akun</summary><ul>
+<li><b>Email belum diizinkan:</b> pendaftaran ditolak oleh sistem. Hubungi Admin/Operator untuk memeriksa email dan peran yang didaftarkan.</li>
+<li><b>Pendaftaran berhasil, tetapi belum verifikasi email:</b> periksa kotak masuk/Spam dan selesaikan verifikasi jika diminta.</li>
+<li><b>Akun menunggu aktivasi:</b> Admin perlu memeriksa dan mengaktifkan akun sesuai kewenangan.</li>
+<li><b>Akun tidak aktif atau login ditolak:</b> minta Admin memeriksa status akun; jangan membuat akun duplikat.</li>
+<li><b>Nama atau peran salah:</b> hentikan penggunaan untuk pekerjaan resmi dan minta Admin/pengelola sistem memperbaiki data melalui prosedur yang sah.</li></ul></details>
+<details><summary>E. Solusi kendala pendaftaran dan login</summary><ul>
+<li><b>Pesan email tidak diizinkan:</b> cocokkan email dengan yang diberikan kepada Admin, termasuk titik, angka, dan domain.</li>
+<li><b>Email sudah terdaftar:</b> jangan mendaftar ulang. Gunakan login atau prosedur pemulihan kata sandi yang tersedia.</li>
+<li><b>Tidak menerima email verifikasi:</b> cek Spam/Junk, pastikan alamat benar, dan tunggu beberapa saat sebelum meminta bantuan.</li>
+<li><b>Login ditolak setelah daftar:</b> sampaikan kepada Admin nama dan email akun serta pesan kesalahan; jangan mengirim kata sandi.</li>
+<li><b>Masih gagal:</b> kirim tangkapan layar pesan kesalahan kepada Admin dengan menyembunyikan informasi sensitif.</li></ul></details>
+</section>
 <section class="help-section" data-roles="guru">
 <h3>👩‍🏫 Manual Book Guru</h3>
 <details open=""><summary>1. Menelaah Capaian Pembelajaran (CP)</summary><ol><li>Pilih mata pelajaran dan kelas/fase pada menu Perangkat Pembelajaran.</li><li>Baca CP sesuai fase: kelas X menggunakan Fase E; kelas XI–XII menggunakan Fase F.</li><li>Periksa elemen dan keseluruhan rumusan CP, bukan hanya judulnya.</li><li>Pastikan sumber dan tahun dokumen CP sesuai ketentuan terbaru. Tandai verifikasi hanya setelah memeriksa sumber resmi.</li><li>Analisis kompetensi dan lingkup materi yang perlu dicapai peserta didik.</li></ol><p class="help-warning">Jangan mengubah atau mengaku sebagai rumusan resmi CP. Jika membuat parafrasa untuk keperluan kerja, beri label analisis guru.</p></details>
