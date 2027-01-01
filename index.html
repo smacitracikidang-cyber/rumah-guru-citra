@@ -435,6 +435,18 @@ footer{background:#f8fafc;border-top:1px solid #e1e8f0}
  <div class="actions"><button type="button" id="reloadUsersButton" class="secondary">Muat Ulang Daftar Pengguna</button><button type="button" id="backUserManagementButton" class="secondary">Kembali ke Dashboard</button></div>
  <div id="userManagementMessage" class="message hidden"></div>
  <div id="managedUsersList" class="module">Memuat daftar pengguna...</div>
+ <hr style="margin:24px 0;border:0;border-top:1px solid #e2e8f0">
+ <div class="workspace-head"><h2>📚 Penugasan Guru</h2><p class="small-note">Atur mata pelajaran, kelas/rombel, jumlah JP per minggu, dan tahun pelajaran. Pengaturan wali kelas belum termasuk tahap ini.</p></div>
+ <div class="admin-user-form" id="assignmentForm">
+  <label>Guru<select id="assignmentTeacher"><option value="">Pilih Guru</option></select></label>
+  <label>Mata pelajaran<input id="assignmentSubject" type="text" maxlength="120" placeholder="Contoh: Ekonomi"></label>
+  <label>Kelas<select id="assignmentClass"><option value="X">X</option><option value="XI">XI</option><option value="XII">XII</option></select></label>
+  <label>Jumlah JP per minggu<input id="assignmentJP" type="number" min="0" max="60" value="0"></label>
+  <label>Tahun pelajaran<input id="assignmentYear" type="text" value="2026/2027" maxlength="9"></label>
+  <label>Status penugasan<select id="assignmentActive"><option value="true">Aktif</option><option value="false">Tidak aktif</option></select></label>
+ </div>
+ <div class="admin-user-actions"><button type="button" id="saveAssignmentButton">Simpan Penugasan</button><button type="button" id="cancelAssignmentEditButton" class="secondary" style="display:none">Batal Edit</button><button type="button" id="reloadAssignmentsButton" class="secondary">Muat Ulang Penugasan</button></div>
+ <div id="assignmentMessage" class="message hidden"></div><div id="assignmentsList" class="module">Memuat penugasan...</div>
 </section>
 </main>
 
@@ -693,12 +705,12 @@ el("signupForm").addEventListener("submit",async e=>{e.preventDefault();hideMess
 async function loadDashboard(user){const {data:profile,error}=await client.from("profiles").select("full_name,email,role,is_active").eq("id",user.id).single();if(error||!profile){await client.auth.signOut();currentUser=null;currentProfile=null;showAuth();showMessage("loginMessage","Profil pengguna belum ditemukan atau belum dapat diakses. Hubungi administrator. "+(error?.message||""),"error");return}if(profile.is_active===false){await client.auth.signOut();currentUser=null;currentProfile=null;showAuth();showMessage("loginMessage","Akun RGC sedang nonaktif. Silakan hubungi Kepala Sekolah/Admin.","error");return}currentUser=user;currentProfile=profile;showDashboard()}
 
 // NAVIGASI
-el("openAssessmentButton").addEventListener("click",()=>normalizedRole()==="kepala_sekolah"?showSupervisionArea("ASESMEN"):showAssessmentArea());el("openUserManagementButton")?.addEventListener("click",showUserManagementArea);el("reloadUsersButton")?.addEventListener("click",loadManagedUsers);el("backUserManagementButton")?.addEventListener("click",showDashboard);el("openSIPBDButton")?.addEventListener("click",showSIPBDArea);el("backSIPBDDashboard")?.addEventListener("click",showDashboard);el("openCurriculumButton").addEventListener("click",()=>normalizedRole()==="kepala_sekolah"?showSupervisionArea("PERANGKAT"):showCurriculumArea());el("openProtaButton").addEventListener("click",()=>normalizedRole()==="kepala_sekolah"?showSupervisionArea("PROTA"):showProgramArea("PROTA"));el("openPromesButton").addEventListener("click",()=>normalizedRole()==="kepala_sekolah"?showSupervisionArea("PROMES"):showProgramArea("PROMES"));el("backDashboardButton").addEventListener("click",showDashboard);el("backCurriculumButton").addEventListener("click",showDashboard);
+el("openAssessmentButton").addEventListener("click",()=>normalizedRole()==="kepala_sekolah"?showSupervisionArea("ASESMEN"):showAssessmentArea());el("openUserManagementButton")?.addEventListener("click",showUserManagementArea);el("reloadUsersButton")?.addEventListener("click",loadManagedUsers);el("backUserManagementButton")?.addEventListener("click",showDashboard);el("saveAssignmentButton")?.addEventListener("click",saveAssignment);el("cancelAssignmentEditButton")?.addEventListener("click",resetAssignmentForm);el("reloadAssignmentsButton")?.addEventListener("click",loadAssignments);el("openSIPBDButton")?.addEventListener("click",showSIPBDArea);el("backSIPBDDashboard")?.addEventListener("click",showDashboard);el("openCurriculumButton").addEventListener("click",()=>normalizedRole()==="kepala_sekolah"?showSupervisionArea("PERANGKAT"):showCurriculumArea());el("openProtaButton").addEventListener("click",()=>normalizedRole()==="kepala_sekolah"?showSupervisionArea("PROTA"):showProgramArea("PROTA"));el("openPromesButton").addEventListener("click",()=>normalizedRole()==="kepala_sekolah"?showSupervisionArea("PROMES"):showProgramArea("PROMES"));el("backDashboardButton").addEventListener("click",showDashboard);el("backCurriculumButton").addEventListener("click",showDashboard);
 
 // MANAJEMEN PENGGUNA — hanya Kepala Sekolah
 async function showUserManagementArea(){
  if(normalizedRole()!=="admin"){alert("Menu Manajemen Pengguna hanya dapat diakses Admin / Operator Sekolah.");showDashboard();return}
- hideAllAreas();el("userManagementArea").classList.remove("hidden");await loadManagedUsers();
+ hideAllAreas();el("userManagementArea").classList.remove("hidden");await loadManagedUsers();await initAssignmentForm();
 }
 async function loadManagedUsers(){
  if(normalizedRole()!=="admin")return;
@@ -746,6 +758,21 @@ async function loadManagedUsers(){
  });
 }
 
+// PENUGASAN GURU — dikelola Admin
+let editingAssignmentId=null;
+async function loadAssignments(){
+ if(normalizedRole()!=="admin")return;
+ const host=el("assignmentsList");if(!host)return;host.innerHTML='<div class="empty">Memuat penugasan...</div>';
+ const {data,error}=await client.from("teacher_assignments").select("id,teacher_id,subject,class_level,weekly_jp,academic_year,is_active").order("academic_year",{ascending:false}).order("class_level");
+ if(error){host.innerHTML='<div class="message error">Penugasan gagal dimuat: '+safeText(error.message)+'</div>';return}
+ const {data:profiles,error:profileError}=await client.from("profiles").select("id,full_name,email").eq("role","guru").order("full_name");
+ const names=new Map((profiles||[]).map(x=>[x.id,x.full_name||x.email||"Guru"]));host.innerHTML="";
+ if(!data?.length){host.innerHTML='<div class="empty">Belum ada penugasan Guru.</div>';return}
+ data.forEach(a=>{const card=document.createElement("article");card.className="admin-user-card";const title=document.createElement("h3");title.textContent=(names.get(a.teacher_id)||"Guru")+" — "+a.subject;const detail=document.createElement("p");detail.className="small-note";detail.textContent="Kelas "+a.class_level+" · "+a.weekly_jp+" JP/minggu · TP "+a.academic_year+" · "+(a.is_active?"Aktif":"Tidak aktif");const actions=document.createElement("div");actions.className="admin-user-actions";const edit=document.createElement("button");edit.type="button";edit.className="secondary";edit.textContent="Edit";edit.addEventListener("click",()=>{editingAssignmentId=a.id;el("assignmentTeacher").value=a.teacher_id;el("assignmentSubject").value=a.subject;el("assignmentClass").value=a.class_level;el("assignmentJP").value=a.weekly_jp;el("assignmentYear").value=a.academic_year;el("assignmentActive").value=String(a.is_active);el("saveAssignmentButton").textContent="Perbarui Penugasan";el("cancelAssignmentEditButton").style.display="inline-flex";el("assignmentForm").scrollIntoView({behavior:"smooth",block:"center"})});const toggle=document.createElement("button");toggle.type="button";toggle.className="secondary";toggle.textContent=a.is_active?"Nonaktifkan":"Aktifkan";toggle.addEventListener("click",async()=>{toggle.disabled=true;const {error:e}=await client.from("teacher_assignments").update({is_active:!a.is_active,updated_at:new Date().toISOString()}).eq("id",a.id);if(e){showMessage("assignmentMessage","Gagal mengubah status: "+e.message,"error");toggle.disabled=false;return}await loadAssignments()});actions.append(edit,toggle);card.append(title,detail,actions);host.append(card)})
+}
+async function initAssignmentForm(){const {data,error}=await client.from("profiles").select("id,full_name,email").eq("role","guru").order("full_name");const sel=el("assignmentTeacher");sel.innerHTML='<option value="">Pilih Guru</option>';(data||[]).forEach(u=>{const o=document.createElement("option");o.value=u.id;o.textContent=u.full_name||u.email||"Guru";sel.append(o)});if(error)showMessage("assignmentMessage","Daftar Guru gagal dimuat: "+error.message,"error");await loadAssignments()}
+function resetAssignmentForm(){editingAssignmentId=null;el("assignmentTeacher").value="";el("assignmentSubject").value="";el("assignmentClass").value="X";el("assignmentJP").value="0";el("assignmentYear").value="2026/2027";el("assignmentActive").value="true";el("saveAssignmentButton").textContent="Simpan Penugasan";el("cancelAssignmentEditButton").style.display="none"}
+async function saveAssignment(){if(normalizedRole()!=="admin")return;const teacher_id=el("assignmentTeacher").value,subject=el("assignmentSubject").value.trim(),weekly_jp=Number(el("assignmentJP").value),academic_year=el("assignmentYear").value.trim();if(!teacher_id||!subject||!academic_year||!Number.isInteger(weekly_jp)||weekly_jp<0||weekly_jp>60){showMessage("assignmentMessage","Lengkapi Guru, mata pelajaran, tahun pelajaran, dan jumlah JP (0–60).","error");return}const payload={teacher_id,subject,class_level:el("assignmentClass").value,weekly_jp,academic_year,is_active:el("assignmentActive").value==="true",created_by:currentUser.id,updated_at:new Date().toISOString()};const btn=el("saveAssignmentButton");btn.disabled=true;btn.textContent="Menyimpan...";const result=editingAssignmentId?await client.from("teacher_assignments").update(payload).eq("id",editingAssignmentId):await client.from("teacher_assignments").insert(payload);btn.disabled=false;if(result.error){btn.textContent=editingAssignmentId?"Perbarui Penugasan":"Simpan Penugasan";showMessage("assignmentMessage","Gagal menyimpan penugasan: "+result.error.message,"error");return}showMessage("assignmentMessage","Penugasan Guru berhasil disimpan.","success");resetAssignmentForm();await loadAssignments()}
 // PEMANTAUAN DAN SUPERVISI KEPALA SEKOLAH
 let activeSupervisionType="ASESMEN";
 const supervisionTypeNames={ASESMEN:"Asesmen Pembelajaran",PERANGKAT:"Perangkat Pembelajaran",PROTA:"Program Tahunan (PROTA)",PROMES:"Program Semester (PROMES)"};
