@@ -465,6 +465,21 @@ footer{background:#f8fafc;border-top:1px solid #e1e8f0}
 #userManagementArea hr{border-color:#dce5ee!important;margin:25px 0!important}
 @media(max-width:760px){#userManagementArea #managedUsersList{grid-template-columns:1fr}#userManagementArea #managedUsersList>.admin-user-summary{grid-template-columns:repeat(2,minmax(0,1fr))}#userManagementArea .admin-user-form,#userManagementArea #assignmentForm.admin-user-form{grid-template-columns:1fr 1fr}#userManagementArea>.card.full>.actions{justify-content:stretch}#userManagementArea>.card.full>.actions button{flex:1}}
 @media(max-width:480px){#userManagementArea{margin:8px auto 22px}#userManagementArea>.card.full{padding:13px;border-radius:15px}#userManagementArea .admin-user-form,#userManagementArea #assignmentForm.admin-user-form,#userManagementArea .admin-user-card .admin-user-form{grid-template-columns:1fr}#userManagementArea #managedUsersList>.admin-user-summary{gap:7px}#userManagementArea .admin-user-stat{padding:11px;min-height:70px}#userManagementArea .admin-user-stat strong{font-size:23px}#userManagementArea .admin-user-stat span{font-size:10px}#userManagementArea .admin-user-card{padding:13px}#userManagementArea>.card.full>.actions{flex-direction:column}}
+
+/* Admin dashboard: menu lipat agar tampilan awal ringkas */
+#userManagementArea .admin-fold{display:block;margin:12px 0;border:1px solid #dce5ef;border-radius:15px;background:#fff;overflow:hidden;box-shadow:0 3px 12px rgba(24,47,78,.035)}
+#userManagementArea .admin-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:16px 18px;color:#193a59;font-weight:750;font-size:15px;background:linear-gradient(100deg,#f7faff,#fff);min-height:54px}
+#userManagementArea .admin-fold>summary::-webkit-details-marker{display:none}
+#userManagementArea .admin-fold>summary:after{content:'＋';display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:9px;background:#eaf2fb;color:#245985;font-size:19px}
+#userManagementArea .admin-fold[open]>summary:after{content:'−'}
+#userManagementArea .admin-fold>summary small{font-weight:500;color:#718096;font-size:11px;margin-left:auto;text-align:right}
+#userManagementArea .admin-fold[open]>summary{border-bottom:1px solid #e8eef5}
+#userManagementArea .admin-fold>#invitationModule{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+#userManagementArea #adminUsersFold #managedUsersList{margin:0;padding:15px;border:0;background:transparent}
+#userManagementArea #adminAssignmentFold>.workspace-head,#userManagementArea #adminAssignmentFold>#assignmentForm,#userManagementArea #adminAssignmentFold>.admin-user-actions,#userManagementArea #adminAssignmentFold>.message,#userManagementArea #adminAssignmentFold>#assignmentReportSummary,#userManagementArea #adminAssignmentFold>#assignmentReportTable,#userManagementArea #adminAssignmentFold>#assignmentsList{margin-left:15px;margin-right:15px}
+#userManagementArea #adminAssignmentFold>.workspace-head:first-of-type{margin-top:16px}
+#userManagementArea #adminAssignmentFold>#assignmentsList{margin-bottom:16px}
+@media(max-width:650px){#userManagementArea .admin-fold>summary{align-items:flex-start;padding:14px;flex-wrap:wrap}#userManagementArea .admin-fold>summary small{order:3;flex:1 1 100%;text-align:left;margin-left:0}#userManagementArea .admin-fold>summary:after{margin-left:auto}}
 </style>
 </head>
 <body>
@@ -726,6 +741,7 @@ footer{background:#f8fafc;border-top:1px solid #e1e8f0}
 <div class="workspace-head"><h2>👥 Manajemen Seluruh Pengguna</h2><p class="small-note">Khusus Admin / Operator Sekolah. Daftar mencakup seluruh akun. Kategori kepegawaian: Guru untuk role Guru dan Guru BK; Tendik untuk role Admin, Kepala Sekolah, Kurikulum, dan Bendahara. Hak akses akun tetap dibedakan berdasarkan role.</p></div>
 <div class="actions"><button class="secondary" id="reloadUsersButton" type="button">Muat Ulang Daftar Pengguna</button><button class="secondary" id="backUserManagementButton" type="button">Kembali ke Dashboard</button></div>
 <div class="message hidden" id="userManagementMessage"></div>
+<details class="admin-fold" id="adminInvitationFold"><summary><span>✉️ Undangan / Pendaftaran Pengguna</span><small>Buka untuk membuat undangan dan melihat status pendaftaran</small></summary>
 <section class="module" id="invitationModule" style="border:1px solid #d9e5f2;border-radius:14px;margin:16px 0;background:#f8fbff">
  <div class="workspace-head"><h3>✉️ Undangan / Pendaftaran Pengguna</h3><p class="small-note">Admin menetapkan email dan peran sebelum calon pengguna membuat akun RGC. Pengguna tidak memilih perannya sendiri.</p></div>
  <div class="admin-user-form">
@@ -737,8 +753,11 @@ footer{background:#f8fafc;border-top:1px solid #e1e8f0}
  <div class="message hidden" id="invitationMessage" aria-live="polite"></div>
  <div class="module" id="invitationsList" style="margin-top:12px">Memuat daftar undangan...</div>
 </section>
+</details>
+<details class="admin-fold" id="adminUsersFold"><summary><span>👥 Daftar dan Aktivasi Pengguna</span><small>Buka untuk melihat akun, status aktif, dan mengelola pengguna</small></summary>
 <div class="module" id="managedUsersList">Memuat daftar pengguna...</div>
-<hr style="margin:24px 0;border:0;border-top:1px solid #e2e8f0"/>
+</details>
+<details class="admin-fold" id="adminAssignmentFold"><summary><span>📚 Penugasan dan Rekap Guru</span><small>Buka untuk mengatur mata pelajaran, kelas, JP, dan mencetak rekap</small></summary>
 <div class="workspace-head"><h2>📚 Penugasan Guru</h2><p class="small-note">Atur mata pelajaran, kelas/rombel, jumlah JP per minggu, dan tahun pelajaran. Pengaturan wali kelas belum termasuk tahap ini.</p></div>
 <div class="admin-user-form" id="assignmentForm">
 <label>Guru<select id="assignmentTeacher"><option value="">Pilih Guru</option></select></label>
@@ -756,6 +775,7 @@ footer{background:#f8fafc;border-top:1px solid #e1e8f0}
 <div class="module" id="assignmentReportTable" style="overflow-x:auto"></div>
 <div class="workspace-head" style="margin-top:24px"><h2>Daftar Detail Penugasan</h2></div>
 <div class="module" id="assignmentsList">Memuat penugasan...</div>
+</details>
 </section>
 </main>
 <main class="container hidden" id="sipbdArea">
