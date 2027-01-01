@@ -1067,73 +1067,56 @@ async function loadAdminArchive(){
  try{
   requireAdmin();
   const host=el("archiveList");
-  host.textContent="Memuat data aktif dan arsip...";
-  const active=[],archived=[],errors=[];
+  host.textContent="Memuat data yang benar-benar sudah diarsipkan...";
+  const archived=[],errors=[];
   const rq=await client.from("rgc_archive_requests").select("id,table_name,record_id,owner_id,request_type,status,requested_at,owner_confirmed_at").in("status",["pending","owner_confirmed"]).order("requested_at",{ascending:false});
   if(rq.error)throw new Error("Permintaan arsip gagal dimuat: "+rq.error.message);
   const requestMap=new Map((rq.data||[]).map(x=>[x.table_name+":"+x.record_id,x]));
   for(const item of ARCHIVE_TABLES){
    const columns=({assessments:"id,title,subject,class_level,assessment_type,academic_year,archived_at,created_at",curriculum_documents:"id,title,subject,class_level,document_type,phase,archived_at,created_at",sipbd_school_profile_imports:"id,file_name,archived_at,imported_at",sipbd_rkjp_plans:"id,planning_period,source_file_name,archived_at,created_at",sipbd_rkjm_plans:"id,planning_period,source_file_name,archived_at,created_at",sipbd_rkt_plans:"id,planning_year,source_file_name,archived_at,created_at"})[item.table];
-   const [a,z]=await Promise.all([
-    client.from(item.table).select(columns).is("archived_at",null).limit(100),
-    client.from(item.table).select(columns).not("archived_at","is",null).order("archived_at",{ascending:false}).limit(100)
-   ]);
-   if(a.error||z.error){
-    const e=a.error||z.error;
-    if(/column .* does not exist/i.test(e.message)){
-     const [af,zf]=await Promise.all([
-      client.from(item.table).select("id,archived_at").is("archived_at",null).limit(100),
-      client.from(item.table).select("id,archived_at").not("archived_at","is",null).limit(100)
-     ]);
-     if(af.error||zf.error){errors.push(item.label+": "+(af.error||zf.error).message);continue;}
-     (af.data||[]).forEach(r=>active.push({...r,_table:item.table,_label:item.label}));
-     (zf.data||[]).forEach(r=>archived.push({...r,_table:item.table,_label:item.label}));
-    }else{errors.push(item.label+": "+e.message);continue;}
+   const z=await client.from(item.table).select(columns).not("archived_at","is",null).order("archived_at",{ascending:false}).limit(100);
+   if(z.error){
+    if(/column .* does not exist/i.test(z.error.message)){
+     const fallback=await client.from(item.table).select("id,archived_at").not("archived_at","is",null).limit(100);
+     if(fallback.error){errors.push(item.label+": "+fallback.error.message);continue;}
+     (fallback.data||[]).filter(r=>r.archived_at!==null).forEach(r=>archived.push({...r,_table:item.table,_label:item.label}));
+    }else{errors.push(item.label+": "+z.error.message);continue;}
    }else{
-    (a.data||[]).forEach(r=>active.push({...r,_table:item.table,_label:item.label}));
-    (z.data||[]).forEach(r=>archived.push({...r,_table:item.table,_label:item.label}));
+    (z.data||[]).filter(r=>r.archived_at!==null).forEach(r=>archived.push({...r,_table:item.table,_label:item.label}));
    }
   }
   host.innerHTML="";
-  const makeSection=(title,rows,isArchived)=>{
-   // Penyaringan kedua di sisi tampilan: status arsip selalu ditentukan oleh archived_at.
-   // Ini mencegah data aktif masuk ke daftar arsip meskipun hasil query berubah atau tercampur.
-   const visibleRows=(rows||[]).filter(r=>isArchived?Boolean(r.archived_at):!r.archived_at);
-   const section=document.createElement("section");
-   section.className="module";
-   const heading=document.createElement("h3");
-   heading.textContent=title+" ("+visibleRows.length+")";
-   section.append(heading);
-   if(!visibleRows.length){const empty=document.createElement("p");empty.className="small-note";empty.textContent=isArchived?"Belum ada data yang diarsipkan.":"Tidak ada data aktif yang dapat ditampilkan.";section.append(empty);return section;}
-   visibleRows.sort((a,b)=>String(isArchived?b.archived_at||"":b.created_at||"").localeCompare(String(isArchived?a.archived_at||"":a.created_at||"")));
-   visibleRows.forEach(r=>{
-    const card=document.createElement("article");card.className="admin-user-card";
-    const h=document.createElement("h4");h.textContent=r.title||r.source_file_name||r.file_name||r._label+" · "+String(r.id).slice(0,8);
-    const meta=document.createElement("p");meta.className="small-note";
-    meta.textContent=[r._label,r.subject,r.class_level?"Kelas "+r.class_level:"",r.document_type,r.assessment_type,r.academic_year,r.phase,r.planning_period,r.planning_year,isArchived&&r.archived_at?"Diarsipkan "+new Date(r.archived_at).toLocaleString("id-ID"):""].filter(Boolean).join(" · ");
-    const actions=document.createElement("div");actions.className="admin-user-actions";
-    if(isArchived){
-     const request=requestMap.get(r._table+":"+r.id);
-     const requestInfo=document.createElement("p");requestInfo.className="small-note";
-     requestInfo.textContent=request?`Pemilik: ${String(request.owner_id).slice(0,8)} · Permintaan: ${request.request_type==="restore"?"Pemulihan":"Hapus permanen"} · Status: ${request.status}`:"Belum ada permintaan pemilik.";card.append(requestInfo);
-     if(request?.request_type==="restore"&&request.status==="pending"){
-      const restore=document.createElement("button");restore.type="button";restore.className="secondary";restore.textContent="Setujui Pemulihan";
-      restore.addEventListener("click",async()=>{if(!confirm("Setujui permintaan pemulihan dari pemilik data ini?"))return;restore.disabled=true;const x=await client.rpc("rgc_admin_restore_record",{p_table:r._table,p_id:r.id});if(x.error){showMessage("archiveMessage","Gagal memulihkan: "+x.error.message,"error");restore.disabled=false;return}showMessage("archiveMessage","Data berhasil dipulihkan sesuai permintaan pemilik.","success");await loadAdminArchive()});actions.append(restore);
-     }
-     if(request?.request_type==="permanent_delete"&&request.status==="owner_confirmed"){
-      const del=document.createElement("button");del.type="button";del.className="danger";del.textContent="Laksanakan Hapus Permanen";
-      del.addEventListener("click",async()=>{const warning=r._table==="assessments"?"\nPERHATIAN: soal dan seluruh respons siswa terkait juga akan terhapus permanen.":"";if(!confirm("Pemilik telah mengonfirmasi. Laksanakan penghapusan permanen?"+warning))return;if(prompt('Ketik HAPUS untuk konfirmasi terakhir:')!=="HAPUS")return;del.disabled=true;const x=await client.rpc("rgc_admin_delete_archived_record",{p_table:r._table,p_id:r.id});if(x.error){showMessage("archiveMessage","Gagal menghapus: "+x.error.message,"error");del.disabled=false;return}showMessage("archiveMessage","Data dihapus permanen sesuai konfirmasi pemilik.","success");await loadAdminArchive()});actions.append(del);
-     }
-    }else{
-     const archive=document.createElement("button");archive.type="button";archive.textContent="Arsipkan";
-     archive.addEventListener("click",async()=>{if(!confirm("Arsipkan data ini? Data dapat dipulihkan kembali dari bagian arsip."))return;archive.disabled=true;const x=await client.rpc("rgc_admin_archive_record",{p_table:r._table,p_id:r.id});if(x.error){showMessage("archiveMessage","Gagal mengarsipkan: "+x.error.message,"error");archive.disabled=false;return}showMessage("archiveMessage","Data berhasil dipindahkan ke arsip.","success");await loadAdminArchive()});
-     actions.append(archive);
-    }
-    card.append(h,meta,actions);section.append(card);
-   });
-   return section;
-  };
-  host.append(makeSection("Data Aktif — dapat diarsipkan",active,false),makeSection("Data Arsip — dapat dipulihkan atau dihapus",archived,true));
+  const section=document.createElement("section");
+  section.className="module";
+  const heading=document.createElement("h3");
+  heading.textContent="Data Arsip — dapat dipulihkan atau dihapus ("+archived.length+")";
+  section.append(heading);
+  if(!archived.length){
+   const empty=document.createElement("p");empty.className="small-note";
+   empty.textContent="Arsip kosong. Data aktif maupun data yang sudah dipulihkan tidak ditampilkan di sini.";
+   section.append(empty);
+  }
+  archived.sort((a,b)=>String(b.archived_at||"").localeCompare(String(a.archived_at||"")));
+  archived.forEach(r=>{
+   const card=document.createElement("article");card.className="admin-user-card";
+   const h=document.createElement("h4");h.textContent=r.title||r.source_file_name||r.file_name||r._label+" · "+String(r.id).slice(0,8);
+   const meta=document.createElement("p");meta.className="small-note";
+   meta.textContent=[r._label,r.subject,r.class_level?"Kelas "+r.class_level:"",r.document_type,r.assessment_type,r.academic_year,r.phase,r.planning_period,r.planning_year,r.archived_at?"Diarsipkan "+new Date(r.archived_at).toLocaleString("id-ID"):""].filter(Boolean).join(" · ");
+   const actions=document.createElement("div");actions.className="admin-user-actions";
+   const request=requestMap.get(r._table+":"+r.id);
+   const requestInfo=document.createElement("p");requestInfo.className="small-note";
+   requestInfo.textContent=request?`Pemilik: ${String(request.owner_id).slice(0,8)} · Permintaan: ${request.request_type==="restore"?"Pemulihan":"Hapus permanen"} · Status: ${request.status}`:"Belum ada permintaan pemilik.";card.append(requestInfo);
+   if(request?.request_type==="restore"&&request.status==="pending"){
+    const restore=document.createElement("button");restore.type="button";restore.className="secondary";restore.textContent="Setujui Pemulihan";
+    restore.addEventListener("click",async()=>{if(!confirm("Setujui permintaan pemulihan dari pemilik data ini?"))return;restore.disabled=true;const x=await client.rpc("rgc_admin_restore_record",{p_table:r._table,p_id:r.id});if(x.error){showMessage("archiveMessage","Gagal memulihkan: "+x.error.message,"error");restore.disabled=false;return}showMessage("archiveMessage","Data berhasil dipulihkan. Data tersebut tidak lagi ditampilkan di Arsip Admin.","success");await loadAdminArchive()});actions.append(restore);
+   }
+   if(request?.request_type==="permanent_delete"&&request.status==="owner_confirmed"){
+    const del=document.createElement("button");del.type="button";del.className="danger";del.textContent="Laksanakan Hapus Permanen";
+    del.addEventListener("click",async()=>{const warning=r._table==="assessments"?"\nPERHATIAN: soal dan seluruh respons siswa terkait juga akan terhapus permanen.":"";if(!confirm("Pemilik telah mengonfirmasi. Laksanakan penghapusan permanen?"+warning))return;if(prompt('Ketik HAPUS untuk konfirmasi terakhir:')!=="HAPUS")return;del.disabled=true;const x=await client.rpc("rgc_admin_delete_archived_record",{p_table:r._table,p_id:r.id});if(x.error){showMessage("archiveMessage","Gagal menghapus: "+x.error.message,"error");del.disabled=false;return}showMessage("archiveMessage","Data dihapus permanen sesuai konfirmasi pemilik.","success");await loadAdminArchive()});actions.append(del);
+   }
+   card.append(h,meta,actions);section.append(card);
+  });
+  host.append(section);
   if(errors.length){const warning=document.createElement("div");warning.className="message error";warning.textContent="Sebagian daftar tidak dapat dimuat:\n"+errors.join("\n")+"\nPeriksa kebijakan akses tabel terkait di Supabase.";host.prepend(warning);}
  }catch(e){showMessage("archiveMessage",e.message,"error")}
 }
