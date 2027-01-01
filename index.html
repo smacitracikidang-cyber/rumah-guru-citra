@@ -597,248 +597,193 @@ footer{background:#f8fafc;border-top:1px solid #e1e8f0}
 <main class="container hidden" id="helpArea">
 <section class="card full help-shell">
 <div class="help-hero">
-<div><span class="help-eyebrow">PUSAT BANTUAN SIPBD–RGC</span><h2 id="helpWelcome">Manual Book &amp; Tutorial Pengguna</h2><p id="helpRoleIntro">Panduan praktis untuk menjalankan tugas sekolah secara mandiri.</p></div>
+<div><span class="help-eyebrow">PUSAT BANTUAN SIPBD–RGC</span><h2 id="helpWelcome">Manual Book &amp; Tutorial Pengguna — Edisi 2.0</h2><p id="helpRoleIntro">Panduan praktis untuk menjalankan tugas sekolah secara mandiri.</p></div>
 <div class="help-actions"><button id="printHelpButton" type="button">⬇️ Cetak / Simpan PDF</button><button class="secondary" id="backHelpButton" type="button">← Dashboard</button></div>
 </div>
 <div class="help-search"><span>⌕</span><input aria-label="Cari panduan" id="helpSearch" placeholder="Cari panduan, menu, atau kata kunci…" type="search"/><small id="helpSearchCount">Semua panduan</small></div>
 <div class="help-role-note" id="helpRoleNote">Pilih topik untuk membuka petunjuk langkah demi langkah.</div>
 <div class="help-content" id="helpBookContent">
 <section class="help-section" data-roles="guru guru_bk kurikulum admin kepala_sekolah bendahara">
-<h3>🚀 Memulai menggunakan SIPBD–RGC</h3>
-<details open=""><summary>1. Masuk dan mengenali dashboard</summary><ol><li>Buka alamat aplikasi SIPBD–RGC dan masuk menggunakan email serta kata sandi yang telah didaftarkan.</li><li>Periksa nama dan peran akun pada dashboard. Menu yang tampil mengikuti hak akses akun.</li><li>Pilih menu pekerjaan. Gunakan tombol <b>Kembali ke Dashboard</b> setelah menyelesaikan satu bagian.</li><li>Simpan pekerjaan secara berkala dan periksa pesan berhasil atau gagal sebelum berpindah menu.</li></ol><p><b>Jika tidak dapat masuk:</b> periksa email dan kata sandi, pastikan akun telah disetujui dan aktif, lalu hubungi Admin/Operator sekolah.</p></details>
-<details><summary>2. Cara menggunakan panduan ini</summary><ol><li>Gunakan kolom pencarian untuk menemukan istilah atau menu.</li><li>Buka judul panduan untuk membaca langkah-langkahnya.</li><li>Ikuti urutan dari atas ke bawah dan cocokkan dengan tampilan aplikasi.</li><li>Gunakan tautan referensi resmi untuk membaca ketentuan atau melihat contoh tambahan.</li></ol></details>
-</section>
-<section class="help-section" data-roles="guru guru_bk kurikulum admin kepala_sekolah bendahara">
-<h3>🧾 Panduan Pendaftaran Akun dan Aktivasi Pengguna RGC</h3>
-<p class="help-warning"><b>Penting:</b> pendaftaran RGC menggunakan email yang lebih dahulu diizinkan dan ditetapkan perannya oleh pengelola sekolah. Formulir pendaftaran tidak memberi pengguna hak untuk memilih atau menaikkan perannya sendiri.</p>
-<details open=""><summary>A. Persiapan sebelum mendaftar (semua calon pengguna)</summary><ol>
-<li>Hubungi Admin/Operator untuk meminta undangan pendaftaran. Admin akan memasukkan nama, email, dan menetapkan peran melalui menu Manajemen Pengguna → Undangan/Pendaftaran Pengguna.</li>
-<li>Pastikan nama dan email yang akan digunakan sudah diberikan kepada Admin. Peran (Guru, Kepala Sekolah, Bendahara, atau Admin) ditetapkan oleh Admin, bukan dipilih sendiri pada formulir pendaftaran.</li>
-<li>Siapkan akses ke email tersebut untuk menerima pesan verifikasi dari Supabase/RGC.</li>
-<li>Siapkan kata sandi minimal 6 karakter sesuai ketentuan formulir. Jangan membagikan kata sandi kepada siapa pun.</li></ol></details>
-<details><summary>B. Langkah calon pengguna membuat akun</summary><ol>
-<li>Buka alamat aplikasi RGC melalui browser.</li>
-<li>Pada halaman masuk, buka bagian/formulir <b>Pendaftaran Guru</b> (formulir pendaftaran akun RGC).</li>
-<li>Isi <b>Nama Lengkap</b> sesuai identitas pengguna.</li>
-<li>Isi <b>Email</b> persis sama dengan alamat email yang sudah diizinkan oleh Admin/Operator. Perhatikan ejaan dan domain email.</li>
-<li>Isi <b>Kata Sandi</b> minimal 6 karakter, lalu klik <b>Daftar</b> satu kali.</li>
-<li>Baca pesan hasil pendaftaran. Jika berhasil, buka kotak masuk email dan ikuti tautan verifikasi apabila sistem mengirimkannya. Periksa folder Spam/Junk bila pesan tidak terlihat.</li>
-<li>Setelah verifikasi, kembali ke RGC dan coba masuk menggunakan email serta kata sandi yang didaftarkan. Akun mungkin belum dapat masuk sampai Admin mengaktifkannya.</li></ol></details>
-<details><summary>C. Proses Admin/Operator memeriksa dan mengaktifkan akun</summary><ol>
-<li>Admin masuk menggunakan akun Admin/Operator Sekolah yang aktif.</li>
-<li>Buka menu <b>Manajemen Pengguna</b> pada Dashboard.</li>
-<li>Pada bagian Undangan/Pendaftaran Pengguna, isi nama calon pengguna, email, dan peran. Klik Simpan Undangan. Periksa daftar undangan dan pastikan statusnya Belum Mendaftar.</li>
-<li>Setelah calon pengguna mendaftar, muat ulang daftar undangan. Status berubah menjadi Sudah Mendaftar setelah undangan digunakan.</li><li>Periksa akun pada daftar pengguna. Pastikan identitas dan peran sesuai undangan sebelum melakukan persetujuan/aktivasi yang tersedia.</li>
-<li>Untuk akun Guru yang menunggu aktivasi, gunakan tombol aktivasi/persetujuan yang tersedia pada daftar pengguna. Periksa kembali statusnya setelah tindakan.</li>
-<li>Akun Admin, Kepala Sekolah, dan Bendahara tetap memiliki peran terpisah. Jika ada kesalahan peran atau akun non-Guru yang belum aktif, jangan mengubahnya menjadi Guru; koordinasikan koreksi melalui pengelola sistem yang berwenang.</li>
-<li>Beritahu pengguna bahwa akun sudah aktif. Minta pengguna login dan memastikan nama serta peran yang tampil sudah benar.</li></ol><p class="help-warning">Undangan hanya dapat dibuat oleh Admin aktif. Jangan mengundang email yang tidak dikenal. Jangan membagikan kata sandi calon pengguna. Status “Sudah Mendaftar” menunjukkan undangan telah digunakan, bukan otomatis berarti akun sudah disetujui/aktif.</p></details>
-<details><summary>D. Perbedaan status akun</summary><ul>
-<li><b>Email belum diizinkan:</b> pendaftaran ditolak oleh sistem. Minta Admin membuat undangan untuk email dan peran yang benar.</li>
-<li><b>Pendaftaran berhasil, tetapi belum verifikasi email:</b> periksa kotak masuk/Spam dan selesaikan verifikasi jika diminta.</li>
-<li><b>Akun menunggu aktivasi:</b> Admin perlu memeriksa dan mengaktifkan akun sesuai kewenangan.</li>
-<li><b>Akun tidak aktif atau login ditolak:</b> minta Admin memeriksa status akun; jangan membuat akun duplikat.</li>
-<li><b>Nama atau peran salah:</b> hentikan penggunaan untuk pekerjaan resmi dan minta Admin/pengelola sistem memperbaiki data melalui prosedur yang sah.</li></ul></details>
-<details><summary>E. Solusi kendala pendaftaran dan login</summary><ul>
-<li><b>Pesan email tidak diizinkan:</b> cocokkan email dengan yang diberikan kepada Admin, termasuk titik, angka, dan domain.</li>
-<li><b>Email sudah terdaftar:</b> jangan mendaftar ulang. Gunakan login atau prosedur pemulihan kata sandi yang tersedia.</li>
-<li><b>Tidak menerima email verifikasi:</b> cek Spam/Junk, pastikan alamat benar, dan tunggu beberapa saat sebelum meminta bantuan.</li>
-<li><b>Login ditolak setelah daftar:</b> sampaikan kepada Admin nama dan email akun serta pesan kesalahan; jangan mengirim kata sandi.</li>
-<li><b>Masih gagal:</b> kirim tangkapan layar pesan kesalahan kepada Admin dengan menyembunyikan informasi sensitif.</li></ul></details>
-</section>
-<section class="help-section" data-roles="guru">
-<h3>👩‍🏫 Manual Book Guru</h3>
-<details open=""><summary>1. Menelaah Capaian Pembelajaran (CP)</summary><ol><li>Pilih mata pelajaran dan kelas/fase pada menu Perangkat Pembelajaran.</li><li>Baca CP sesuai fase: kelas X menggunakan Fase E; kelas XI–XII menggunakan Fase F.</li><li>Periksa elemen dan keseluruhan rumusan CP, bukan hanya judulnya.</li><li>Pastikan sumber dan tahun dokumen CP sesuai ketentuan terbaru. Tandai verifikasi hanya setelah memeriksa sumber resmi.</li><li>Analisis kompetensi dan lingkup materi yang perlu dicapai peserta didik.</li></ol><p class="help-warning">Jangan mengubah atau mengaku sebagai rumusan resmi CP. Jika membuat parafrasa untuk keperluan kerja, beri label analisis guru.</p></details>
-<details><summary>2. Merumuskan Tujuan Pembelajaran (TP)</summary><ol><li>Mulai dari CP yang telah ditelaah dan dipilih.</li><li>Uraikan kompetensi yang dapat ditunjukkan peserta didik dalam pembelajaran.</li><li>Pilih kata kerja operasional yang terukur dan sesuai kedalaman materi.</li><li>Tentukan materi/konten, indikator ketercapaian, dan bukti asesmen.</li><li>Periksa kesesuaian TP dengan CP, karakteristik peserta didik, serta alokasi waktu.</li><li>Simpan TP setelah diperiksa. Gunakan fitur edit jika perlu penyempurnaan.</li></ol><p>TP yang baik menjelaskan kemampuan yang diharapkan, bukan sekadar daftar materi atau aktivitas guru.</p></details>
-<details><summary>3. Menyusun Alur Tujuan Pembelajaran (ATP)</summary><ol><li>Pilih TP yang sudah disetujui untuk digunakan.</li><li>Urutkan TP dari prasyarat menuju kompetensi yang lebih kompleks.</li><li>Petakan TP ke pertemuan, fokus pembelajaran, dan rincian alur kegiatan.</li><li>Sesuaikan durasi dengan jadwal sekolah. Acuan aplikasi: 1 JP = 45 menit.</li><li>Periksa kesinambungan seluruh pertemuan dan cakupan CP sebelum menyimpan.</li></ol></details>
-<details><summary>4. Membuat Modul Ajar / Rencana Pembelajaran</summary><ol><li>Gunakan identitas sekolah, mata pelajaran, kelas/fase, dan alokasi waktu yang benar.</li><li>Ambil TP dan ATP yang relevan agar tujuan tidak diketik ulang secara berbeda.</li><li>Lengkapi materi, pendekatan/metode, media/sumber belajar, dan karakteristik peserta didik.</li><li>Susun kegiatan pendahuluan, inti, dan penutup secara realistis.</li><li>Lengkapi asesmen awal, proses, dan akhir beserta tindak lanjut.</li><li>Periksa kembali dokumen, lalu simpan, pratinjau, dan cetak/unduh.</li></ol></details>
-<details><summary>5. Menyusun Skenario Pembelajaran</summary><ol><li>Pilih Modul Ajar/ATP dan tentukan pertemuan yang akan dilaksanakan.</li><li>Uraikan aktivitas guru dan peserta didik secara berurutan: pembukaan, inti, dan penutup.</li><li>Tuliskan pertanyaan pemantik, instruksi, diskusi/praktik, serta bukti belajar.</li><li>Jika menggunakan video, pastikan tautan dapat dibuka, relevan dengan materi, dan aman untuk peserta didik.</li><li>Sesuaikan kegiatan dengan waktu, fasilitas, dan kondisi nyata kelas.</li></ol></details>
-<details><summary>6. Menyusun dan mengelola asesmen</summary><ol><li>Pilih jenis asesmen: formatif, sumatif, proyek, atau praktik.</li><li>Tentukan tujuan, indikator, bentuk instrumen, dan kriteria penilaian.</li><li>Pastikan soal/tugas mengukur TP yang telah diajarkan.</li><li>Lengkapi kunci jawaban atau rubrik jika diperlukan.</li><li>Gunakan hasil asesmen untuk umpan balik, remedial, pengayaan, dan perbaikan pembelajaran.</li></ol></details>
-<details><summary>7. PROTA dan PROMES</summary><ol><li>Pastikan TP dan ATP telah tersedia.</li><li>Ambil data TP/ATP dari menu yang disediakan.</li><li>Petakan tujuan ke minggu/bulan efektif dan semester yang sesuai.</li><li>Periksa kalender pendidikan, hari libur, asesmen, serta kegiatan sekolah.</li><li>Simpan dan periksa hasil pemetaan sebelum dicetak.</li></ol></details>
-</section>
-<section class="help-section" data-roles="guru">
-<h3>🎯 Tutorial Operasional Guru: Dari CP sampai Siap Mengajar dan Asesmen Tiap Pertemuan</h3>
-<p class="help-warning"><b>Prinsip penggunaan:</b> selesaikan dan periksa satu tahap sebelum pindah ke tahap berikutnya. Prompt AI hanya alat bantu; guru wajib memeriksa isi, kesesuaian CP, kondisi kelas, dan kebenaran materi sebelum menyimpan atau menggunakannya.</p>
-<details open="">
-<summary>A. Tahap 1 — Membuka Bank CP dan memeriksa CP resmi</summary>
-<ol>
-<li>Dari Dashboard Guru klik <b>Perangkat Pembelajaran</b>.</li>
-<li>Pada tab <b>CP</b>, pilih <b>Mata Pelajaran</b> dan <b>Kelas</b>. Untuk SMA, kelas X menggunakan Fase E, sedangkan kelas XI–XII menggunakan Fase F.</li>
-<li>Klik <b>Tampilkan Bank CP</b>. Baca rumusan CP beserta elemen, fase, sumber, dan tahun dokumennya.</li>
-<li>Cocokkan dengan dokumen resmi yang berlaku. Jangan menandai atau menyatakan CP terverifikasi sebelum sumber diperiksa.</li>
-<li>Catat kompetensi dan lingkup materi yang akan dianalisis. Jika CP belum tersedia atau belum sesuai, jangan membuat rumusan seolah-olah itu CP resmi; gunakan sumber resmi dan laporkan kebutuhan pembaruan bank CP.</li>
-</ol>
-<p><b>Hasil tahap:</b> CP yang telah ditelaah, sumbernya diketahui, dan guru memahami kompetensi serta lingkup materi yang perlu dicapai.</p>
-</details>
-<details>
-<summary>B. Tahap 2 — Menganalisis CP dengan bantuan AI dan memetakan hasilnya</summary>
-<ol>
-<li>Pada ruang kerja CP, isi kolom <b>Kompetensi yang dianalisis</b>, <b>Materi</b>, dan <b>Konteks</b> sesuai kebutuhan pembelajaran.</li>
-<li>Klik <b>Buat Prompt Analisis CP</b>, lalu klik <b>Salin Prompt Analisis CP</b>.</li>
-<li>Buka layanan AI yang biasa digunakan, tempel prompt, dan minta analisis yang memisahkan kompetensi, materi esensial, prasyarat, dan kemungkinan bukti belajar.</li>
-<li>Periksa hasil AI. Koreksi bagian yang tidak sesuai CP, jenjang SMA, konteks sekolah, atau kondisi peserta didik.</li>
-<li>Tempel hasil yang telah diperiksa pada kolom hasil analisis, lalu klik <b>Petakan Hasil Analisis ke Kolom</b>.</li>
-<li>Periksa kembali hasil pemetaan dan catatan referensinya sebelum melanjutkan.</li>
-</ol>
-<p><b>Hasil tahap:</b> peta kompetensi dan materi sebagai dasar merumuskan TP. Analisis AI bukan pengganti CP resmi.</p>
-</details>
-<details>
-<summary>C. Tahap 3 — Merumuskan, meninjau, dan menyimpan TP</summary>
-<ol>
-<li>Pastikan hasil analisis CP sudah dipetakan.</li>
-<li>Klik <b>Buat Prompt Penyusunan TP</b>, kemudian <b>Salin Prompt AI</b>.</li>
-<li>Minta AI menyusun beberapa alternatif TP yang terukur, sesuai CP, dan realistis untuk peserta didik SMA.</li>
-<li>Tempel jawaban AI pada kolom hasil, lalu klik <b>Baca dan Pratinjau Semua TP</b>.</li>
-<li>Periksa setiap rumusan. Pastikan satu TP menggambarkan kemampuan yang dapat diamati, menggunakan KKO yang tepat, dan tidak hanya menyebut materi atau aktivitas guru.</li>
-<li>Pilih TP yang sudah disetujui guru, lalu klik <b>Simpan Semua TP yang Disetujui</b>.</li>
-<li>Buka tab <b>TP</b> atau <b>Editor TP</b> untuk memeriksa data yang tersimpan. Jika perlu membuat atau memperbaiki satu TP, isi judul, rumusan TP, KKO, tingkat kognitif, alasan KKO, materi, indikator, dan bukti asesmen; centang persetujuan guru setelah ditelaah, lalu klik <b>Simpan TP</b>.</li>
-<li>Klik <b>Pratinjau TP</b> untuk memeriksa hasil dan <b>Unduh Word TP</b> bila diperlukan. Setelah penyimpanan, gunakan <b>Muat Ulang TP</b> untuk memastikan data tampil kembali.</li>
-</ol>
-<p><b>Hasil tahap:</b> kumpulan TP yang telah dipilih, diperiksa, dan tersimpan. Jangan menyusun ATP dari TP yang belum disepakati.</p>
-</details>
-<details>
-<summary>D. Tahap 4 — Menyusun ATP dan membagi pembelajaran menjadi pertemuan</summary>
-<ol>
-<li>Buka tab <b>ATP / Modul / Skenario</b>, lalu pilih tombol jenis dokumen <b>ATP</b>.</li>
-<li>Pilih TP yang akan digunakan sebagai dasar ATP. Pastikan urutannya logis dari kemampuan prasyarat menuju kemampuan lebih kompleks.</li>
-<li>Isi semester dan tahun pelajaran. Tentukan <b>Jumlah Pertemuan</b> dan <b>JP per Pertemuan</b>, lalu klik <b>Buat Ruang Kerja Pertemuan</b>.</li>
-<li>Periksa setiap baris pertemuan. Tetapkan fokus, tujuan/TP yang dituju, materi, aktivitas utama, dan bukti belajar. Acuan waktu aplikasi adalah 1 JP = 45 menit; misalnya 2 JP = 90 menit.</li>
-<li>Klik <b>Buat Prompt Dokumen</b>, lalu <b>Salin Prompt</b>. Gunakan hasil AI sebagai draf, bukan hasil final otomatis.</li>
-<li>Tempel dan periksa hasil pada kolom hasil AI. Jika sudah sesuai, gunakan tombol pemindahan hasil AI ke isi dokumen yang tersedia, kemudian periksa judul dan isi dokumen final.</li>
-<li>Klik <b>Simpan Dokumen</b>. Setelah tersimpan, klik <b>Pratinjau Dokumen</b>, lalu <b>Muat Ulang Dokumen</b> untuk memastikan dokumen tersimpan. Gunakan <b>Unduh Word Dokumen</b> untuk memperoleh salinan.</li>
-</ol>
-<p><b>Hasil tahap:</b> ATP dengan pembagian pertemuan yang jelas. Setiap pertemuan harus mempunyai fokus dan alokasi waktu yang masuk akal.</p>
-</details>
-<details>
-<summary>E. Tahap 5 — Membuat Modul Ajar / Rencana Pembelajaran</summary>
-<ol>
-<li>Pada tab <b>ATP / Modul / Skenario</b>, klik <b>Modul Ajar / Rencana Pembelajaran</b>.</li>
-<li>Pilih TP dan ATP yang relevan. Pastikan identitas sekolah, mata pelajaran, kelas/fase, semester, tahun pelajaran, jumlah peserta didik, dan alokasi waktu benar.</li>
-<li>Susun tujuan, pemahaman bermakna, pertanyaan pemantik, materi, metode/model, media, sumber belajar, serta kebutuhan diferensiasi.</li>
-<li>Rancang pendahuluan, kegiatan inti, dan penutup dengan durasi yang sesuai JP. Tuliskan aktivitas guru dan aktivitas peserta didik secara konkret.</li>
-<li>Rencanakan asesmen diagnostik/awal bila diperlukan, asesmen formatif selama proses, serta asesmen akhir atau tindak lanjut.</li>
-<li>Klik <b>Buat Prompt Dokumen</b> dan <b>Salin Prompt</b> bila menggunakan AI. Tempel hasilnya, periksa, lalu masukkan ke isi dokumen final.</li>
-<li>Klik <b>Simpan Dokumen</b>, kemudian <b>Pratinjau Dokumen</b>. Perbaiki jika ada bagian kosong atau tidak sesuai. Klik <b>Unduh Word Dokumen</b> untuk menyimpan salinan.</li>
-</ol>
-<p><b>Hasil tahap:</b> rencana pembelajaran yang dapat dilaksanakan, bukan hanya dokumen administratif.</p>
-</details>
-<details>
-<summary>F. Tahap 6 — Membuat Skenario Pembelajaran untuk setiap pertemuan</summary>
-<ol>
-<li>Pada ruang dokumen, klik <b>Skenario Pembelajaran</b>.</li>
-<li>Pilih TP/ATP/Modul Ajar yang sesuai dan tuliskan nomor atau fokus pertemuan pada judul/isi skenario agar mudah dikenali.</li>
-<li>Rinci urutan kegiatan: pembukaan, apersepsi/pertanyaan pemantik, kegiatan inti, diskusi atau praktik, presentasi/umpan balik, refleksi, dan penutup.</li>
-<li>Di setiap langkah, jelaskan apa yang dilakukan guru, apa yang dilakukan peserta didik, perkiraan waktu, alat/bahan, dan bukti belajar yang diamati.</li>
-<li>Untuk mencari referensi video, isi topik dan gaya video, lalu klik <b>Cari Referensi di YouTube</b>. Periksa sendiri kesesuaian, isi, durasi, akses, dan keamanan tautan sebelum dipakai.</li>
-<li>Klik <b>Buat Prompt Dokumen</b> jika memerlukan bantuan AI, salin prompt, periksa hasil AI, lalu masukkan skenario final ke kolom isi dokumen.</li>
-<li>Klik <b>Simpan Dokumen</b>, lalu <b>Pratinjau Dokumen</b> dan <b>Unduh Word Dokumen</b>.</li>
-</ol>
-<p><b>Hasil tahap:</b> skenario operasional untuk satu pertemuan. Ulangi untuk pertemuan berikutnya; jangan memakai satu skenario umum untuk semua pertemuan jika kegiatan dan bukti belajarnya berbeda.</p>
-</details>
-<details>
-<summary>G. Tahap 7 — Membuat asesmen pada setiap pertemuan</summary>
-<ol>
-<li>Kembali ke Dashboard dan klik <b>Asesmen Pembelajaran</b>.</li>
-<li>Pada kolom <b>Skenario Pembelajaran</b>, pilih skenario pertemuan yang akan dinilai. Jika daftar belum menampilkan skenario terbaru, pastikan skenario sudah disimpan, lalu muat ulang daftar atau buka kembali menu asesmen.</li>
-<li>Isi semester dan tahun pelajaran, kemudian pilih jenis asesmen: <b>Formatif</b>, <b>Sumatif</b>, <b>Proyek</b>, atau <b>Praktik</b>. Untuk asesmen rutin tiap pertemuan, pilih jenis yang sesuai tujuan dan bukti belajar; umumnya formatif untuk memantau proses.</li>
-<li>Tentukan format stimulus dan konteks yang dekat dengan kehidupan peserta didik. Klik <b>Bantu buat draf stimulus dengan AI</b>, lalu <b>Salin instruksi AI</b> jika membutuhkan bantuan. Tempel hasilnya pada kolom stimulus dan periksa faktanya.</li>
-<li>Jika ingin membuat soal HOTS dari stimulus, klik <b>Buat Instruksi Soal HOTS dari Stimulus</b>, salin instruksi, minta AI membuat soal, lalu tempel hasilnya pada kolom hasil AI.</li>
-<li>Periksa format hasil yang ditempel, kemudian klik <b>Masukkan Soal ke Editor RGC</b>. Periksa kembali semua soal yang masuk.</li>
-<li>Untuk menambah soal satu per satu, isi pertanyaan, level kognitif, bentuk soal, pilihan jawaban jika pilihan ganda, kunci, dan penjelasan; klik <b>Tambahkan soal</b>.</li>
-<li>Pastikan setiap soal/tugas mengukur TP pada pertemuan tersebut. Tambahkan rubrik atau kriteria yang jelas untuk uraian, proyek, dan praktik pada isi instrumen/ketentuan penilaian.</li>
-<li>Setelah daftar soal benar dan lengkap, klik <b>Simpan Asesmen dan Soal</b>. Periksa pesan berhasil dan buka daftar asesmen untuk memastikan data tersimpan.</li>
-<li>Ulangi alur ini untuk setiap pertemuan dengan memilih skenario pertemuan yang berbeda. Jangan menyalin soal yang sama tanpa menyesuaikan tujuan, materi, dan bukti belajar pertemuan.</li>
-</ol>
-<p><b>Hasil tahap:</b> asesmen tersimpan dan terhubung dengan skenario pertemuan yang dipilih. Hasilnya digunakan untuk umpan balik, tindak lanjut, remedial, pengayaan, dan perbaikan pembelajaran.</p>
-</details>
-<details>
-<summary>H. Pemeriksaan akhir — Guru siap masuk kelas</summary>
+<h3>📘 Tentang Manual Book dan Peta Hak Akses</h3>
+<p>Manual ini merupakan petunjuk kerja mandiri SIPBD–RGC Rumah Guru Citra SMA PGRI Citra Cikidang. Ikuti urutan langkah, periksa hasil simpan, dan gunakan daftar pemeriksaan di akhir setiap pekerjaan. Nama menu dapat sedikit berbeda jika aplikasi diperbarui; selalu ikuti tombol yang tampil pada akun Anda.</p>
+<div class="help-flow"><span>Login</span><b>→</b><span>Dashboard sesuai peran</span><b>→</b><span>Kerjakan menu</span><b>→</b><span>Periksa &amp; simpan</span><b>→</b><span>Pratinjau / tindak lanjut</span></div>
+<details open><summary>1. Peran dan menu yang dapat diakses</summary>
 <ul>
-<li>CP sudah diperiksa terhadap sumber resmi dan fase yang benar.</li>
-<li>TP sudah disetujui, terukur, dan tersimpan.</li>
-<li>ATP sudah membagi TP ke pertemuan dan durasi yang realistis.</li>
-<li>Modul Ajar memuat tujuan, materi, media, aktivitas, asesmen, dan tindak lanjut.</li>
-<li>Skenario untuk pertemuan yang akan diajar sudah tersimpan dan dapat dibaca.</li>
-<li>Materi, media, lembar kerja, tautan video, dan perlengkapan kelas sudah diperiksa.</li>
-<li>Asesmen formatif/tugas untuk pertemuan tersebut sudah dibuat, disimpan, dan sesuai TP.</li>
-<li>Guru mengetahui cara mengumpulkan bukti belajar dan memberikan umpan balik.</li>
+<li><b>Guru:</b> Perangkat Pembelajaran (CP, TP, ATP, Modul Ajar, Skenario), Asesmen Pembelajaran, PROTA, dan PROMES.</li>
+<li><b>Guru BK:</b> Bimbingan Konseling (catatan layanan/pembinaan) dan Program Layanan Khusus berbantuan AI.</li>
+<li><b>Kepala Sekolah:</b> pemantauan/supervisi asesmen dan perangkat guru, PROTA, PROMES, SIPBD, serta pemeriksaan dan keputusan Program Layanan Khusus BK.</li>
+<li><b>Bendahara:</b> SIPBD untuk perencanaan berbasis data dan rancangan anggaran ARKAS. Pengesahan/transaksi resmi tetap melalui sistem dan prosedur yang berlaku.</li>
+<li><b>Admin/Operator:</b> Manajemen Pengguna, undangan/pendaftaran, aktivasi/nonaktivasi sesuai kewenangan, penugasan guru, dan Bersihkan Data dan Arsip.</li>
+<li><b>Kurikulum:</b> akses pemantauan/supervisi pembelajaran dan SIPBD sesuai hak akses yang disediakan aplikasi.</li>
 </ul>
-<p class="help-warning"><b>Catatan:</b> tidak semua pertemuan harus berakhir dengan tes tertulis. Asesmen dapat berupa pertanyaan lisan, observasi, diskusi, unjuk kerja, produk, jurnal refleksi, kuis, atau tugas. Pilih cara yang paling tepat untuk melihat ketercapaian tujuan pertemuan.</p>
+<p class="help-warning">Menu yang tidak terlihat biasanya memang tidak termasuk hak akses role akun. Jangan memakai akun orang lain untuk membuka menu. Jika peran tidak sesuai tugas, hubungi Admin.</p>
 </details>
-<details>
-<summary>I. Setelah mengajar — Menggunakan hasil asesmen</summary>
-<ol>
-<li>Periksa jawaban/produk/bukti belajar berdasarkan kunci atau rubrik yang disiapkan.</li>
-<li>Catat TP yang sudah tercapai dan bagian yang masih sulit bagi peserta didik.</li>
-<li>Berikan umpan balik yang spesifik dan dapat dilakukan peserta didik.</li>
-<li>Tentukan tindak lanjut: pembelajaran ulang/remedial, pendampingan, pengayaan, atau melanjutkan ke tujuan berikutnya.</li>
-<li>Gunakan temuan kelas untuk memperbaiki skenario dan asesmen pertemuan berikutnya.</li>
-</ol>
-</details>
+<details><summary>2. Persiapan sebelum mulai bekerja</summary><ol>
+<li>Gunakan browser terbaru (disarankan Chrome) dan koneksi internet yang stabil.</li>
+<li>Siapkan email dan kata sandi akun masing-masing. Jangan menyimpan kata sandi pada perangkat umum.</li>
+<li>Pastikan nama dan peran pada Dashboard sudah benar.</li>
+<li>Siapkan data sumber yang diperlukan: tahun pelajaran, kelas, mata pelajaran, kalender pendidikan, dokumen resmi, atau file Rapor Pendidikan sesuai menu.</li>
+<li>Kerjakan satu dokumen sampai tersimpan dan diperiksa sebelum berpindah ke pekerjaan berikutnya.</li>
+</ol></details>
+<details><summary>3. Cara masuk, keluar, dan menggunakan dashboard</summary><ol>
+<li>Buka alamat aplikasi RGC yang diberikan sekolah.</li><li>Masukkan email dan kata sandi, lalu pilih <b>Masuk</b>.</li>
+<li>Periksa nama pengguna dan keterangan <b>Hak akses</b>. Dashboard akan menampilkan menu sesuai peran.</li>
+<li>Klik kelompok menu untuk membukanya, lalu pilih kartu/menu pekerjaan yang diperlukan.</li>
+<li>Gunakan tombol <b>Kembali ke Dashboard</b> untuk kembali ke menu utama.</li>
+<li>Setelah selesai, klik <b>Keluar</b>, terutama jika memakai komputer bersama.</li>
+</ol><p><b>Foto profil:</b> pada Dashboard, pilih file JPG/PNG/WebP maksimal 2 MB, klik Unggah/Ganti Foto, lalu tunggu pesan berhasil. Gunakan Hapus Foto jika ingin melepas foto.</p></details>
+<details><summary>4. Pendaftaran akun pertama kali</summary><ol>
+<li>Calon pengguna menyampaikan nama lengkap dan email yang akan digunakan kepada Admin/Operator.</li>
+<li>Admin membuat undangan dan menetapkan role. Pengguna tidak memilih atau mengubah role sendiri.</li>
+<li>Calon pengguna membuka aplikasi, mengisi nama, email yang sama persis, kata sandi minimal 6 karakter, lalu klik <b>Daftar</b>.</li>
+<li>Periksa email verifikasi, termasuk folder Spam/Junk jika diperlukan, lalu ikuti tautan verifikasi apabila diminta.</li>
+<li>Kembali ke aplikasi dan masuk. Jika akun masih menunggu persetujuan/aktivasi, hubungi Admin.</li>
+</ol><p class="help-warning">Status undangan “Sudah Mendaftar” hanya berarti undangan digunakan. Status tersebut tidak selalu berarti akun sudah aktif. Jangan membuat akun kedua jika email sudah terdaftar.</p></details>
+<details><summary>5. Cara menyimpan, memperbarui, pratinjau, dan mencetak dokumen</summary><ul>
+<li><b>Simpan:</b> lengkapi kolom wajib, klik tombol Simpan, dan tunggu pesan berhasil. Pesan gagal berarti pekerjaan belum boleh dianggap selesai.</li>
+<li><b>Muat Ulang:</b> gunakan tombol Muat Ulang untuk memastikan data benar-benar muncul kembali dari penyimpanan.</li>
+<li><b>Edit/Update:</b> buka dokumen yang benar, periksa identitas/periode, lakukan perubahan, lalu simpan kembali.</li>
+<li><b>Pratinjau:</b> periksa judul, isi, tabel, penomoran, identitas, dan halaman sebelum dicetak.</li>
+<li><b>Unduh Word/Cetak:</b> gunakan tombol dokumen yang tersedia. Untuk PDF, pada jendela cetak pilih “Simpan sebagai PDF”.</li>
+<li>Jika jendela baru tidak muncul, izinkan pop-up untuk situs RGC lalu ulangi pratinjau.</li>
+</ul></details>
 </section>
-<section class="help-section" data-roles="guru guru_bk kurikulum admin kepala_sekolah bendahara">
-<h3>✅ Standar penyelesaian pekerjaan seluruh pengguna</h3>
-<p>Setiap pengguna dinyatakan selesai bukan hanya karena sudah membuka menu, tetapi setelah hasil kerja tersimpan dan diperiksa.</p>
-<ul>
-<li><b>Guru:</b> dokumen/asesmen yang menjadi tugasnya sudah dibuat, disimpan, dibuka kembali atau dimuat ulang, dan diperiksa hasilnya.</li>
-<li><b>Admin:</b> akun atau penugasan yang dikelola sudah diperbarui, tersimpan, dan muncul pada daftar/rekap. Preview diperiksa sebelum Word/PDF dicetak.</li>
-<li><b>Kepala Sekolah:</b> dokumen dan laporan yang ditelaah sudah diperiksa, catatan/tindak lanjut terdokumentasi, serta keputusan perencanaan dibahas dan disepakati sesuai kewenangan.</li>
-<li><b>Bendahara:</b> rancangan biaya diperiksa terhadap RKT, sumber dana, standar harga, bukti, dan ketentuan; data resmi tetap direkonsiliasi di aplikasi ARKAS resmi.</li>
-</ul>
-<p class="help-warning">Jika nama tombol atau tampilan pada aplikasi berbeda dari panduan, jangan menebak atau mengklik tindakan yang tidak dikenal. Laporkan nama menu dan tangkapan layar tanpa menampilkan kata sandi atau data sensitif agar panduan diperbarui sesuai versi aplikasi.</p>
+
+<section class="help-section" data-roles="guru">
+<h3>👩‍🏫 Manual Operasional Guru — Dari Perencanaan sampai Evaluasi Pembelajaran</h3>
+<p class="help-warning"><b>Urutan kerja yang disarankan:</b> CP → Analisis CP → TP → ATP → Modul Ajar → Skenario per pertemuan → Asesmen → PROTA/PROMES dan tindak lanjut. AI membantu menyusun draf; keputusan isi tetap menjadi tanggung jawab guru.</p>
+<details open><summary>1. Memeriksa CP resmi dan memilih kelas/fase</summary><ol>
+<li>Dashboard → <b>Perangkat Pembelajaran</b> → tab <b>CP</b>.</li><li>Pilih mata pelajaran dan kelas. Kelas X menggunakan Fase E; kelas XI dan XII menggunakan Fase F.</li><li>Klik <b>Tampilkan Bank CP</b>. Baca elemen, rumusan CP, sumber, tahun, dan status verifikasinya.</li><li>Cocokkan dengan dokumen resmi yang berlaku. Tandai verifikasi hanya setelah sumber benar-benar diperiksa.</li><li>Catat kompetensi dan lingkup materi yang perlu dikembangkan.</li>
+</ol><p><b>Hasil yang harus ada:</b> CP sesuai mapel/kelas/fase, sumber jelas, dan guru memahami kompetensi yang dituju.</p></details>
+<details><summary>2. Menganalisis CP dengan bantuan AI</summary><ol>
+<li>Di ruang kerja CP, isi Kompetensi yang dianalisis, Materi, dan Konteks sesuai kebutuhan kelas.</li><li>Klik <b>Buat Prompt Analisis CP</b>, lalu <b>Salin Prompt Analisis CP</b>.</li><li>Buka layanan AI, tempel prompt, dan minta analisis kompetensi, materi esensial, prasyarat, serta bukti belajar.</li><li>Periksa hasil AI terhadap CP resmi dan kondisi nyata peserta didik. Koreksi jika ada materi/kompetensi yang tidak relevan.</li><li>Tempel hasil yang telah diperiksa ke kolom hasil analisis, lalu klik <b>Petakan Hasil Analisis ke Kolom</b>.</li><li>Pastikan catatan analisis terpisah dari rumusan TP.</li>
+</ol><p><b>Hasil yang harus ada:</b> peta kompetensi dan materi sebagai dasar merumuskan TP. Analisis AI bukan CP resmi.</p></details>
+<details><summary>3. Menyusun, menyetujui, dan menyimpan TP</summary><ol>
+<li>Klik <b>Buat Prompt Penyusunan TP</b> kemudian <b>Salin Prompt AI</b>.</li><li>Gunakan AI untuk menghasilkan alternatif TP berdasarkan CP dan hasil analisis.</li><li>Tempel hasil ke kolom Hasil Rumusan TP, lalu klik <b>Baca dan Pratinjau Semua TP</b>.</li><li>Periksa setiap rumusan: kemampuan peserta didik harus dapat diamati/diukur, KKO sesuai tingkat kognitif, materi jelas, indikator terukur, dan bukti asesmen masuk akal.</li><li>Pilih TP yang disetujui, lalu klik <b>Simpan Semua TP yang Disetujui</b>.</li><li>Untuk mengedit satu TP, buka Editor TP. Periksa Judul, Rumusan TP, KKO, Tingkat Kognitif, Alasan KKO, Materi, Indikator, dan Bukti Asesmen. Centang persetujuan guru setelah ditelaah, lalu klik <b>Simpan TP</b>.</li><li>Gunakan <b>Pratinjau TP</b> dan <b>Unduh Word TP</b>. Muat ulang daftar TP untuk memastikan tersimpan.</li>
+</ol><p><b>Hasil yang harus ada:</b> TP yang disetujui guru, tersimpan, dan terpisah antara rumusan TP dan komponen analisisnya.</p></details>
+<details><summary>4. Menyusun ATP dan membagi TP ke pertemuan</summary><ol>
+<li>Buka tab <b>ATP / Modul / Skenario</b>, pilih jenis dokumen ATP.</li><li>Pilih TP yang menjadi dasar ATP. Urutkan dari prasyarat menuju kompetensi yang lebih kompleks.</li><li>Isi semester dan tahun pelajaran, jumlah pertemuan, serta JP per pertemuan. Klik <b>Buat Ruang Kerja Pertemuan</b>.</li><li>Untuk setiap pertemuan, isi fokus, TP yang dituju, materi, aktivitas utama, dan bukti belajar. Satu TP dapat dipetakan ke lebih dari satu pertemuan bila cakupan kompetensinya memerlukan proses bertahap.</li><li>Gunakan acuan aplikasi 1 JP = 45 menit; 2 JP = 90 menit. Sesuaikan dengan jadwal sekolah yang berlaku.</li><li>Jika memakai AI, klik Buat Prompt Dokumen dan Salin Prompt. Tempel hasil AI, telaah, lalu pindahkan ke isi dokumen final.</li><li>Klik <b>Simpan Dokumen</b>, lalu Pratinjau Dokumen, Muat Ulang Dokumen, dan Unduh Word Dokumen.</li>
+</ol><p><b>Hasil yang harus ada:</b> ATP dengan alur logis dan setiap pertemuan memiliki fokus serta durasi yang realistis.</p></details>
+<details><summary>5. Membuat Modul Ajar / Rencana Pembelajaran</summary><ol>
+<li>Pada tab ATP/Modul/Skenario, pilih <b>Modul Ajar / Rencana Pembelajaran</b>.</li><li>Pastikan identitas sekolah, mapel, kelas/fase, semester, tahun pelajaran, jumlah siswa, dan alokasi waktu benar. Isian yang masih berupa kolom manual harus diperiksa dan dilengkapi guru.</li><li>Ambil TP/ATP yang relevan. Jangan memasukkan tujuan yang tidak terkait dengan pertemuan.</li><li>Lengkapi tujuan, pemahaman bermakna, pertanyaan pemantik, materi, model/metode, media, sumber belajar, dan kebutuhan diferensiasi.</li><li>Susun pendahuluan, kegiatan inti, dan penutup berikut aktivitas guru/peserta didik serta alokasi waktunya.</li><li>Lengkapi asesmen awal, proses, dan akhir, rubrik/kriteria, remedial, dan pengayaan.</li><li>Simpan, pratinjau, periksa seluruh halaman, lalu unduh Word atau cetak PDF.</li>
+</ol><p><b>Hasil yang harus ada:</b> Modul Ajar yang dapat digunakan untuk memandu pembelajaran nyata, bukan hanya berisi uraian umum.</p></details>
+<details><summary>6. Menyusun Skenario Pembelajaran per pertemuan</summary><ol>
+<li>Pilih jenis dokumen <b>Skenario Pembelajaran</b> dan pilih ATP/Modul Ajar serta pertemuan yang tepat.</li><li>Susun urutan pembukaan, kegiatan inti, dan penutup. Jelaskan apa yang dilakukan guru dan peserta didik.</li><li>Masukkan pertanyaan pemantik, instruksi, diskusi/praktik, pengelolaan kelas, dan bukti belajar.</li><li>Jika menggunakan video, buka alat pencarian video yang tersedia, isi topik/materi dan gaya video, lalu pilih tautan yang benar-benar relevan. Uji tautan sebelum digunakan di kelas.</li><li>Sesuaikan kegiatan dengan waktu, fasilitas, dan kondisi siswa. Simpan, pratinjau, muat ulang, lalu unduh/cetak.</li>
+</ol><p><b>Hasil yang harus ada:</b> skenario operasional yang dapat diikuti saat mengajar, termasuk durasi dan bukti belajar.</p></details>
+<details><summary>7. Membuat Asesmen Pembelajaran dari Skenario</summary><ol>
+<li>Dashboard → <b>Asesmen Pembelajaran</b>.</li><li>Pilih skenario pertemuan yang sudah atau akan dilaksanakan. Periksa informasi mapel, kelas, materi, dan tujuan yang ditarik dari skenario.</li><li>Pilih semester, tahun pelajaran, dan jenis asesmen: Formatif, Sumatif, Proyek, atau Praktik.</li><li>Isi judul dan instruksi asesmen. Tambahkan soal/tugas satu per satu sesuai kebutuhan.</li><li>Periksa stimulus, pertanyaan, jenis soal, opsi jawaban, kunci/rubrik, dan kesesuaiannya dengan TP.</li><li>Klik <b>Simpan Asesmen dan Soal</b>. Setelah itu klik <b>Muat Ulang</b> dan pastikan asesmen muncul pada Daftar Asesmen.</li><li>Klik <b>Buat / Buka Google Form</b> untuk membuat/membuka Form dari soal tersimpan. Periksa kembali Form sebelum dibagikan kepada siswa.</li><li>Gunakan <b>Edit / Update</b> untuk memperbaiki. Jika asesmen lama tidak dipakai, gunakan tindakan Hapus/Arsip sesuai konfirmasi yang tampil; arsip tidak sama dengan penghapusan permanen.</li>
+</ol><p><b>Hasil yang harus ada:</b> asesmen tersimpan, instrumen benar, dan tautan/form siap digunakan setelah guru memeriksanya.</p></details>
+<details><summary>8. Menyusun PROTA dan PROMES</summary><ol>
+<li>Pastikan TP dan ATP sudah tersimpan untuk mapel dan kelas yang akan dibuat programnya.</li><li>Dashboard → <b>Program Tahunan (PROTA)</b> atau <b>Program Semester (PROMES)</b>.</li><li>Isi mapel, kelas, tahun pelajaran; untuk PROMES pilih semester.</li><li>Klik <b>Ambil Data TP dan ATP</b>. Pastikan jumlah TP dan ATP yang ditemukan sesuai dokumen sumber.</li><li>Klik <b>Salin Prompt PROTA/PROMES</b>, gunakan AI, lalu tempel hasilnya pada kolom hasil ChatGPT.</li><li>Periksa dan pindahkan hasil AI ke ruang kerja. Pastikan semua TP terpetakan dan tidak ada tanggal/minggu efektif yang dikarang.</li><li>Klik <b>Simpan</b>, lalu Pratinjau dan Unduh Word. Periksa daftar dokumen tersimpan.</li>
+</ol></details>
+<details><summary>9. Mengarsipkan dokumen kurikulum dan meminta pemulihan</summary><ol>
+<li>Pada daftar dokumen tersimpan, pilih dokumen yang memang sudah tidak digunakan dan klik <b>Arsipkan</b>.</li><li>Dokumen berpindah ke Arsip Saya dan tidak tampil sebagai dokumen aktif. Arsip bukan penghapusan permanen.</li><li>Jika dokumen perlu dikembalikan, buka bagian arsip pada daftar dokumen dan pilih <b>Ajukan Pemulihan ke Admin</b> jika tombol tersebut tersedia.</li><li>Untuk permintaan hapus permanen, ikuti proses konfirmasi pemilik yang ditampilkan aplikasi. Admin hanya dapat mengeksekusi setelah persyaratan konfirmasi dipenuhi.</li>
+</ol></details>
+<details><summary>10. Pemeriksaan akhir guru sebelum pekerjaan dinyatakan selesai</summary><ul>
+<li>Identitas mapel, kelas, fase, semester, tahun pelajaran, dan jumlah JP benar.</li><li>CP bersumber jelas; TP disetujui; ATP, Modul Ajar, dan Skenario saling konsisten.</li><li>Setiap pertemuan memiliki fokus, kegiatan, waktu, dan bukti belajar.</li><li>Asesmen mengukur tujuan yang diajarkan; kunci/rubrik sudah diperiksa.</li><li>Dokumen berhasil disimpan, dimuat ulang, dipratinjau, dan salinan Word/PDF tersedia bila diperlukan.</li><li>Hasil asesmen digunakan untuk umpan balik, remedial, pengayaan, dan perbaikan pembelajaran.</li></ul></details>
 </section>
-<section class="help-section" data-roles="guru_bk"><h2>🧭 Manual Guru Bimbingan dan Konseling</h2><details open=""><summary>1. Membuka layanan BK</summary><ol><li>Masuk menggunakan akun dengan peran Guru Bimbingan dan Konseling (BK).</li><li>Pilih menu Bimbingan &amp; Konseling pada Dashboard.</li><li>Isi nama siswa, kelas, jenis layanan, dan tanggal layanan.</li><li>Tuliskan pokok kebutuhan secara objektif, langkah pembinaan/konseling, rencana tindak lanjut, dan status.</li><li>Pilih Simpan Catatan. Riwayat layanan muncul pada bagian bawah halaman.</li></ol></details><details><summary>2. Kerahasiaan dan etika pencatatan</summary><ul><li>Catat hanya informasi yang relevan untuk layanan pendidikan dan tindak lanjut.</li><li>Gunakan bahasa profesional, faktual, tidak menghakimi, dan hindari label negatif.</li><li>Jangan memasukkan kata sandi, data identitas sensitif yang tidak diperlukan, atau informasi pribadi pihak lain.</li><li>Catatan BK bersifat rahasia dan akses aplikasi dibatasi untuk akun Guru BK aktif. Jangan membagikan akun.</li><li>Untuk keadaan darurat atau dugaan kekerasan/risiko keselamatan, ikuti SOP perlindungan peserta didik dan jalur rujukan sekolah yang berlaku.</li></ul></details><details><summary>3. Pemantauan tindak lanjut</summary><p>Gunakan status Dalam pemantauan, Perlu tindak lanjut, atau Selesai. Perbarui catatan tindak lanjut melalui catatan baru sesuai prosedur sekolah; jangan menghapus catatan kecuali ada alasan administratif yang sah.</p></details></section>
-<section class="help-section" data-roles="kurikulum"><h2>📘 Manual Pengguna Kurikulum</h2><details open=""><summary>1. Hak akses Kurikulum</summary><p>Peran Kurikulum memiliki hak akses yang sama dengan Kepala Sekolah pada menu pemantauan dan supervisi: asesmen, perangkat pembelajaran, PROTA, PROMES, serta SIPBD sesuai modul yang tersedia. Tampilan pemantauan digunakan untuk membaca dan meninjau dokumen guru.</p></details><details><summary>2. Pemantauan perangkat pembelajaran</summary><ol><li>Pilih menu Perangkat Pembelajaran untuk meninjau CP, TP, ATP, Modul Ajar, dan Skenario.</li><li>Gunakan menu PROTA dan PROMES untuk meninjau program tahunan dan semester.</li><li>Berikan umpan balik melalui mekanisme koordinasi sekolah; jangan mengubah dokumen guru tanpa kewenangan.</li></ol></details></section>
-<section class="help-section" data-roles="admin">
-<h3>🛠️ Manual Book Admin / Operator Sekolah</h3>
-<details open=""><summary>1. Mengelola akun dan persetujuan pengguna</summary><ol><li>Buka menu Manajemen Pengguna.</li><li>Periksa identitas dan peran akun yang mendaftar.</li><li>Pastikan akun Guru memang merupakan pengguna sekolah yang berhak memperoleh akses.</li><li>Gunakan tombol aktivasi/nonaktivasi sesuai kewenangan dan kebijakan sekolah.</li><li>Jangan membagikan kata sandi atau menggunakan akun milik pengguna lain.</li></ol></details>
-<details><summary>2. Mengelola penugasan guru</summary><ol><li>Pilih guru dari daftar pengguna yang tersedia.</li><li>Isi mata pelajaran, kelas, jumlah JP per minggu, tahun pelajaran, dan status penugasan.</li><li>Simpan, lalu periksa daftar detail penugasan.</li><li>Gunakan rekap untuk memeriksa beban mengajar.</li><li>Gunakan Preview sebelum mengunduh Word atau mencetak PDF/surat pembagian tugas.</li></ol><p>Pengaturan wali kelas belum termasuk dalam tahap modul ini.</p></details>
-<details><summary>3. Pemeriksaan dan keamanan operasional</summary><ul><li>Gunakan akun Admin khusus Operator Sekolah.</li><li>Berikan hak akses sesuai jabatan; jangan mengubah peran tanpa persetujuan.</li><li>Periksa hasil simpan dan lakukan muat ulang bila data belum tampil.</li><li>Jangan menghapus atau mengubah data sekolah tanpa dasar dan persetujuan yang jelas.</li><li>Laporkan kendala teknis dengan menyertakan nama menu, waktu kejadian, dan pesan kesalahan—tanpa mengirim kata sandi.</li></ul></details>
+
+<section class="help-section" data-roles="guru_bk">
+<h3>🧭 Manual Operasional Guru Bimbingan dan Konseling (BK)</h3>
+<details open><summary>1. Membuka layanan BK dan membuat catatan layanan/pembinaan</summary><ol>
+<li>Masuk menggunakan akun role <b>guru_bk</b>, lalu klik <b>Bimbingan Konseling</b>.</li><li>Di bagian Catatan Layanan/Pembinaan Siswa, isi nama siswa, kelas, jenis layanan, dan tanggal.</li><li>Pilih kategori yang paling sesuai: konseling individu/kelompok, pembinaan kedisiplinan, pendampingan belajar, karier/studi lanjut, komunikasi orang tua, atau lainnya.</li><li>Isi Pokok Masalah/Kebutuhan dengan bahasa faktual, singkat, dan seperlunya.</li><li>Untuk bantuan rekomendasi, klik <b>Buat Prompt AI</b>, kemudian <b>Salin Prompt</b>. Tempel pada layanan AI, periksa hasil, tempel kembali pada Hasil Rekomendasi, lalu klik <b>Gunakan Hasil AI pada Kolom Intervensi</b>.</li><li>Lengkapi Intervensi/Pembinaan, tanggal rencana tindak lanjut, Status Tindak Lanjut, dan Catatan Internal BK.</li><li>Klik <b>Simpan Catatan</b>. Tunggu pesan berhasil, lalu periksa Riwayat Layanan dan Pembinaan. Gunakan Muat Ulang Catatan jika diperlukan.</li><li>Gunakan <b>Bersihkan Form</b> hanya setelah yakin catatan sudah tersimpan atau jika ingin membatalkan isian yang belum disimpan.</li>
+</ol><p class="help-warning">Jangan memasukkan nama, alamat, nomor kontak, identitas siswa, atau catatan konseling individual ke layanan AI. Prompt bantuan AI tidak boleh berisi data pribadi. Catatan BK merupakan informasi rahasia dan hanya digunakan untuk kepentingan layanan.</p></details>
+<details><summary>2. Memperbarui tindak lanjut layanan</summary><ol>
+<li>Buka Riwayat Layanan dan Pembinaan dan temukan catatan yang akan ditindaklanjuti.</li><li>Gunakan status <b>Dalam pemantauan</b>, <b>Perlu tindak lanjut</b>, atau <b>Selesai</b> sesuai kondisi.</li><li>Catat tindak lanjut secara profesional sesuai prosedur sekolah. Pastikan tanggal tindak lanjut dan hasil kegiatan tercatat.</li><li>Jangan menyatakan selesai jika tindak lanjut belum dilakukan atau masih ada kebutuhan pendampingan.</li></ol></details>
+<details><summary>3. Menyusun Program Layanan Khusus dengan bantuan AI</summary><ol>
+<li>Dashboard → <b>Program Layanan Khusus</b>. Menu ini berbeda dari menu Bimbingan Konseling yang digunakan untuk catatan layanan individual.</li><li>Isi Nama/Fokus Program, Sasaran Program, Periode Pelaksanaan, Kebutuhan/Latar Belakang, dan Kondisi/Sumber Daya Sekolah. Gunakan data kebutuhan agregat, bukan identitas siswa.</li><li>Klik <b>Buat Prompt Program</b>, kemudian <b>Salin Prompt</b>. Prompt telah diarahkan agar menggunakan rujukan resmi BK, 7 Kebiasaan Anak Indonesia Hebat, dan Panca Waluya sesuai konteks aplikasi.</li><li>Tempel prompt pada layanan AI, lalu periksa hasil rancangan: latar belakang, tujuan, sasaran, kegiatan, jadwal, penanggung jawab, indikator, evaluasi, dan tindak lanjut.</li><li>Tempel hasil pada kolom <b>Hasil rancangan program dari AI</b>. Jika sudah memiliki dokumen Word, klik <b>Unggah Dokumen Word (.docx)</b>. Periksa kembali judul, penomoran, tabel, dan isi hasil impor.</li><li>Gunakan <b>Salin Rancangan Program</b> bila perlu menyalin hasil. Klik <b>Simpan Draf</b> untuk menyimpan ke aplikasi.</li><li>Klik <b>Pratinjau / Cetak</b> dan periksa tampilan dokumen sebelum diajukan.</li><li>Jika sudah siap, klik <b>Ajukan ke Kepala Sekolah</b>. Program akan berubah menjadi status menunggu pemeriksaan.</li></ol><p class="help-warning">AI hanya menghasilkan draf. Guru BK wajib memeriksa substansi, dasar rujukan, jadwal, kelayakan, dan kesesuaian dengan kondisi sekolah. Jangan menganggap program telah disahkan sebelum status Disetujui.</p></details>
+<details><summary>4. Memperbaiki draf yang dikembalikan Kepala Sekolah</summary><ol>
+<li>Buka kembali menu Program Layanan Khusus.</li><li>Pilih <b>Update Draf Perbaikan</b> untuk melihat program yang dikembalikan untuk revisi.</li><li>Buka program yang dimaksud dan baca catatan pemeriksaan Kepala Sekolah.</li><li>Perbaiki bagian yang diminta. Jangan menghapus bagian yang sudah benar tanpa alasan.</li><li>Klik <b>Simpan Draf</b>, periksa Pratinjau, lalu ajukan kembali kepada Kepala Sekolah.</li><li>Periksa status setelah dimuat ulang untuk memastikan pengajuan ulang berhasil.</li></ol></details>
+<details><summary>5. Mengelola draf lama: arsipkan, jangan hapus permanen</summary><ol>
+<li>Pada daftar Program tersimpan, temukan draf yang tidak lagi digunakan.</li><li>Klik tombol <b>Hapus</b> pada program tersebut dan konfirmasi pengarsipan.</li><li>Program akan hilang dari daftar aktif, tetapi tidak dihapus permanen.</li><li>Jika program perlu digunakan kembali, hubungi Admin untuk memulihkannya dari Dashboard → Bersihkan Data dan Arsip → Muat Ulang Arsip → <b>Pulihkan Program BK</b>.</li></ol><p class="help-warning">Pengarsipan hanya untuk merapikan daftar aktif, misalnya saat berganti tahun pelajaran. Pastikan program yang benar dipilih. Pemulihan arsip Program BK dilakukan oleh Admin.</p></details>
+<details><summary>6. Kerahasiaan, etika, dan standar selesai</summary><ul>
+<li>Catatan layanan individual dan program layanan umum harus dipisahkan. Jangan memasukkan identitas konseli ke dokumen program umum.</li><li>Gunakan bahasa profesional, tidak menghakimi, dan hanya menyimpan informasi yang relevan.</li><li>Jangan membagikan akun BK atau hasil catatan rahasia melalui grup umum.</li><li>Pekerjaan layanan selesai jika catatan tersimpan dan tindak lanjut/status diperbarui. Program khusus selesai jika draf tersimpan, ditelaah, diajukan, dan status keputusan Kepala Sekolah telah diperiksa.</li></ul></details>
 </section>
+
 <section class="help-section" data-roles="kepala_sekolah">
-<h3>🏫 Manual Book Kepala Sekolah</h3>
-<details open=""><summary>1. Memantau perangkat dan asesmen guru</summary><ol><li>Buka menu pemantauan/supervisi dari dashboard.</li><li>Pilih jenis dokumen atau asesmen yang akan diperiksa.</li><li>Tinjau kesesuaian CP, TP, ATP, Modul Ajar, Skenario, dan asesmen.</li><li>Berikan catatan yang spesifik, membangun, dan dapat ditindaklanjuti.</li><li>Catat hasil pemeriksaan sesuai prosedur sekolah. Dokumen guru tetap menjadi tanggung jawab penyusunnya.</li></ol></details>
-<details><summary>2. Mengelola perencanaan sekolah berbasis data</summary><ol><li>Siapkan data Rapor Pendidikan, evaluasi diri, data kondisi sekolah, dan hasil musyawarah.</li><li>Identifikasi indikator prioritas dan masalah yang perlu dibenahi.</li><li>Refleksikan akar masalah sebelum menetapkan solusi.</li><li>Pastikan sasaran RKJP dan RKJM diturunkan secara logis ke RKT tahunan.</li><li>Pastikan kegiatan yang memerlukan biaya diteruskan ke proses penganggaran/ARKAS sesuai ketentuan.</li><li>Libatkan tim dan pemangku kepentingan, lakukan pemeriksaan, serta dokumentasikan keputusan.</li></ol></details>
-<details><summary>3. Menelaah dan mengesahkan dokumen</summary><ul><li>Periksa konsistensi tujuan, indikator, target, jadwal, penanggung jawab, dan pembiayaan.</li><li>Pastikan dokumen sesuai kondisi riil sekolah, kemampuan sumber daya, serta regulasi yang berlaku.</li><li>Bedakan rancangan aplikasi, hasil pembahasan tim, dan dokumen yang telah disahkan.</li></ul></details>
+<h3>🏫 Manual Operasional Kepala Sekolah</h3>
+<details open><summary>1. Memantau asesmen dan perangkat pembelajaran guru</summary><ol>
+<li>Masuk dengan role <b>kepala_sekolah</b>. Pada Dashboard, menu Asesmen Pembelajaran, Perangkat Pembelajaran, PROTA, dan PROMES berfungsi sebagai pemantauan/supervisi.</li><li>Buka menu yang akan ditinjau. Pilih jenis dokumen, guru, mapel/kelas, dan tahun pelajaran sesuai filter yang tersedia.</li><li>Periksa kesesuaian CP, TP, ATP, Modul Ajar, Skenario, PROTA, PROMES, serta asesmen.</li><li>Periksa keterhubungan antara tujuan, kegiatan pembelajaran, asesmen, bukti belajar, dan tindak lanjut.</li><li>Catat temuan/umpan balik secara spesifik dan membangun melalui mekanisme supervisi sekolah.</li><li>Dokumen tetap menjadi tanggung jawab guru penyusun. Jangan mengubah dokumen guru tanpa koordinasi dan kewenangan yang sah.</li></ol></details>
+<details><summary>2. Memeriksa dan memutuskan Program Layanan Khusus BK</summary><ol>
+<li>Dashboard → <b>Program Layanan Khusus</b>. Kepala Sekolah dapat melihat program yang diajukan Guru BK.</li><li>Pada panel <b>Pemeriksaan Kepala Sekolah</b>, pilih program dengan status Menunggu pemeriksaan.</li><li>Baca fokus, sasaran, periode, latar belakang/kebutuhan, kondisi sekolah, dan isi program.</li><li>Gunakan <b>Pratinjau / Cetak</b> untuk memeriksa struktur dokumen, tabel, penomoran, jadwal, dan indikator.</li><li>Isi catatan pemeriksaan bila perlu. Pilih <b>Setujui</b> jika layak, <b>Kembalikan untuk Revisi</b> jika perlu perbaikan, atau <b>Tolak</b> jika tidak dapat diterima. Untuk revisi/penolakan, isi catatan yang jelas dan dapat ditindaklanjuti.</li><li>Muat ulang daftar dan pastikan status berubah. Guru BK akan melihat keputusan/catatan pemeriksaan.</li><li>Program yang disetujui tetap perlu dilaksanakan dan dievaluasi sesuai jadwal sekolah.</li></ol><p><b>Hasil yang harus ada:</b> setiap pengajuan memiliki keputusan yang jelas, alasan/catatan bila perlu, dan tindak lanjut yang dapat dipantau.</p></details>
+<details><summary>3. Mengelola perencanaan berbasis data sekolah</summary><ol>
+<li>Dashboard → <b>SIPBD · Perencanaan Sekolah</b>.</li><li>Siapkan workbook/file Rapor Pendidikan sekolah yang resmi. Gunakan menu impor untuk memilih file, klik Baca dan Tampilkan Pratinjau, lalu periksa indikator, capaian, akar masalah, dan rekomendasi.</li><li>Gunakan ruang Analisis Otomatis dan Benahi untuk menelaah prioritas. Validasi dengan kondisi faktual, evaluasi sekolah, dan musyawarah.</li><li>Susun <b>RKJP</b> periode 8 tahun: arah strategis, sasaran jangka panjang, indikator, target akhir, tahapan, dan penanggung jawab.</li><li>Susun <b>RKJM</b> periode 3 tahun yang menurunkan sasaran RKJP menjadi program, target, indikator, dan penanggung jawab.</li><li>Susun <b>RKT</b> tahunan yang berisi kegiatan, indikator, target, jadwal, penanggung jawab, dan kebutuhan sumber daya.</li><li>Simpan setiap dokumen. Gunakan Muat RKJP/RKJM/RKT untuk memeriksa data tersimpan. Gunakan pratinjau, cetak/Simpan PDF, atau Unduh Word sesuai tombol yang tersedia.</li><li>Gunakan Kelola Dokumen Perencanaan untuk memuat dokumen lama, membuat periode baru, mengarsipkan, atau memulihkan RKJP/RKJM/RKT.</li></ol></details>
+<details><summary>4. Mengarahkan proses anggaran dan tindak lanjut</summary><ol>
+<li>Pastikan kegiatan RKT telah disepakati dan memiliki indikator serta penanggung jawab.</li><li>Koordinasikan kegiatan yang membutuhkan biaya dengan Bendahara.</li><li>Periksa apakah kebutuhan, volume, satuan, harga satuan, sumber dana, dan jadwal sudah rasional.</li><li>Pastikan proses finalisasi dan pengesahan anggaran dilakukan melalui ARKAS resmi sesuai aturan tahun berjalan.</li><li>Evaluasi pelaksanaan kegiatan dan gunakan hasilnya untuk perencanaan berikutnya.</li></ol></details>
+<details><summary>5. Standar penyelesaian tugas Kepala Sekolah</summary><ul>
+<li>Dokumen guru ditinjau dengan umpan balik yang jelas.</li><li>Program BK yang diajukan memiliki keputusan dan catatan yang terdokumentasi.</li><li>RKJP, RKJM, dan RKT konsisten satu sama lain serta berdasarkan data yang telah divalidasi.</li><li>Rancangan anggaran telah dikoordinasikan dengan Bendahara dan diselaraskan dengan aturan resmi.</li><li>Dokumen yang telah disahkan dibedakan dengan jelas dari draf atau hasil AI.</li></ul></details>
 </section>
+
 <section class="help-section" data-roles="bendahara">
-<h3>💰 Manual Book Bendahara</h3>
-<details open=""><summary>1. Memahami hubungan RKT dan ARKAS</summary><ol><li>Pelajari kegiatan prioritas yang telah disepakati dalam RKT.</li><li>Periksa tujuan kegiatan, sasaran, indikator, jadwal, dan penanggung jawab.</li><li>Identifikasi kebutuhan barang/jasa, volume, satuan, harga satuan, dan total biaya.</li><li>Pastikan komponen belanja, sumber dana, standar harga, dan batasan penggunaan sesuai ketentuan tahun anggaran berjalan.</li><li>Rekonsiliasi rancangan SIPBD dengan aplikasi ARKAS resmi sebelum pengesahan atau transaksi.</li></ol></details>
-<details><summary>2. Memeriksa rancangan anggaran</summary><ul><li>Hindari penganggaran kegiatan yang tidak memiliki dasar kebutuhan atau tidak tercantum dalam perencanaan yang disepakati.</li><li>Periksa perhitungan volume × harga satuan.</li><li>Pastikan tidak ada penghitungan ganda.</li><li>Dokumentasikan dasar perhitungan dan bukti pendukung.</li><li>Catat perubahan dan alasan penyesuaian anggaran.</li></ul></details>
-<details><summary>3. Realisasi dan pelaporan</summary><p>Catat realisasi sesuai bukti transaksi yang sah, cocokkan dengan anggaran yang disetujui, lakukan rekonsiliasi berkala, dan ikuti prosedur pelaporan serta pertanggungjawaban yang berlaku.</p><p class="help-warning">SIPBD–RGC membantu perencanaan dan dokumentasi. Pengesahan, transaksi, dan pelaporan resmi tetap dilakukan melalui ARKAS serta mekanisme resmi yang berlaku.</p></details>
+<h3>💰 Manual Operasional Bendahara</h3>
+<details open><summary>1. Membuka SIPBD dan memahami alur perencanaan</summary><ol>
+<li>Masuk menggunakan akun role <b>bendahara</b>.</li><li>Dashboard → <b>SIPBD · Perencanaan Sekolah</b>. Jika menu tidak terlihat, pastikan role akun benar.</li><li>Pelajari hasil Rapor Pendidikan, Benahi, RKJP, RKJM, dan RKT yang telah disiapkan/dibahas bersama Kepala Sekolah.</li><li>Jangan mengubah prioritas atau kegiatan yang telah disepakati tanpa koordinasi dengan Kepala Sekolah/tim perencana.</li></ol><div class="help-flow"><span>Rapor Pendidikan</span><b>→</b><span>Benahi</span><b>→</b><span>RKJP 8 th</span><b>→</b><span>RKJM 3 th</span><b>→</b><span>RKT 1 th</span><b>→</b><span>ARKAS</span></div></details>
+<details><summary>2. Memeriksa rincian kebutuhan dan rancangan ARKAS</summary><ol>
+<li>Buka bagian <b>Anggaran dan Pelaporan → ARKAS</b>.</li><li>Masukkan tahun pelajaran/perencanaan yang benar.</li><li>Klik <b>Muat kegiatan RKT</b> untuk mengambil kegiatan yang membutuhkan pembiayaan. Jika belum tersedia, koordinasikan agar RKT disimpan terlebih dahulu.</li><li>Untuk setiap kegiatan, lengkapi uraian kebutuhan barang/jasa, volume, satuan, harga satuan, sumber dana, waktu pelaksanaan, dan catatan.</li><li>Periksa jumlah otomatis (volume × harga satuan) dan total rancangan. Periksa kemungkinan duplikasi atau kebutuhan yang tidak relevan.</li><li>Gunakan <b>Pratinjau</b> untuk memeriksa tabel dan total sebelum mencetak.</li><li>Gunakan <b>Simpan Rancangan</b> untuk menyimpan draf pada browser/perangkat yang sedang digunakan, dan <b>Muat Rancangan</b> untuk membukanya kembali pada browser/perangkat yang sama.</li></ol><p class="help-warning">Rancangan ARKAS pada modul ini merupakan alat bantu perencanaan. Penyimpanan draf ARKAS menggunakan penyimpanan browser lokal, bukan penyimpanan pusat Supabase; jangan mengandalkannya sebagai satu-satunya salinan. Simpan/ekspor dokumen pendukung dan lakukan finalisasi melalui aplikasi ARKAS resmi.</p></details>
+<details><summary>3. Rekonsiliasi dan finalisasi anggaran</summary><ol>
+<li>Cocokkan setiap kegiatan dengan RKT yang disetujui.</li><li>Verifikasi sumber dana, komponen belanja, standar harga, volume, satuan, jadwal, dan pagu berdasarkan ketentuan tahun anggaran berjalan.</li><li>Masukkan rincian yang telah diverifikasi ke ARKAS resmi melalui akun dan alur yang berwenang.</li><li>Jangan melakukan transaksi sebelum anggaran disetujui dan prosedur sekolah dipenuhi.</li><li>Simpan bukti transaksi, dokumen pendukung, dan catatan perubahan sesuai aturan.</li><li>Lakukan rekonsiliasi berkala antara rencana, realisasi, dan bukti pengeluaran.</li></ol></details>
+<details><summary>4. Laporan, ekspor, dan arsip perencanaan</summary><ol>
+<li>Gunakan menu Laporan dan Dokumen PBD untuk memeriksa rekap perencanaan yang tersedia.</li><li>Gunakan Ekspor Excel untuk menghasilkan lembar kerja RKT/ARKAS dari data tersimpan, lalu periksa hasil ekspor.</li><li>Gunakan Kelola Dokumen Perencanaan untuk memuat dokumen lama, membuat periode baru, mengarsipkan atau memulihkan dokumen RKJP/RKJM/RKT.</li><li>Pastikan salinan dokumen final disimpan di penyimpanan sekolah sesuai kebijakan arsip.</li></ol></details>
+<details><summary>5. Standar penyelesaian tugas Bendahara</summary><ul>
+<li>Setiap kebutuhan anggaran terkait kegiatan RKT yang disepakati.</li><li>Volume, satuan, harga satuan, total, sumber dana, dan jadwal sudah diperiksa.</li><li>Rancangan SIPBD sudah direkonsiliasi dengan ARKAS resmi.</li><li>Bukti transaksi dan laporan disimpan sesuai ketentuan. Draf aplikasi tidak dianggap sebagai bukti pengesahan atau realisasi.</li></ul></details>
 </section>
-<section class="help-section" data-roles="kepala_sekolah bendahara">
-<h3>📊 Manual Book Perencanaan Sekolah: RKJP, RKJM, RKT, ARKAS</h3>
-<div class="help-flow"><span>RKJP · 8 tahun</span><b>↓</b><span>RKJM · 3 tahun</span><b>↓</b><span>RKT · 1 tahun</span><b>↓</b><span>ARKAS · penganggaran</span></div>
-<details open=""><summary>1. Menyusun RKJP (Rencana Kerja Jangka Panjang)</summary><ol><li>Tetapkan rentang 8 tahun sesuai keputusan/perencanaan sekolah.</li><li>Susun profil dan kondisi awal sekolah: peserta didik, pendidik, sarana, pembelajaran, tata kelola, kemitraan, dan lingkungan.</li><li>Analisis kekuatan, tantangan, peluang, serta kebutuhan pengembangan.</li><li>Tetapkan arah strategis, sasaran jangka panjang, indikator keberhasilan, target akhir, dan tahapan pencapaian.</li><li>Pastikan target realistis, terukur, dan ditinjau berkala.</li></ol></details>
-<details><summary>2. Menyusun RKJM (Rencana Kerja Jangka Menengah)</summary><ol><li>Tetapkan periode 3 tahun dan selaraskan dengan tahap pencapaian RKJP.</li><li>Pilih sasaran strategis yang akan dicapai pada periode tersebut.</li><li>Rumuskan program, indikator, target per tahun, penanggung jawab, dan kebutuhan sumber daya.</li><li>Gunakan data Rapor Pendidikan dan evaluasi sekolah untuk menentukan prioritas pembenahan.</li><li>Pastikan program RKJM dapat diturunkan menjadi kegiatan tahunan dalam RKT.</li></ol></details>
-<details><summary>3. Menyusun RKT (Rencana Kerja Tahunan)</summary><ol><li>Gunakan satu tahun pelajaran/perencanaan sesuai format sekolah.</li><li>Pilih program prioritas dari RKJM yang akan dilaksanakan pada tahun tersebut.</li><li>Rumuskan kegiatan, indikator, target, jadwal, penanggung jawab, dan bukti keberhasilan.</li><li>Kelompokkan kegiatan menurut prioritas dan sumber pembiayaan.</li><li>Bahas bersama tim sekolah dan dokumentasikan hasil kesepakatan.</li></ol></details>
-<details><summary>4. Menyusun ARKAS / rencana anggaran</summary><ol><li>Ambil kegiatan RKT yang membutuhkan pembiayaan.</li><li>Uraikan kebutuhan menjadi rincian komponen, volume, satuan, harga satuan, dan jumlah.</li><li>Periksa kesesuaian dengan sumber dana, standar harga, kode kegiatan/rekening, dan aturan yang berlaku.</li><li>Masukkan dan finalisasi melalui aplikasi ARKAS resmi sesuai alur yang ditetapkan.</li><li>Pastikan perubahan anggaran memiliki alasan, persetujuan, dan bukti dokumentasi.</li></ol></details>
-<details><summary>5. Mengintegrasikan Rapor Pendidikan dengan perencanaan</summary><ol><li>Unduh data Rapor Pendidikan sekolah dari platform resmi.</li><li>Identifikasi indikator yang perlu ditingkatkan dan pilih prioritas berdasarkan kondisi sekolah.</li><li>Refleksikan akar masalah; jangan langsung memilih kegiatan sebelum masalah dipahami.</li><li>Rumuskan solusi pembenahan, lalu turunkan menjadi program/kegiatan.</li><li>Masukkan prioritas jangka panjang ke RKJP, sasaran periode ke RKJM, kegiatan tahun berjalan ke RKT, dan biaya yang memenuhi ketentuan ke ARKAS.</li><li>Lakukan evaluasi hasil dan gunakan hasilnya untuk siklus perencanaan berikutnya.</li></ol><p class="help-warning">Rapor Pendidikan adalah sumber data penting, bukan satu-satunya pertimbangan. Validasi dengan kondisi faktual, hasil evaluasi, dan musyawarah warga sekolah.</p></details>
+
+<section class="help-section" data-roles="admin">
+<h3>🛠️ Manual Operasional Admin / Operator Sekolah</h3>
+<details open><summary>1. Membuat undangan akun dan menetapkan role</summary><ol>
+<li>Masuk dengan akun khusus <b>Admin / Operator Sekolah</b>.</li><li>Dashboard → <b>Manajemen Pengguna</b> → bagian <b>Undangan / Pendaftaran Pengguna</b>.</li><li>Isi nama calon pengguna dan email yang benar.</li><li>Pilih peran sesuai penugasan: Guru, Guru Bimbingan dan Konseling (BK), Kurikulum, Kepala Sekolah, Bendahara, atau Admin/Operator.</li><li>Klik <b>Simpan Undangan</b>. Periksa daftar undangan dan pastikan data nama, email, serta role benar.</li><li>Setelah pengguna mendaftar, klik Muat Ulang Undangan/Daftar Pengguna. Periksa status undangan dan akun.</li><li>Pastikan role akun sesuai undangan. Jangan mengubah role untuk memberi akses yang tidak terkait tugas.</li></ol></details>
+<details><summary>2. Memeriksa, menyetujui, mengaktifkan, dan menonaktifkan akun</summary><ol>
+<li>Pada Manajemen Pengguna, buka daftar pengguna dan muat ulang data.</li><li>Periksa nama, email, role, kategori kepegawaian, dan status aktif.</li><li>Gunakan tombol persetujuan/aktivasi untuk akun yang memenuhi syarat sesuai alur aplikasi.</li><li>Gunakan nonaktivasi hanya jika ada dasar administratif dan persetujuan pimpinan.</li><li>Setelah perubahan, muat ulang daftar dan pastikan status sudah berubah.</li><li>Beritahu pemilik akun. Jangan pernah meminta atau menyimpan kata sandi pengguna.</li></ol><p class="help-warning">Kategori kepegawaian bukan role akses. Guru dan Guru BK termasuk kategori Guru; Admin, Kepala Sekolah, Kurikulum, dan Bendahara termasuk kategori Tendik. Role aplikasi tetap terpisah sesuai kewenangan.</p></details>
+<details><summary>3. Mengelola penugasan dan rekap guru</summary><ol>
+<li>Di Manajemen Pengguna, buka bagian <b>Penugasan dan Rekap Guru</b>.</li><li>Pilih guru yang akan diberi penugasan.</li><li>Isi mata pelajaran, kelas/rombel, jumlah JP per minggu, dan tahun pelajaran.</li><li>Simpan penugasan, lalu periksa daftar penugasan dan rekap beban mengajar.</li><li>Gunakan Preview sebelum mengunduh Word atau mencetak rekap/surat pembagian tugas.</li><li>Jika ada perubahan mapel, rombel, atau JP, perbarui penugasan yang benar dan periksa kembali rekapnya.</li></ol><p>Pengaturan wali kelas belum termasuk pada modul penugasan yang menjadi acuan manual ini.</p></details>
+<details><summary>4. Mengelola Bersihkan Data dan Arsip</summary><ol>
+<li>Dashboard → <b>Bersihkan Data dan Arsip</b> → klik <b>Muat Ulang Arsip</b>.</li><li>Daftar hanya menampilkan data yang sudah diarsipkan, bukan seluruh data aktif. Jenis data yang dikelola mencakup Program Layanan Khusus BK, Asesmen, Dokumen Kurikulum, Impor Profil Sekolah, RKJP, RKJM, dan RKT.</li><li>Periksa nama dokumen, jenis data, periode, waktu arsip, pemilik/permintaan, dan status sebelum bertindak.</li><li><b>Pemulihan Program BK:</b> klik <b>Pulihkan Program BK</b> pada item yang benar. Konfirmasi, tunggu pesan berhasil, lalu muat ulang arsip.</li><li><b>Pemulihan data lain:</b> pemilik harus mengajukan pemulihan melalui fitur yang tersedia. Jika permintaan berstatus pending, klik <b>Setujui Pemulihan</b> setelah memeriksa identitas dan alasan permintaan.</li><li><b>Hapus permanen:</b> hanya dapat dilakukan jika pemilik telah mengajukan dan mengonfirmasi permintaan sesuai alur. Klik <b>Laksanakan Hapus Permanen</b>, baca peringatan, lalu ketik HAPUS pada konfirmasi terakhir. Jangan menghapus karena sekadar ingin membersihkan tampilan.</li><li>Setelah tindakan, periksa pesan berhasil dan muat ulang daftar. Data yang dipulihkan tidak lagi muncul di daftar arsip.</li></ol><p class="help-warning">Jangan menghapus permanen tanpa permintaan dan konfirmasi pemilik. Penghapusan asesmen dapat menghapus soal serta respons siswa terkait. Catatan konseling BK, akun, profil sekolah, penugasan, dan data supervisi tidak termasuk daftar arsip pada menu ini.</p></details>
+<details><summary>5. Keamanan dan pemeliharaan operasional</summary><ul>
+<li>Gunakan akun Admin khusus operator, bukan akun Kepala Sekolah atau Bendahara.</li><li>Berikan role minimum sesuai jabatan. Jangan berbagi akun atau kata sandi.</li><li>Jangan mengubah data inti sekolah tanpa persetujuan dan dasar yang jelas.</li><li>Periksa pesan sukses/gagal setelah setiap tindakan dan muat ulang untuk verifikasi.</li><li>Jika terjadi kendala, catat nama menu, waktu, langkah terakhir, dan pesan kesalahan. Kirim tangkapan layar yang tidak memuat kata sandi atau data sensitif.</li><li>Pastikan data penting memiliki salinan/arsip sekolah sesuai kebijakan.</li></ul></details>
+<details><summary>6. Standar penyelesaian tugas Admin</summary><ul>
+<li>Undangan memiliki email dan role yang tepat.</li><li>Pengguna yang aktif sudah diverifikasi identitas dan kewenangannya.</li><li>Penugasan guru sesuai mapel, kelas, JP, dan tahun pelajaran.</li><li>Permintaan arsip diproses berdasarkan pemilik dan status yang benar.</li><li>Setiap perubahan diverifikasi dengan muat ulang dan tidak ada kata sandi yang dibagikan.</li></ul></details>
 </section>
+
+<section class="help-section" data-roles="kurikulum">
+<h3>📘 Petunjuk Tambahan untuk Pengguna Kurikulum</h3>
+<details open><summary>1. Pemantauan perangkat pembelajaran</summary><ol><li>Gunakan menu Perangkat Pembelajaran untuk meninjau CP, TP, ATP, Modul Ajar, dan Skenario.</li><li>Periksa keterkaitan tujuan, kegiatan, alokasi waktu, dan asesmen.</li><li>Gunakan menu PROTA/PROMES untuk meninjau pemetaan tahunan dan semester.</li><li>Berikan umpan balik melalui mekanisme koordinasi sekolah. Dokumen tetap menjadi tanggung jawab guru penyusun.</li></ol></details>
+<details><summary>2. SIPBD dan perencanaan sekolah</summary><p>Pengguna Kurikulum dapat mengakses SIPBD sesuai role yang disediakan. Ikuti alur Rapor Pendidikan → Benahi → RKJP → RKJM → RKT. Validasi isi dengan Kepala Sekolah dan tim perencana sebelum dokumen ditetapkan.</p></details>
+</section>
+
+<section class="help-section" data-roles="kepala_sekolah bendahara kurikulum">
+<h3>📊 Referensi Alur Perencanaan Sekolah</h3>
+<div class="help-flow"><span>RKJP · 8 tahun</span><b>→</b><span>RKJM · 3 tahun</span><b>→</b><span>RKT · 1 tahun</span><b>→</b><span>ARKAS</span></div>
+<details open><summary>1. Prinsip penyusunan RKJP, RKJM, dan RKT</summary><ul><li>RKJP menetapkan arah dan sasaran jangka panjang delapan tahun.</li><li>RKJM memilih sasaran/program tiga tahun yang mendukung tahapan RKJP.</li><li>RKT menurunkan program menjadi kegiatan satu tahun dengan indikator, target, jadwal, penanggung jawab, dan bukti keberhasilan.</li><li>ARKAS merinci kebutuhan biaya dari kegiatan RKT yang memenuhi ketentuan pendanaan.</li><li>Gunakan Rapor Pendidikan sebagai sumber data, lalu validasi akar masalah dengan kondisi nyata dan musyawarah sekolah.</li></ul></details>
+<details><summary>2. Mengelola dokumen periode lama dan periode baru</summary><ol><li>Di SIPBD, buka Kelola Dokumen Perencanaan dan klik Muat daftar dokumen.</li><li>Pilih Dokumen Aktif atau Arsip.</li><li>Pada dokumen aktif, gunakan Edit/Muat untuk membuka kembali, Buat Periode Baru untuk menyiapkan periode berikutnya, atau Arsipkan untuk memindahkan dokumen lama ke arsip.</li><li>Pada daftar Arsip, klik Pulihkan untuk mengembalikan dokumen menjadi aktif.</li><li>Periksa periode sebelum menyimpan agar dokumen tahun berjalan tidak tertimpa oleh periode yang salah.</li></ol></details>
+</section>
+
+<section class="help-section" data-roles="guru guru_bk kurikulum admin kepala_sekolah bendahara">
+<h3>❓ Pemecahan Masalah dan Cara Meminta Bantuan</h3>
+<details><summary>Tidak bisa masuk atau akun ditolak</summary><ol><li>Periksa ejaan email dan kata sandi.</li><li>Pastikan pendaftaran menggunakan email yang diundang Admin dan verifikasi email sudah diselesaikan jika diminta.</li><li>Hubungi Admin untuk memeriksa status aktif dan role. Jangan membuat akun duplikat atau mengirim kata sandi.</li></ol></details>
+<details><summary>Menu tidak terlihat</summary><p>Periksa role yang tampil pada Dashboard. Menu berbeda untuk Guru, Guru BK, Kepala Sekolah, Bendahara, Admin, dan Kurikulum. Jika role salah, minta Admin memeriksa undangan/akun.</p></details>
+<details><summary>Data tidak muncul setelah disimpan</summary><p>Periksa koneksi internet, tunggu notifikasi, klik Muat Ulang, dan pastikan filter mapel/kelas/tahun pelajaran benar. Jika tetap tidak muncul, catat nama menu dan pesan kesalahan.</p></details>
+<details><summary>Pratinjau atau cetak tidak terbuka</summary><p>Izinkan pop-up untuk situs RGC, tutup pemblokir jendela baru bila ada, lalu ulangi. Pada jendela cetak, pilih printer atau Simpan sebagai PDF.</p></details>
+<details><summary>Hasil AI tidak sesuai atau tabel berantakan</summary><p>Jangan langsung menyimpan. Periksa prompt, gunakan format tabel yang diminta, tempel ulang hasil, atau unggah dokumen Word jika menu mendukung. Periksa kembali tabel dan penomoran pada pratinjau.</p></details>
+<details><summary>Pengarsipan atau pemulihan gagal</summary><p>Jangan mengulangi tindakan berkali-kali. Catat jenis dokumen, nama/periode, pesan kesalahan, dan waktu kejadian. Hubungi Admin untuk memeriksa hak akses dan status arsip.</p></details>
+<details><summary>Informasi apa yang harus disampaikan kepada Admin?</summary><ul><li>Nama menu dan tombol yang digunakan.</li><li>Langkah terakhir sebelum masalah terjadi.</li><li>Waktu kejadian dan pesan kesalahan persis seperti yang tampil.</li><li>Tangkapan layar yang sudah menutupi kata sandi, identitas sensitif siswa, dan informasi rahasia.</li></ul></details>
+</section>
+
 <section class="help-section" data-roles="guru kepala_sekolah bendahara admin">
-<h3>🔗 Referensi resmi dan contoh dari pemerintah</h3>
-<p>Gunakan tautan berikut untuk melihat panduan terbaru dan contoh. Ketersediaan contoh ATP/perangkat ajar dapat berbeda menurut fase dan mata pelajaran.</p>
+<h3>🔗 Referensi Resmi dan Sumber Rujukan</h3>
+<p>Gunakan referensi resmi sebagai bahan pemeriksaan. Contoh dari platform pemerintah merupakan inspirasi yang tetap harus ditelaah dan disesuaikan.</p>
 <div class="help-links">
 <a href="https://guru.kemendikdasmen.go.id/" rel="noopener" target="_blank">Ruang GTK — beranda resmi <span>↗</span></a>
-<a href="https://guru.kemendikdasmen.go.id/perangkat-ajar" rel="noopener" target="_blank">Ruang GTK — pencarian Perangkat Ajar <span>↗</span></a>
-<a href="https://pusatinformasi.rumahpendidikan.kemendikdasmen.go.id/hc/id/articles/52513345720217-Mempelajari-CP-TP-ATP-di-Ruang-GTK" rel="noopener" target="_blank">Panduan mempelajari CP, TP, dan ATP <span>↗</span></a>
-<a href="https://pusatinformasi.rumahpendidikan.kemendikdasmen.go.id/hc/id/articles/52513386758297-Mencari-CP-dan-ATP-di-Ruang-GTK" rel="noopener" target="_blank">Cara mencari CP dan contoh ATP <span>↗</span></a>
-<a href="https://pusatinformasi.rumahpendidikan.kemendikdasmen.go.id/hc/id/articles/52514632411417-Mencari-Perangkat-Ajar" rel="noopener" target="_blank">Cara mencari Modul/Perangkat Ajar <span>↗</span></a>
+<a href="https://guru.kemendikdasmen.go.id/perangkat-ajar" rel="noopener" target="_blank">Ruang GTK — Perangkat Ajar <span>↗</span></a>
 <a href="https://raporpendidikan.kemendikdasmen.go.id/" rel="noopener" target="_blank">Platform Rapor Pendidikan <span>↗</span></a>
-<a href="https://pusatinformasi.rumahpendidikan.kemendikdasmen.go.id/hc/id/articles/52441793239449-Perencanaan-Berbasis-Data-PBD-untuk-Satuan-Pendidikan-Dasar-Menengah-Dikdasmen" rel="noopener" target="_blank">Panduan PBD untuk satuan pendidikan <span>↗</span></a>
+<a href="https://jdih.kemendikdasmen.go.id/sjdih/siperpu/dokumen/salinan/Permendikbud%20Nomor%20111%20Tahun%202014.pdf" rel="noopener" target="_blank">Permendikbud Nomor 111 Tahun 2014 — BK <span>↗</span></a>
+<a href="https://kurikulum.kemendikdasmen.go.id/wp-content/uploads/2022/09/V6.-Panduan-BK.pdf" rel="noopener" target="_blank">Panduan Implementasi BK <span>↗</span></a>
+<a href="https://cerdasberkarakter.kemendikdasmen.go.id/gerakan7kebiasaan/" rel="noopener" target="_blank">Gerakan 7 Kebiasaan Anak Indonesia Hebat <span>↗</span></a>
+<a href="https://sipalawa.jabarprov.go.id/" rel="noopener" target="_blank">Gapura Panca Waluya — Jawa Barat <span>↗</span></a>
 </div>
-<p class="help-source-note">Catatan sumber: Ruang GTK menyediakan inspirasi CP/ATP dan perangkat ajar. Contoh merupakan referensi yang perlu ditelaah dan disesuaikan, bukan otomatis menjadi dokumen resmi sekolah. Periksa regulasi dan petunjuk teknis yang berlaku pada tahun berjalan.</p>
+<p class="help-source-note">Periksa kembali status keberlakuan peraturan, pedoman, dan petunjuk teknis pada tahun berjalan. Manual ini menjelaskan fungsi aplikasi, bukan menggantikan regulasi atau keputusan resmi sekolah.</p>
 </section>
-<section class="help-section" data-roles="guru guru_bk kurikulum admin kepala_sekolah bendahara">
-<h3>❓ Pemecahan masalah umum</h3>
-<details><summary>Data tidak muncul setelah disimpan</summary><p>Pastikan koneksi internet aktif, tunggu notifikasi simpan, lalu muat ulang daftar. Jika masih gagal, catat nama menu dan pesan kesalahan untuk disampaikan kepada Admin.</p></details>
-<details><summary>Tidak melihat menu tertentu</summary><p>Menu ditampilkan berdasarkan role akun. Hubungi Admin jika peran atau hak akses akun tidak sesuai tugas.</p></details>
-<details><summary>Preview atau cetak tidak terbuka</summary><p>Izinkan pop-up untuk situs aplikasi, pastikan dokumen sudah berisi data, lalu coba kembali. Gunakan fitur cetak browser dan pilih Simpan sebagai PDF.</p></details>
-<details><summary>Contoh dokumen berbeda dengan kebutuhan sekolah</summary><p>Gunakan contoh sebagai inspirasi. Sesuaikan identitas, fase, kondisi peserta didik, data sekolah, prioritas, dan ketentuan yang berlaku. Mintakan telaah sebelum dokumen ditetapkan.</p></details>
-</section>
-<p class="help-footer-note">Manual Book SIPBD–RGC · SMA PGRI Citra Cikidang · Versi awal 1.0 · Ditinjau dan diperbarui mengikuti pengembangan aplikasi serta regulasi.</p>
-</div>
-</section>
+<p class="help-footer-note">Manual Book SIPBD–RGC · SMA PGRI Citra Cikidang · Edisi 2.0 · 1 Januari 2027 · Diperbarui mengikuti fitur aplikasi dan ditinjau kembali setiap ada perubahan menu/alur kerja.</p>
+</div></section>
 </main>
 <main class="container hidden" id="userManagementArea">
 <section class="card full">
