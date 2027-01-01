@@ -1096,14 +1096,17 @@ async function loadAdminArchive(){
   }
   host.innerHTML="";
   const makeSection=(title,rows,isArchived)=>{
+   // Penyaringan kedua di sisi tampilan: status arsip selalu ditentukan oleh archived_at.
+   // Ini mencegah data aktif masuk ke daftar arsip meskipun hasil query berubah atau tercampur.
+   const visibleRows=(rows||[]).filter(r=>isArchived?Boolean(r.archived_at):!r.archived_at);
    const section=document.createElement("section");
    section.className="module";
    const heading=document.createElement("h3");
-   heading.textContent=title+" ("+rows.length+")";
+   heading.textContent=title+" ("+visibleRows.length+")";
    section.append(heading);
-   if(!rows.length){const empty=document.createElement("p");empty.className="small-note";empty.textContent=isArchived?"Belum ada data yang diarsipkan.":"Tidak ada data aktif yang dapat ditampilkan.";section.append(empty);return section;}
-   rows.sort((a,b)=>String(isArchived?b.archived_at||"":b.created_at||"").localeCompare(String(isArchived?a.archived_at||"":a.created_at||"")));
-   rows.forEach(r=>{
+   if(!visibleRows.length){const empty=document.createElement("p");empty.className="small-note";empty.textContent=isArchived?"Belum ada data yang diarsipkan.":"Tidak ada data aktif yang dapat ditampilkan.";section.append(empty);return section;}
+   visibleRows.sort((a,b)=>String(isArchived?b.archived_at||"":b.created_at||"").localeCompare(String(isArchived?a.archived_at||"":a.created_at||"")));
+   visibleRows.forEach(r=>{
     const card=document.createElement("article");card.className="admin-user-card";
     const h=document.createElement("h4");h.textContent=r.title||r.source_file_name||r.file_name||r._label+" · "+String(r.id).slice(0,8);
     const meta=document.createElement("p");meta.className="small-note";
