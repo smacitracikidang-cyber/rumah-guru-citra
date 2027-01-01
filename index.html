@@ -8,7 +8,6 @@
 <title>Rumah Guru Citra (RGC)</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
 <style>
 
 :root{--navy:#123b70;--blue:#1769aa;--blue2:#eaf3fc;--ink:#183252;--muted:#64748b;--line:#dce5ef;--bg:#f3f6fb;--white:#fff;--green:#16804a;--red:#b42318;--shadow:0 8px 28px #1832520d}
@@ -496,19 +495,6 @@ footer{background:#f8fafc;border-top:1px solid #e1e8f0}
 #dashboardArea #adminArchiveFold[open]{border:1px solid #cbdced;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(23,54,83,.08)}
 #dashboardArea #adminArchiveFold[open]>.workspace-head{padding-top:15px}
 @media(max-width:720px){#dashboardArea #adminArchiveFold>summary{min-height:82px;padding:13px;gap:11px;flex-wrap:wrap}#dashboardArea #adminArchiveFold>summary:before{width:43px;height:43px;flex-basis:43px}#dashboardArea #adminArchiveFold>summary>span{flex:1 1 calc(100% - 100px)}#dashboardArea #adminArchiveFold>summary>small{flex:1 1 100%;padding-left:54px;margin-top:-7px}}
-
-.bk-rich-editor{display:block;width:100%;min-height:280px;max-height:620px;overflow:auto;padding:14px 16px;background:#fff;border:1px solid #cbd8e6;border-radius:10px;color:#202833;line-height:1.55;white-space:normal}
-.bk-rich-editor:empty:before{content:attr(data-placeholder);color:#8793a3;pointer-events:none}
-.bk-rich-editor:focus{outline:2px solid #8bb9e8;border-color:#4388c8}
-.bk-rich-editor h1,.bk-rich-editor h2,.bk-rich-editor h3,.bk-rich-editor h4{margin:14px 0 7px;line-height:1.3;color:#173b65}
-.bk-rich-editor p{margin:6px 0 9px}
-.bk-rich-editor ol,.bk-rich-editor ul{padding-left:30px;margin:7px 0 12px}
-.bk-rich-editor li{margin:3px 0;padding-left:3px}
-.bk-rich-editor table{width:100%;border-collapse:collapse;margin:12px 0;table-layout:auto;font-size:.95em}
-.bk-rich-editor th,.bk-rich-editor td{border:1px solid #8795a6;padding:7px 8px;vertical-align:top;text-align:left;overflow-wrap:anywhere}
-.bk-rich-editor th{background:#e8eef5;font-weight:700;text-align:center}
-.bk-rich-editor tr:nth-child(even) td{background:#fafbfd}
-.bk-rich-editor img{max-width:100%;height:auto}
 </style></style>
 <style id="admin-professional-v35">
 /* Dashboard Admin v35: polished accordion navigation */
@@ -604,10 +590,7 @@ footer{background:#f8fafc;border-top:1px solid #e1e8f0}
 <div class="tp-step" style="border-color:#b9d6ef;background:#f4f9ff;margin-top:14px"><h4>✨ Bantuan AI untuk menyusun Program Layanan Khusus</h4><p class="small-note">Gunakan alur yang sama dengan AI Pembelajaran: buat prompt, salin ke ChatGPT gratis, lalu tempelkan hasilnya untuk ditelaah. Prompt wajib merujuk regulasi dan panduan resmi BK, bukan hanya pengetahuan umum AI.</p><div class="source-preview" style="margin:10px 0"><b>📚 Rujukan resmi yang menjadi dasar prompt:</b><ul><li><a href="https://jdih.kemendikdasmen.go.id/sjdih/siperpu/dokumen/salinan/Permendikbud%20Nomor%20111%20Tahun%202014.pdf" target="_blank" rel="noopener">Permendikbud Nomor 111 Tahun 2014 tentang Bimbingan dan Konseling</a></li><li><a href="https://kurikulum.kemendikdasmen.go.id/wp-content/uploads/2022/09/V6.-Panduan-BK.pdf" target="_blank" rel="noopener">Panduan Implementasi Bimbingan dan Konseling untuk Jenjang Pendidikan Dasar dan Menengah</a></li><li><a href="https://guru.kemendikdasmen.go.id/" target="_blank" rel="noopener">Ruang GTK (terintegrasi dalam Rumah Pendidikan)</a></li><li><a href="https://cerdasberkarakter.kemendikdasmen.go.id/gerakan7kebiasaan/" target="_blank" rel="noopener">Gerakan 7 Kebiasaan Anak Indonesia Hebat (7 KAIH) – Cerdas Berkarakter Kemendikdasmen</a></li><li><a href="https://uks.kemendikdasmen.go.id/program/7kaih" target="_blank" rel="noopener">Informasi resmi 7 KAIH dan dasar pelaksanaannya</a></li><li><a href="https://sipalawa.jabarprov.go.id/" target="_blank" rel="noopener">Gapura Panca Waluya – Pemerintah Provinsi Jawa Barat</a></li></ul><small>Gunakan regulasi dan panduan resmi tersebut sebagai rujukan; periksa kembali status keberlakuan aturan dan pembaruan pedoman sebelum dokumen ditetapkan.</small></div>
 <div class="actions"><button type="button" id="makeBKProgramPrompt">Buat Prompt Program</button><button type="button" class="secondary" id="copyBKProgramPrompt">Salin Prompt</button></div>
 <label for="bkProgramPrompt">Prompt AI<textarea id="bkProgramPrompt" class="ai-prompt" rows="8" readonly placeholder="Prompt program akan disusun berdasarkan isian di atas."></textarea></label>
-<label for="bkProgramResult">Hasil rancangan program dari AI</label>
-<div id="bkProgramResult" class="ai-result bk-rich-editor" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Tempel hasil rancangan program dari ChatGPT di sini, atau unggah dokumen Word (.docx)."></div>
-<p class="small-note">Isi dokumen Word ditampilkan sebagai dokumen berformat. Judul, penomoran bertingkat, daftar, dan tabel dipertahankan agar dapat diperiksa dan diedit sebelum disimpan.</p>
-<div class="actions" style="align-items:center;gap:10px;flex-wrap:wrap"><label for="bkProgramWordUpload" class="secondary" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #cbd8e6;border-radius:9px;cursor:pointer;font-weight:700">📄 Unggah Dokumen Word (.docx)</label><input type="file" id="bkProgramWordUpload" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="display:none"><span id="bkProgramWordStatus" class="small-note" aria-live="polite">Format Word akan dibaca dan dirapikan sebelum disimpan.</span></div>
+<label for="bkProgramResult">Hasil rancangan program dari AI<textarea id="bkProgramResult" class="ai-result" rows="10" placeholder="Tempel hasil rancangan program dari ChatGPT di sini."></textarea></label>
 <div class="actions"><button type="button" class="success" id="copyBKProgramResult">Salin Rancangan Program</button><button type="button" class="secondary" id="clearBKProgram">Bersihkan</button></div><div class="small-note" id="bkProgramMessage" aria-live="polite"></div>
 <p class="small-note"><b>Catatan:</b> Jangan memasukkan nama, alamat, nomor kontak, atau catatan konseling individual. Program yang dihasilkan AI adalah draf, bukan keputusan resmi sekolah. Guru BK wajib memeriksa tujuan, kegiatan, jadwal, indikator, dan kesesuaiannya sebelum digunakan.</p></div></section>
 </section></main>
@@ -1107,7 +1090,7 @@ async function saveCurriculumDocumentNoDuplicate(record,reason="Pembaruan dokume
  const ins=await client.from("curriculum_documents").insert(record).select("id").single();if(ins.error)throw ins.error;return {id:ins.data.id,updated:false};
 }
 function requireAdmin(){if(normalizedRole()!=="admin"||currentProfile?.is_active===false)throw new Error("Akses khusus Admin aktif.")}
-const ARCHIVE_TABLES=[{table:"assessments",label:"Asesmen"},{table:"curriculum_documents",label:"Dokumen Kurikulum"},{table:"sipbd_school_profile_imports",label:"Impor Profil Sekolah"},{table:"sipbd_rkjp_plans",label:"RKJP"},{table:"sipbd_rkjm_plans",label:"RKJM"},{table:"sipbd_rkt_plans",label:"RKT"}];
+const ARCHIVE_TABLES=[{table:"bk_programs",label:"Program Layanan Khusus BK"},{table:"assessments",label:"Asesmen"},{table:"curriculum_documents",label:"Dokumen Kurikulum"},{table:"sipbd_school_profile_imports",label:"Impor Profil Sekolah"},{table:"sipbd_rkjp_plans",label:"RKJP"},{table:"sipbd_rkjm_plans",label:"RKJM"},{table:"sipbd_rkt_plans",label:"RKT"}];
 async function loadAdminArchive(){
  try{
   requireAdmin();
@@ -1118,7 +1101,7 @@ async function loadAdminArchive(){
   if(rq.error)throw new Error("Permintaan arsip gagal dimuat: "+rq.error.message);
   const requestMap=new Map((rq.data||[]).map(x=>[x.table_name+":"+x.record_id,x]));
   for(const item of ARCHIVE_TABLES){
-   const columns=({assessments:"id,title,subject,class_level,assessment_type,academic_year,archived_at,created_at",curriculum_documents:"id,title,subject,class_level,document_type,phase,archived_at,created_at",sipbd_school_profile_imports:"id,file_name,archived_at,imported_at",sipbd_rkjp_plans:"id,planning_period,source_file_name,archived_at,created_at",sipbd_rkjm_plans:"id,planning_period,source_file_name,archived_at,created_at",sipbd_rkt_plans:"id,planning_year,source_file_name,archived_at,created_at"})[item.table];
+   const columns=({bk_programs:"id,title,focus,target_audience,implementation_period,status,archived_at,created_at",assessments:"id,title,subject,class_level,assessment_type,academic_year,archived_at,created_at",curriculum_documents:"id,title,subject,class_level,document_type,phase,archived_at,created_at",sipbd_school_profile_imports:"id,file_name,archived_at,imported_at",sipbd_rkjp_plans:"id,planning_period,source_file_name,archived_at,created_at",sipbd_rkjm_plans:"id,planning_period,source_file_name,archived_at,created_at",sipbd_rkt_plans:"id,planning_year,source_file_name,archived_at,created_at"})[item.table];
    const z=await client.from(item.table).select(columns).not("archived_at","is",null).order("archived_at",{ascending:false}).limit(100);
    if(z.error){
     if(/column .* does not exist/i.test(z.error.message)){
@@ -1151,6 +1134,10 @@ async function loadAdminArchive(){
    const request=requestMap.get(r._table+":"+r.id);
    const requestInfo=document.createElement("p");requestInfo.className="small-note";
    requestInfo.textContent=request?`Pemilik: ${String(request.owner_id).slice(0,8)} · Permintaan: ${request.request_type==="restore"?"Pemulihan":"Hapus permanen"} · Status: ${request.status}`:"Belum ada permintaan pemilik.";card.append(requestInfo);
+   if(r._table==="bk_programs"){
+    const restoreBk=document.createElement("button");restoreBk.type="button";restoreBk.className="secondary";restoreBk.textContent="Pulihkan Program BK";
+    restoreBk.addEventListener("click",async()=>{if(!confirm("Pulihkan program BK ini ke daftar aktif Guru BK?"))return;restoreBk.disabled=true;const x=await client.rpc("rgc_admin_restore_bk_program",{p_id:r.id});if(x.error){showMessage("archiveMessage","Gagal memulihkan program BK: "+x.error.message,"error");restoreBk.disabled=false;return}showMessage("archiveMessage","Program BK berhasil dipulihkan.","success");await loadAdminArchive()});actions.append(restoreBk);
+   }
    if(request?.request_type==="restore"&&request.status==="pending"){
     const restore=document.createElement("button");restore.type="button";restore.className="secondary";restore.textContent="Setujui Pemulihan";
     restore.addEventListener("click",async()=>{if(!confirm("Setujui permintaan pemulihan dari pemilik data ini?"))return;restore.disabled=true;const x=await client.rpc("rgc_admin_restore_record",{p_table:r._table,p_id:r.id});if(x.error){showMessage("archiveMessage","Gagal memulihkan: "+x.error.message,"error");restore.disabled=false;return}showMessage("archiveMessage","Data berhasil dipulihkan. Data tersebut tidak lagi ditampilkan di Arsip Admin.","success");await loadAdminArchive()});actions.append(restore);
@@ -1261,7 +1248,7 @@ Susun draf dengan urutan: (1) identitas program; (2) dasar hukum dan dasar pedag
 
 KETENTUAN KETAT
 Gunakan bahasa formal administrasi sekolah Indonesia. Jangan mengarang nomor pasal, kutipan, isi regulasi, tautan, atau judul dokumen. Jika tidak dapat memastikan detail rujukan, tulis 'perlu diverifikasi pada naskah resmi'. Bedakan kewajiban regulasi dari rekomendasi pengembangan. Jangan membuat diagnosis atau label negatif. Jangan meminta atau menampilkan nama, alamat, nomor kontak, maupun catatan konseling individual siswa. Gunakan data agregat saja. Jangan mengasumsikan sumber daya yang belum disebutkan; tandai sebagai kebutuhan. Hasil adalah DRAF untuk ditelaah, disunting, dan disahkan Guru BK/kepala sekolah, bukan dokumen resmi otomatis. Akhiri dengan daftar cek verifikasi kesesuaian regulasi dan kebutuhan sekolah.`;
- el("bkProgramPrompt").value=prompt;bkSetProgramEditor("");el("bkProgramMessage").textContent="Prompt siap. Salin ke ChatGPT gratis, lalu tempel hasilnya pada kolom hasil rancangan program.";
+ el("bkProgramPrompt").value=prompt;el("bkProgramResult").value="";el("bkProgramMessage").textContent="Prompt siap. Salin ke ChatGPT gratis, lalu tempel hasilnya pada kolom hasil rancangan program.";
 }
 function switchBKTab(which){const service=which==="service";el("bkServiceTab").classList.toggle("hidden",!service);el("bkProgramTab").classList.toggle("hidden",service);el("bkTabService").classList.toggle("active",service);el("bkTabProgram").classList.toggle("active",!service);el("bkTabService").setAttribute("aria-selected",String(service));el("bkTabProgram").setAttribute("aria-selected",String(!service));}
 
@@ -1269,8 +1256,8 @@ function switchBKTab(which){const service=which==="service";el("bkServiceTab").c
 el("backBKProgramDashboard")?.addEventListener("click",showDashboard);
 el("makeBKProgramPrompt")?.addEventListener("click",buildBKProgramPrompt);
 el("copyBKProgramPrompt")?.addEventListener("click",()=>copyTextareaValue("bkProgramPrompt","bkProgramMessage"));
-el("copyBKProgramResult")?.addEventListener("click",()=>copyProgramEditorContent());
-el("clearBKProgram")?.addEventListener("click",()=>{["bkProgramFocus","bkProgramNeed","bkProgramContext","bkProgramPrompt"].forEach(id=>el(id).value="");bkSetProgramEditor("");el("bkProgramPeriod").value="";el("bkProgramMessage").textContent="Form program dibersihkan.";});
+el("copyBKProgramResult")?.addEventListener("click",()=>copyTextareaValue("bkProgramResult","bkProgramMessage"));
+el("clearBKProgram")?.addEventListener("click",()=>{["bkProgramFocus","bkProgramNeed","bkProgramContext","bkProgramPrompt","bkProgramResult"].forEach(id=>el(id).value="");el("bkProgramPeriod").value="";el("bkProgramMessage").textContent="Form program dibersihkan.";});
 el("openBKButton")?.addEventListener("click",showBKArea);el("openBKProgramButton")?.addEventListener("click",showBKProgramArea);el("backBKDashboard")?.addEventListener("click",showDashboard);el("reloadBKRecords")?.addEventListener("click",loadBKRecords);el("saveBKRecord")?.addEventListener("click",saveBKRecord);el("resetBKForm")?.addEventListener("click",resetBKForm);el("makeBKPrompt")?.addEventListener("click",buildBKPrompt);el("copyBKPrompt")?.addEventListener("click",()=>copyTextareaValue("bkAIPrompt","bkMessage"));el("useBKAIResult")?.addEventListener("click",()=>{const raw=el("bkAIResult").value.trim();if(!raw){el("bkAIMessage").textContent="Tempel hasil AI terlebih dahulu.";return}const narrative=raw.split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map(line=>line.replace(/^#{1,6}\s*/,"").replace(/^(?:[-*•]+|\d+[.)])\s*/,"").replace(/^\*\*(.*?)\*\*:?\s*/,"$1: ")).join(" ").replace(/\s+/g," ").trim();el("bkAction").value=narrative;el("bkAIMessage").textContent="Hasil AI dirapikan menjadi narasi singkat. Silakan periksa dan sunting sebelum menyimpan catatan.";el("bkAction").focus()});el("openAssessmentButton").addEventListener("click",()=>isLeadershipRole()?showSupervisionArea("ASESMEN"):showAssessmentArea());el("openUserManagementButton")?.addEventListener("click",showUserManagementArea);el("reloadUsersButton")?.addEventListener("click",loadManagedUsers);el("saveInvitationButton")?.addEventListener("click",saveInvitation);el("reloadInvitationsButton")?.addEventListener("click",loadInvitations);el("backUserManagementButton")?.addEventListener("click",showDashboard);el("saveAssignmentButton")?.addEventListener("click",saveAssignment);el("cancelAssignmentEditButton")?.addEventListener("click",resetAssignmentForm);el("reloadAssignmentsButton")?.addEventListener("click",loadAssignments);el("reloadArchiveButton")?.addEventListener("click",loadAdminArchive);el("adminArchiveFold")?.addEventListener("toggle",e=>{if(e.target.open&&normalizedRole()==="admin")loadAdminArchive()});el("assignmentReportYear")?.addEventListener("change",loadAssignments);el("printAssignmentReportButton")?.addEventListener("click",printAssignmentReport);el("previewAssignmentReportButton")?.addEventListener("click",previewAssignmentReport);el("downloadAssignmentReportWordButton")?.addEventListener("click",downloadAssignmentReportWord);el("previewTeacherDecreeButton")?.addEventListener("click",()=>printTeacherDecree("preview"));el("printTeacherDecreeButton")?.addEventListener("click",()=>printTeacherDecree("pdf"));el("downloadTeacherDecreeWordButton")?.addEventListener("click",()=>printTeacherDecree("word"));el("openSIPBDButton")?.addEventListener("click",showSIPBDArea);el("backSIPBDDashboard")?.addEventListener("click",showDashboard);el("openCurriculumButton").addEventListener("click",()=>isLeadershipRole()?showSupervisionArea("PERANGKAT"):showCurriculumArea());el("openProtaButton").addEventListener("click",()=>isLeadershipRole()?showSupervisionArea("PROTA"):showProgramArea("PROTA"));el("openPromesButton").addEventListener("click",()=>isLeadershipRole()?showSupervisionArea("PROMES"):showProgramArea("PROMES"));el("backDashboardButton").addEventListener("click",showDashboard);el("backCurriculumButton").addEventListener("click",showDashboard);
 
 // MODUL GURU BK — data tersimpan di tabel bk_service_records dengan RLS khusus Guru BK
@@ -1972,107 +1959,22 @@ function initBKProgramWorkspace(){
  const host=el("bkProgramTab");if(!host)return;
  if(!el("bkProgramWorkflow")){
   const panel=document.createElement("section");panel.id="bkProgramWorkflow";panel.className="module";panel.style.cssText="margin-top:18px;border:1px solid #cbdced;background:#f8fbff";
-  panel.innerHTML=`<h3>🗂️ Pengelolaan dan Persetujuan Program</h3><p class="small-note">Simpan hasil AI sebagai draf terlebih dahulu. Setelah ditelaah Guru BK, ajukan kepada Kepala Sekolah. Status dan catatan pemeriksaan tersimpan di basis data.</p><div class="actions"><button type="button" id="saveBKProgramDraft">💾 Simpan Draf</button><button type="button" class="secondary" id="previewBKProgram">👁️ Pratinjau / Cetak</button><button type="button" class="secondary" id="submitBKProgram">📨 Ajukan ke Kepala Sekolah</button><button type="button" class="secondary" id="newBKProgram">＋ Program Baru</button><button type="button" class="secondary" id="reloadBKPrograms">↻ Muat Ulang</button><button type="button" class="secondary" id="toggleBKRevisionDrafts">🛠️ Update Draf Perbaikan</button></div><section id="bkRevisionDraftPanel" class="hidden" style="margin:14px 0;padding:14px;border:1px solid #e2c98c;border-radius:12px;background:#fffaf0"><h4>🛠️ Draf yang Perlu Diperbaiki</h4><p class="small-note">Daftar ini menampilkan program yang dikembalikan Kepala Sekolah untuk revisi. Pilih Perbarui Draf untuk membuka isi program, membaca catatan pemeriksaan, lalu menyimpan perbaikannya.</p><div id="bkRevisionDraftList">Memuat...</div></section><p id="bkProgramWorkflowMessage" class="small-note" aria-live="polite"></p><div id="bkProgramCurrentStatus" class="small-note"></div><h4>Program tersimpan</h4><div id="bkProgramSavedList">Memuat...</div><div id="bkProgramReviewPanel" class="hidden" style="margin-top:18px;padding-top:14px;border-top:2px solid #d6e3f1"><h3>🏫 Pemeriksaan Kepala Sekolah</h3><p class="small-note">Periksa rancangan yang diajukan. Berikan keputusan dan catatan yang jelas agar Guru BK dapat menindaklanjuti.</p><div id="bkProgramReviewList">Memuat...</div></div>`;
+  panel.innerHTML=`<h3>🗂️ Pengelolaan dan Persetujuan Program</h3><p class="small-note">Simpan hasil AI sebagai draf terlebih dahulu. Setelah ditelaah Guru BK, ajukan kepada Kepala Sekolah. Draf yang tidak diperlukan dapat diarsipkan melalui tombol Hapus; data tetap dapat dipulihkan oleh Admin.</p><div class="actions"><button type="button" id="saveBKProgramDraft">💾 Simpan Draf</button><button type="button" class="secondary" id="previewBKProgram">👁️ Pratinjau / Cetak</button><button type="button" class="secondary" id="submitBKProgram">📨 Ajukan ke Kepala Sekolah</button><button type="button" class="secondary" id="newBKProgram">＋ Program Baru</button><button type="button" class="secondary" id="reloadBKPrograms">↻ Muat Ulang</button></div><p id="bkProgramWorkflowMessage" class="small-note" aria-live="polite"></p><div id="bkProgramCurrentStatus" class="small-note"></div><h4>Program tersimpan</h4><div id="bkProgramSavedList">Memuat...</div><div id="bkProgramReviewPanel" class="hidden" style="margin-top:18px;padding-top:14px;border-top:2px solid #d6e3f1"><h3>🏫 Pemeriksaan Kepala Sekolah</h3><p class="small-note">Periksa rancangan yang diajukan. Berikan keputusan dan catatan yang jelas agar Guru BK dapat menindaklanjuti.</p><div id="bkProgramReviewList">Memuat...</div></div>`;
   host.appendChild(panel);
   el("saveBKProgramDraft").addEventListener("click",saveBKProgramDraft);
   el("previewBKProgram").addEventListener("click",previewBKProgram);
   el("submitBKProgram").addEventListener("click",submitBKProgram);
   el("newBKProgram").addEventListener("click",resetBKProgramEditor);
   el("reloadBKPrograms").addEventListener("click",loadBKPrograms);
-  el("toggleBKRevisionDrafts").addEventListener("click",()=>{
-   const panel=el("bkRevisionDraftPanel");
-   const opening=panel.classList.contains("hidden");
-   panel.classList.toggle("hidden",!opening);
-   if(opening){renderBKRevisionDrafts(window.bkRevisionDraftRows||[]);panel.scrollIntoView({behavior:"smooth",block:"nearest"});}
-  });
  }
- bindBKWordUpload();
  const isBK=normalizedRole()==="guru_bk";
- ["bkProgramFocus","bkProgramTarget","bkProgramPeriod","bkProgramNeed","bkProgramContext"].forEach(id=>{if(el(id))el(id).disabled=!isBK});el("bkProgramResult").contentEditable=String(!!isBK);
+ ["bkProgramFocus","bkProgramTarget","bkProgramPeriod","bkProgramNeed","bkProgramContext","bkProgramResult"].forEach(id=>{if(el(id))el(id).disabled=!isBK});
  ["makeBKProgramPrompt","copyBKProgramPrompt","copyBKProgramResult","clearBKProgram"].forEach(id=>{if(el(id))el(id).disabled=!isBK});
- el("saveBKProgramDraft").classList.toggle("hidden",!isBK);el("submitBKProgram").classList.toggle("hidden",!isBK);el("newBKProgram").classList.toggle("hidden",!isBK);el("toggleBKRevisionDrafts").classList.toggle("hidden",!isBK);
+ el("saveBKProgramDraft").classList.toggle("hidden",!isBK);el("submitBKProgram").classList.toggle("hidden",!isBK);el("newBKProgram").classList.toggle("hidden",!isBK);
  el("bkProgramReviewPanel").classList.toggle("hidden",normalizedRole()!=="kepala_sekolah");
  loadBKPrograms();
 }
-async function copyProgramEditorContent(){
- const editor=el("bkProgramResult");if(!editor)return;
- const textContent=editor.innerText||editor.textContent||"";
- try{
-  if(navigator.clipboard&&window.ClipboardItem){
-   const item=new ClipboardItem({"text/html":new Blob([bkGetProgramEditorContent()],{type:"text/html"}),"text/plain":new Blob([textContent],{type:"text/plain"})});
-   await navigator.clipboard.write([item]);
-  }else if(navigator.clipboard){await navigator.clipboard.writeText(textContent)}
-  else{const range=document.createRange();range.selectNodeContents(editor);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);document.execCommand("copy");sel.removeAllRanges()}
-  bkProgramMessage("Rancangan berhasil disalin dengan format dokumen jika aplikasi tujuan mendukung rich text.");
- }catch(e){bkProgramMessage("Gagal menyalin rancangan: "+(e.message||e),true)}
-}
-function bkSanitizeProgramHtml(input){
- const doc=new DOMParser().parseFromString(String(input||""),"text/html");
- const allowed=new Set(["P","DIV","BR","H1","H2","H3","H4","H5","H6","STRONG","B","EM","I","U","S","UL","OL","LI","TABLE","THEAD","TBODY","TFOOT","TR","TH","TD","CAPTION","BLOCKQUOTE","HR"]);
- const cleanNode=node=>{
-  if(node.nodeType===3)return document.createTextNode(node.nodeValue||"");
-  if(node.nodeType!==1)return document.createDocumentFragment();
-  const tag=node.tagName.toUpperCase();
-  if(!allowed.has(tag)){const frag=document.createDocumentFragment();Array.from(node.childNodes).forEach(ch=>frag.appendChild(cleanNode(ch)));return frag}
-  const out=document.createElement(tag.toLowerCase());
-  if(tag==="TD"||tag==="TH"){
-   for(const attr of ["colspan","rowspan"]){const v=node.getAttribute(attr);if(v&&/^\d{1,2}$/.test(v))out.setAttribute(attr,v)}
-  }
-  Array.from(node.childNodes).forEach(ch=>out.appendChild(cleanNode(ch)));
-  return out;
- };
- const root=document.createElement("div");
- Array.from(doc.body.childNodes).forEach(n=>root.appendChild(cleanNode(n)));
- return root.innerHTML.trim();
-}
-function bkGetProgramEditorContent(){
- const editor=el("bkProgramResult");
- return editor?bkSanitizeProgramHtml(editor.innerHTML):"";
-}
-function bkSetProgramEditor(content){
- const editor=el("bkProgramResult");if(!editor)return;
- const raw=String(content||"").trim();
- if(!raw){editor.innerHTML="";return}
- // Older saved versions contain Markdown; preserve and display them through the existing formatter.
- if(/^\s*(#{1,4}\s|[-*•]\s|\d+[.)]\s|\|.*\|)/m.test(raw)&&!/<(p|h[1-6]|table|ol|ul|div)\b/i.test(raw)){
-  editor.innerHTML=bkFormatProgramContent(raw);return;
- }
- editor.innerHTML=bkSanitizeProgramHtml(raw);
-}
-async function bindBKWordUpload(){
- const input=el("bkProgramWordUpload");if(!input||input.dataset.bound==="1")return;input.dataset.bound="1";
- input.addEventListener("change",async()=>{
-  const file=input.files&&input.files[0];if(!file)return;const status=el("bkProgramWordStatus");
-  try{
-   if(!canAccessBK())throw Error("Hanya Guru BK yang dapat mengunggah rancangan.");
-   if(!/\.docx$/i.test(file.name))throw Error("Gunakan dokumen Word berformat .docx.");
-   if(!window.mammoth)throw Error("Pembaca Word belum termuat. Periksa koneksi internet lalu muat ulang aplikasi.");
-   if(status)status.textContent="Membaca struktur, penomoran, dan tabel dokumen Word...";
-   const buffer=await file.arrayBuffer();
-   const result=await mammoth.convertToHtml({arrayBuffer:buffer},{
-    styleMap:[
-     "p[style-name='Title'] => h1:fresh",
-     "p[style-name='Subtitle'] => h2:fresh",
-     "p[style-name='Heading 1'] => h1:fresh",
-     "p[style-name='Heading 2'] => h2:fresh",
-     "p[style-name='Heading 3'] => h3:fresh",
-     "p[style-name='Heading 4'] => h4:fresh"
-    ],
-    includeDefaultStyleMap:true
-   });
-   const rich=bkSanitizeProgramHtml(result.value);
-   if(!rich||!rich.replace(/<[^>]*>/g,"").trim())throw Error("Dokumen Word tidak berisi teks atau tabel yang dapat dibaca.");
-   el("bkProgramResult").innerHTML=rich;
-   el("bkProgramResult").dispatchEvent(new Event("input",{bubbles:true}));
-   if(status)status.textContent="Berhasil membaca "+file.name+". Struktur judul, daftar bernomor/berbutir, dan tabel dipertahankan. Periksa lalu Simpan Draf.";
-   bkProgramMessage("Dokumen Word berhasil diimpor dengan format yang dipertahankan. Periksa hasilnya, kemudian klik Simpan Draf.");
-  }catch(e){
-   if(status)status.textContent="Gagal membaca dokumen: "+(e.message||e);
-   bkProgramMessage("Unggah Word gagal: "+(e.message||e),true);
-  }finally{input.value=""}
- });
-}
-function bkProgramFormData(){return {title:el("bkProgramFocus").value.trim(),focus:el("bkProgramFocus").value.trim(),target_audience:el("bkProgramTarget").value,implementation_period:el("bkProgramPeriod").value.trim(),needs_background:el("bkProgramNeed").value.trim(),school_context:el("bkProgramContext").value.trim(),program_content:bkGetProgramEditorContent()}}
+function bkProgramFormData(){return {title:el("bkProgramFocus").value.trim(),focus:el("bkProgramFocus").value.trim(),target_audience:el("bkProgramTarget").value,implementation_period:el("bkProgramPeriod").value.trim(),needs_background:el("bkProgramNeed").value.trim(),school_context:el("bkProgramContext").value.trim(),program_content:el("bkProgramResult").value.trim()}}
 function bkProgramMessage(message,isError=false){const x=el("bkProgramWorkflowMessage");if(x){x.textContent=message;x.style.color=isError?"#b42318":"#17623a"}}
 async function saveBKProgramDraft(){
  try{if(!canAccessBK())throw Error("Hanya Guru BK yang dapat menyimpan draf program.");if(editingBKProgramStatus&&! ["draft","revision"].includes(editingBKProgramStatus))throw Error("Program yang sudah diajukan atau diputuskan tidak dapat diubah.");const d=bkProgramFormData();if(!d.title||!d.needs_background||!d.program_content)throw Error("Lengkapi fokus program, kebutuhan/latar belakang, dan hasil rancangan AI.");
@@ -2083,73 +1985,34 @@ async function saveBKProgramDraft(){
 }
 async function loadBKPrograms(){
  const host=el("bkProgramSavedList");if(!host)return;host.innerHTML="Memuat program...";
- try{let q=client.from("bk_programs").select("id,title,focus,target_audience,implementation_period,needs_background,school_context,program_content,status,created_by,created_at,updated_at,review_notes,reviewed_at").order("updated_at",{ascending:false});if(canAccessBK())q=q.eq("created_by",currentUser.id);const {data,error}=await q;if(error)throw error;
-  window.bkRevisionDraftRows=(data||[]).filter(r=>r.status==="revision");renderBKRevisionDrafts(window.bkRevisionDraftRows);if(!data?.length)host.innerHTML='<p class="small-note">Belum ada program tersimpan.</p>';else host.innerHTML=data.map(r=>`<article style="background:white;border:1px solid #dbe5ef;border-radius:12px;padding:12px;margin:9px 0"><div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap"><b>${escapeHTML(r.title||r.focus||"Program BK")}</b><span class="supervision-status">${escapeHTML(bkProgramStatusLabel(r.status))}</span></div><p class="small-note">${escapeHTML(r.target_audience||"-")} · ${escapeHTML(r.implementation_period||"Periode belum ditentukan")}</p>${r.review_notes?`<p class="small-note"><b>Catatan Kepala Sekolah:</b> ${escapeHTML(r.review_notes)}</p>`:""}<div class="actions"><button type="button" class="secondary" data-bk-load="${r.id}">Buka / Tinjau</button>${canAccessBK()&&["draft","revision"].includes(r.status)?`<button type="button" data-bk-submit="${r.id}">Ajukan</button>`:""}</div></article>`).join("");
+ try{let q=client.from("bk_programs").select("id,title,focus,target_audience,implementation_period,needs_background,school_context,program_content,status,created_by,created_at,updated_at,review_notes,reviewed_at,archived_at").is("archived_at",null).order("updated_at",{ascending:false});if(canAccessBK())q=q.eq("created_by",currentUser.id);const {data,error}=await q;if(error)throw error;
+  if(!data?.length)host.innerHTML='<p class="small-note">Belum ada program tersimpan.</p>';else host.innerHTML=data.map(r=>`<article style="background:white;border:1px solid #dbe5ef;border-radius:12px;padding:12px;margin:9px 0"><div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap"><b>${escapeHTML(r.title||r.focus||"Program BK")}</b><span class="supervision-status">${escapeHTML(bkProgramStatusLabel(r.status))}</span></div><p class="small-note">${escapeHTML(r.target_audience||"-")} · ${escapeHTML(r.implementation_period||"Periode belum ditentukan")}</p>${r.review_notes?`<p class="small-note"><b>Catatan Kepala Sekolah:</b> ${escapeHTML(r.review_notes)}</p>`:""}<div class="actions"><button type="button" class="secondary" data-bk-load="${r.id}">Buka / Tinjau</button>${canAccessBK()?`<button type="button" class="danger" data-bk-archive="${r.id}">Hapus</button>`:""}${canAccessBK()&&["draft","revision"].includes(r.status)?`<button type="button" data-bk-submit="${r.id}">Ajukan</button>`:""}</div></article>`).join("");
+  host.querySelectorAll("[data-bk-archive]").forEach(b=>b.addEventListener("click",()=>archiveBKProgram(b.dataset.bkArchive,data.find(x=>x.id===b.dataset.bkArchive))));
   host.querySelectorAll("[data-bk-load]").forEach(b=>b.addEventListener("click",()=>openBKProgramRecord(data.find(x=>x.id===b.dataset.bkLoad))));host.querySelectorAll("[data-bk-submit]").forEach(b=>b.addEventListener("click",()=>{editingBKProgramId=b.dataset.bkSubmit;submitBKProgram()}));
   if(normalizedRole()==="kepala_sekolah")renderBKProgramReviews(data.filter(r=>r.status==="submitted"));
  }catch(e){host.innerHTML=`<p class="message error">Program gagal dimuat: ${escapeHTML(e.message||e)}</p>`}
 }
-function renderBKRevisionDrafts(rows){
- const host=el("bkRevisionDraftList");if(!host)return;
- if(!rows?.length){host.innerHTML='<p class="small-note">Belum ada draf yang dikembalikan untuk perbaikan oleh Kepala Sekolah.</p>';return}
- host.innerHTML=rows.map(r=>`<article style="background:#fff;border:1px solid #ead8ad;border-radius:10px;padding:12px;margin:8px 0"><div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap"><b>${escapeHTML(r.title||r.focus||"Program BK")}</b><span class="supervision-status">Perlu revisi</span></div><p class="small-note">${escapeHTML(r.target_audience||"-")} · ${escapeHTML(r.implementation_period||"Periode belum ditentukan")}</p><div style="padding:9px;background:#fff8e8;border-radius:8px;margin:8px 0"><b>Catatan Kepala Sekolah</b><p style="margin:5px 0 0;white-space:pre-wrap">${escapeHTML(r.review_notes||"Tidak ada catatan tertulis.")}</p></div><button type="button" data-bk-revision-edit="${r.id}">✏️ Perbarui Draf Perbaikan</button></article>`).join("");
- host.querySelectorAll("[data-bk-revision-edit]").forEach(b=>b.addEventListener("click",()=>{
-  const record=rows.find(x=>x.id===b.dataset.bkRevisionEdit);
-  openBKProgramRecord(record);
-  bkProgramMessage("Draf revisi dibuka. Tindak lanjuti catatan Kepala Sekolah, lalu klik Simpan Draf. Setelah selesai, ajukan kembali untuk pemeriksaan.");
-  el("bkRevisionDraftPanel").classList.add("hidden");
- }));
+async function archiveBKProgram(id,record){
+ if(!canAccessBK())return;
+ const title=record?.title||record?.focus||"Program Layanan Khusus";
+ if(!confirm(`Arsipkan program “${title}”? Program akan hilang dari daftar aktif, tetapi tidak dihapus permanen dan dapat dipulihkan oleh Admin.`))return;
+ const btn=el("bkProgramSavedList")?.querySelector(`[data-bk-archive="${id}"]`);if(btn){btn.disabled=true;btn.textContent="Mengarsipkan...";}
+ try{
+  const {error}=await client.rpc("rgc_user_archive_bk_program",{p_id:id});
+  if(error)throw error;
+  if(editingBKProgramId===id)resetBKProgramEditor();
+  bkProgramMessage("Program berhasil dipindahkan ke arsip. Admin dapat memulihkannya melalui menu Bersihkan Data dan Arsip.");
+  await loadBKPrograms();
+ }catch(e){bkProgramMessage("Program belum dapat diarsipkan: "+(e?.message||e)+". Pastikan SQL arsip BK sudah dijalankan.",true);if(btn){btn.disabled=false;btn.textContent="Hapus";}}
 }
 function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function openBKProgramRecord(r){if(!r)return;editingBKProgramId=r.id;editingBKProgramStatus=r.status;const canEdit=canAccessBK()&&["draft","revision"].includes(r.status);["bkProgramFocus","bkProgramTarget","bkProgramPeriod","bkProgramNeed","bkProgramContext"].forEach(id=>{if(el(id))el(id).disabled=!canEdit});el("bkProgramResult").contentEditable=String(!!canEdit);el("saveBKProgramDraft").classList.toggle("hidden",!canEdit);el("submitBKProgram").classList.toggle("hidden",!canEdit);el("bkProgramFocus").value=r.focus||r.title||"";el("bkProgramTarget").value=r.target_audience||"Peserta didik kelas X–XII";el("bkProgramPeriod").value=r.implementation_period||"";el("bkProgramNeed").value=r.needs_background||"";el("bkProgramContext").value=r.school_context||"";bkSetProgramEditor(r.program_content||"");el("bkProgramCurrentStatus").textContent="Status: "+bkProgramStatusLabel(r.status)+(r.review_notes?" | Catatan: "+r.review_notes:"");bkProgramMessage(r.status==="revision"?"Draf perbaikan dibuka. Ikuti catatan Kepala Sekolah, lakukan perubahan, lalu klik Simpan Draf dan Ajukan ke Kepala Sekolah.":"Program dibuka. Periksa isi sebelum mengubah atau mengajukan.");window.scrollTo({top:el("bkProgramTab").offsetTop-20,behavior:"smooth"})}
-function resetBKProgramEditor(){editingBKProgramId=null;editingBKProgramStatus=null;["bkProgramFocus","bkProgramTarget","bkProgramPeriod","bkProgramNeed","bkProgramContext"].forEach(id=>{if(el(id))el(id).disabled=!canAccessBK()});el("bkProgramResult").contentEditable=String(!!canAccessBK());el("saveBKProgramDraft").classList.toggle("hidden",!canAccessBK());el("submitBKProgram").classList.toggle("hidden",!canAccessBK());["bkProgramFocus","bkProgramPeriod","bkProgramNeed","bkProgramContext","bkProgramPrompt"].forEach(id=>{if(el(id))el(id).value=""});bkSetProgramEditor("");el("bkProgramTarget").selectedIndex=0;el("bkProgramCurrentStatus").textContent="Program baru — belum disimpan";bkProgramMessage("Form program baru siap diisi.")}
+function openBKProgramRecord(r){if(!r)return;editingBKProgramId=r.id;editingBKProgramStatus=r.status;const canEdit=canAccessBK()&&["draft","revision"].includes(r.status);["bkProgramFocus","bkProgramTarget","bkProgramPeriod","bkProgramNeed","bkProgramContext","bkProgramResult"].forEach(id=>{if(el(id))el(id).disabled=!canEdit});el("saveBKProgramDraft").classList.toggle("hidden",!canEdit);el("submitBKProgram").classList.toggle("hidden",!canEdit);el("bkProgramFocus").value=r.focus||r.title||"";el("bkProgramTarget").value=r.target_audience||"Peserta didik kelas X–XII";el("bkProgramPeriod").value=r.implementation_period||"";el("bkProgramNeed").value=r.needs_background||"";el("bkProgramContext").value=r.school_context||"";el("bkProgramResult").value=r.program_content||"";el("bkProgramCurrentStatus").textContent="Status: "+bkProgramStatusLabel(r.status)+(r.review_notes?" | Catatan: "+r.review_notes:"");bkProgramMessage("Program dibuka. Periksa isi sebelum mengubah atau mengajukan.");window.scrollTo({top:el("bkProgramTab").offsetTop-20,behavior:"smooth"})}
+function resetBKProgramEditor(){editingBKProgramId=null;editingBKProgramStatus=null;["bkProgramFocus","bkProgramTarget","bkProgramPeriod","bkProgramNeed","bkProgramContext","bkProgramResult"].forEach(id=>{if(el(id))el(id).disabled=!canAccessBK()});el("saveBKProgramDraft").classList.toggle("hidden",!canAccessBK());el("submitBKProgram").classList.toggle("hidden",!canAccessBK());["bkProgramFocus","bkProgramPeriod","bkProgramNeed","bkProgramContext","bkProgramPrompt","bkProgramResult"].forEach(id=>{if(el(id))el(id).value=""});el("bkProgramTarget").selectedIndex=0;el("bkProgramCurrentStatus").textContent="Program baru — belum disimpan";bkProgramMessage("Form program baru siap diisi.")}
 async function submitBKProgram(){try{if(!canAccessBK())throw Error("Hanya Guru BK yang dapat mengajukan program.");if(!editingBKProgramId){await saveBKProgramDraft();if(!editingBKProgramId)throw Error("Simpan draf terlebih dahulu.")}if(editingBKProgramStatus&&!["draft","revision"].includes(editingBKProgramStatus))throw Error("Program ini sudah diajukan atau diputuskan.");const {error}=await client.rpc("bk_submit_program",{p_id:editingBKProgramId});if(error)throw error;editingBKProgramStatus="submitted";el("bkProgramCurrentStatus").textContent="Status: Menunggu pemeriksaan Kepala Sekolah";bkProgramMessage("Program berhasil diajukan kepada Kepala Sekolah.");await loadBKPrograms()}catch(e){bkProgramMessage("Pengajuan gagal: "+(e.message||e),true)}}
 function renderBKProgramReviews(rows){const host=el("bkProgramReviewList");if(!host)return;if(!rows.length){host.innerHTML='<p class="small-note">Tidak ada program yang menunggu pemeriksaan.</p>';return}host.innerHTML=rows.map(r=>`<article style="background:white;border:1px solid #dbe5ef;border-radius:12px;padding:12px;margin:9px 0"><b>${escapeHTML(r.title||"Program BK")}</b><p class="small-note">${escapeHTML(r.target_audience||"-")} · ${escapeHTML(r.implementation_period||"-")}</p><p>${escapeHTML((r.program_content||"").slice(0,700))}${(r.program_content||"").length>700?"…":""}</p><label>Catatan pemeriksaan<textarea id="bkReviewNote_${r.id}" rows="3" placeholder="Catatan dan arahan perbaikan (jika ada)"></textarea></label><div class="actions"><button type="button" data-bk-review="approved" data-id="${r.id}">Setujui</button><button type="button" class="secondary" data-bk-review="revision" data-id="${r.id}">Kembalikan untuk Revisi</button><button type="button" class="danger" data-bk-review="rejected" data-id="${r.id}">Tolak</button><button type="button" class="secondary" data-bk-preview="${r.id}">Pratinjau / Cetak</button></div></article>`).join("");host.querySelectorAll("[data-bk-review]").forEach(b=>b.addEventListener("click",()=>reviewBKProgram(b.dataset.id,b.dataset.bkReview)));host.querySelectorAll("[data-bk-preview]").forEach(b=>b.addEventListener("click",()=>previewBKProgram(dataForPreview(rows,b.dataset.bkPreview))))}
 function dataForPreview(rows,id){return rows.find(x=>x.id===id)}
 async function reviewBKProgram(id,decision){try{if(normalizedRole()!=="kepala_sekolah")throw Error("Hanya Kepala Sekolah yang dapat memeriksa program.");const notes=el("bkReviewNote_"+id)?.value?.trim()||null;if(decision!=="approved"&&!notes)throw Error("Isi catatan pemeriksaan untuk revisi atau penolakan.");const {error}=await client.rpc("bk_review_program",{p_id:id,p_decision:decision,p_notes:notes});if(error)throw error;bkProgramMessage("Keputusan tersimpan: "+bkProgramStatusLabel(decision));await loadBKPrograms()}catch(e){bkProgramMessage("Pemeriksaan gagal: "+(e.message||e),true)}}
-function bkInlineFormat(value){
- let safe=escapeHTML(value);
- safe=safe.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/__(.+?)__/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/`([^`]+)`/g,'<code>$1</code>');
- return safe;
-}
-function bkIsTableDivider(line){return /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(line)}
-function bkSplitTableRow(line){let x=line.trim().replace(/^\|/,'').replace(/\|$/,'');return x.split(/(?<!\\)\|/).map(v=>v.replace(/\\\|/g,'|').trim())}
-function bkFormatProgramContent(raw){
- const source=String(raw||"").trim();
- if(/<(p|h[1-6]|table|ol|ul|div|blockquote)\b/i.test(source))return bkSanitizeProgramHtml(source);
- const lines=String(raw||'').replace(/\r/g,'').split('\n');let out='',i=0,paragraph=[],listType=null;
- const flushP=()=>{if(paragraph.length){out+='<p>'+paragraph.map(bkInlineFormat).join('<br>')+'</p>';paragraph=[]}};
- const closeList=()=>{if(listType){out+=`</${listType}>`;listType=null}};
- while(i<lines.length){const line=lines[i],t=line.trim();
-  if(!t){flushP();closeList();i++;continue}
-  if(t.startsWith('|')&&i+1<lines.length&&bkIsTableDivider(lines[i+1])){
-   flushP();closeList();const headers=bkSplitTableRow(line);i+=2;let rows=[];
-   while(i<lines.length&&lines[i].trim().startsWith('|')){rows.push(bkSplitTableRow(lines[i]));i++}
-   out+='<div class="bk-table-wrap"><table class="bk-content-table"><thead><tr>'+headers.map(h=>'<th>'+bkInlineFormat(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+headers.map((_,j)=>'<td>'+bkInlineFormat(row[j]||'')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';continue;
-  }
-  const heading=t.match(/^(#{1,4})\s+(.+)$/);
-  if(heading){flushP();closeList();const level=Math.min(heading[1].length+2,6);out+=`<h${level}>${bkInlineFormat(heading[2])}</h${level}>`;i++;continue}
-  const numbered=t.match(/^(\d{1,2})[.)]\s+(.+)$/),bullet=t.match(/^[-*•]\s+(.+)$/);
-  if(numbered||bullet){flushP();const type=numbered?'ol':'ul';if(listType!==type){closeList();out+=`<${type}>`;listType=type}out+='<li>'+bkInlineFormat((numbered||bullet)[2])+'</li>';i++;continue}
-  closeList();
-  if(/^---+$/.test(t)){flushP();out+='<hr>';i++;continue}
-  paragraph.push(t);i++;
- }
- flushP();closeList();return out||'<p class="muted">Belum ada isi rancangan program.</p>';
-}
-function previewBKProgram(record=null){
- const d=record||bkProgramFormData();
- const content=String(d.program_content||bkGetProgramEditorContent()||'').trim();
- const hasFormData=!!(d.title||d.focus||d.target_audience||d.implementation_period||d.needs_background||d.school_context||content);
- if(!hasFormData){bkProgramMessage('Form Program Layanan Khusus masih kosong. Isi data program terlebih dahulu.',true);return}
- const title=d.title||d.focus||'Program Layanan Khusus BK';
- const w=window.open('','_blank');if(!w){bkProgramMessage('Jendela pratinjau diblokir browser. Izinkan pop-up untuk aplikasi ini.',true);return}
- const body=bkFormatProgramContent(content);
- w.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHTML(title)}</title><style>
- @page{size:A4;margin:18mm 17mm 20mm}*{box-sizing:border-box}body{font:11pt/1.55 Arial,sans-serif;color:#202833;margin:24px auto;max-width:850px;padding:0 24px}header{text-align:center;border-bottom:3px double #222;padding-bottom:12px}header h1{font-size:15pt;margin:0 0 3px}header div{font-size:9.5pt}h2{font-size:14pt;text-align:center;margin:22px 0;text-transform:uppercase}h3{font-size:12pt;margin:18px 0 7px;color:#173b65}h4{font-size:11pt;margin:14px 0 5px}p{margin:6px 0 9px;text-align:justify}ol,ul{margin:6px 0 10px;padding-left:27px}li{padding-left:3px;margin:3px 0;text-align:justify}.meta{border-collapse:collapse;width:100%;margin:12px 0 18px}.meta td{padding:7px 9px;border:1px solid #9aa5b1;vertical-align:top}.meta td:first-child{width:25%;font-weight:bold;background:#f2f5f8}.bk-table-wrap{width:100%;overflow:visible;margin:10px 0 16px}.bk-content-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9.5pt;line-height:1.4;page-break-inside:auto}.bk-content-table th,.bk-content-table td{border:1px solid #657487;padding:6px 7px;vertical-align:top;overflow-wrap:anywhere;word-break:normal;text-align:left}.bk-content-table th{background:#e8eef5;font-weight:700;text-align:center}.bk-content-table tr{page-break-inside:avoid}.bk-content-table tr:nth-child(even) td{background:#fafbfd}hr{border:0;border-top:1px solid #aab4c0;margin:13px 0}code{font-family:Consolas,monospace;background:#f0f2f5;padding:1px 3px}.muted{color:#667085}.signature{margin:42px 0 0 auto;width:42%;text-align:center}.tools{position:sticky;top:0;text-align:center;background:#173b65;padding:10px;margin:0 0 18px}.tools button{border:0;border-radius:6px;padding:9px 14px;font-weight:bold;cursor:pointer}@media print{body{max-width:none;margin:0;padding:0}.tools{display:none!important}.bk-table-wrap{overflow:visible}.bk-content-table{font-size:8.5pt}}
- </style></head><body><div class="tools"><button onclick="window.print()">Cetak / Simpan PDF</button></div><header><h1>PEMERINTAH PROVINSI JAWA BARAT</h1><h1>SMA PGRI CITRA CIKIDANG</h1><div>Jalan Lio RT 02/08 Desa Bumisari, Kecamatan Cikidang, Kabupaten Sukabumi</div></header><h2>${escapeHTML(title)}</h2><table class="meta"><tr><td>Sasaran Program</td><td>${escapeHTML(d.target_audience||'-')}</td></tr><tr><td>Periode Pelaksanaan</td><td>${escapeHTML(d.implementation_period||'-')}</td></tr></table><section><h3>A. Latar Belakang / Kebutuhan</h3><p>${escapeHTML(d.needs_background||'-').replace(/\n/g,'<br>')}</p></section><section><h3>B. Kondisi dan Sumber Daya Sekolah</h3><p>${escapeHTML(d.school_context||'-').replace(/\n/g,'<br>')}</p></section><section><h3>C. Rancangan Program</h3><div class="program-content">${body}</div></section><div class="signature">Cikidang, ....................<br>Guru Bimbingan dan Konseling<br><br><br><u>....................................</u></div></body></html>`);
- w.document.close();
-}
+function previewBKProgram(record=null){const d=record||bkProgramFormData();if(!d.title&&!d.focus){bkProgramMessage("Belum ada isi program untuk dipratinjau.",true);return}const title=d.title||d.focus||"Program Layanan Khusus BK",content=d.program_content||el("bkProgramResult").value;const w=window.open("","_blank");if(!w){bkProgramMessage("Jendela pratinjau diblokir browser. Izinkan pop-up untuk aplikasi ini.",true);return}w.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>${escapeHTML(title)}</title><style>body{font:14px Arial;color:#222;line-height:1.55;margin:28px auto;max-width:850px;padding:0 24px}header{text-align:center;border-bottom:3px double #222;padding-bottom:12px}h1{font-size:18px;margin:0}h2{font-size:17px;text-align:center;margin:22px 0}pre{font:14px Arial;white-space:pre-wrap;overflow-wrap:anywhere}section{margin:16px 0}.meta{border-collapse:collapse;width:100%}.meta td{padding:6px;border:1px solid #999}@media print{button{display:none}body{margin:0 auto}}</style></head><body><header><h1>PEMERINTAH PROVINSI JAWA BARAT</h1><h1>SMA PGRI CITRA CIKIDANG</h1><div>Jalan Lio RT 02/08 Desa Bumisari, Kecamatan Cikidang, Kabupaten Sukabumi</div></header><h2>${escapeHTML(title)}</h2><table class="meta"><tr><td><b>Sasaran</b></td><td>${escapeHTML(d.target_audience||"-")}</td></tr><tr><td><b>Periode</b></td><td>${escapeHTML(d.implementation_period||"-")}</td></tr></table><section><h3>Latar Belakang / Kebutuhan</h3><pre>${escapeHTML(d.needs_background||"")}</pre></section><section><h3>Kondisi dan Sumber Daya Sekolah</h3><pre>${escapeHTML(d.school_context||"")}</pre></section><section><h3>Rancangan Program</h3><pre>${escapeHTML(content)}</pre></section><p style="margin-top:50px;text-align:right">Cikidang, ....................<br>Guru Bimbingan dan Konseling<br><br><br>....................................</p><button onclick="window.print()">Cetak / Simpan PDF</button></body></html>`);w.document.close()}
 
 </script>
 <script>
